@@ -60,7 +60,7 @@ namespace MissionPlanner.Log
         {
             if (!MainV2.comPort.BaseStream.IsOpen)
             {
-                AppendSerialLog(LogStrings.NotConnected);
+                AppendSerialLog(UiText.Translate(LogStrings.NotConnected));
                 BUT_clearlogs.Enabled = false;
                 return;
             }
@@ -71,7 +71,7 @@ namespace MissionPlanner.Log
 
             CHK_logs.Items.Clear();
 
-            AppendSerialLog(LogStrings.FetchingLogfileList);
+            AppendSerialLog(UiText.Translate(LogStrings.FetchingLogfileList));
 
             System.Threading.Tasks.Task.Factory.StartNew(() =>
             {
@@ -82,7 +82,7 @@ namespace MissionPlanner.Log
                 }
                 catch (Exception ex)
                 {
-                    AppendSerialLog(LogStrings.UnhandledException + ex.ToString());
+                    AppendSerialLog(UiText.Translate(LogStrings.UnhandledException) + ex.ToString());
                 }
 
             });
@@ -107,11 +107,11 @@ namespace MissionPlanner.Log
 
                 if (logEntries.Count == 0)
                 {
-                    AppendSerialLog(LogStrings.NoLogsFound);
+                    AppendSerialLog(UiText.Translate(LogStrings.NoLogsFound));
                 }
                 else
                 {
-                    AppendSerialLog(string.Format(LogStrings.SomeLogsFound, logEntries.Count));
+                    AppendSerialLog(string.Format(UiText.Translate(LogStrings.SomeLogsFound), logEntries.Count));
 
                 }
             }
@@ -175,10 +175,10 @@ namespace MissionPlanner.Log
                 }
                 catch (Exception ex)
                 {
-                    AppendSerialLog(string.Format(LogStrings.LogDirectoryError, Settings.Instance.LogDir) + "\r\n" + ex.Message);
+                    AppendSerialLog(string.Format(UiText.Translate(LogStrings.LogDirectoryError), Settings.Instance.LogDir) + "\r\n" + ex.Message);
                     return;
                 }
-                AppendSerialLog(string.Format(LogStrings.DownloadStarting, Settings.Instance.LogDir));
+                AppendSerialLog(string.Format(UiText.Translate(LogStrings.DownloadStarting), Settings.Instance.LogDir));
 
                 System.Threading.Thread t11 =
                     new System.Threading.Thread(
@@ -273,7 +273,7 @@ namespace MissionPlanner.Log
         {
             if (status == SerialStatus.Reading)
             {
-                if (CustomMessageBox.Show(LogStrings.CancelDownload, UiText.Translate("Cancel Download"), MessageBoxButtons.YesNo) ==
+                if (CustomMessageBox.Show(UiText.Translate(LogStrings.CancelDownload), UiText.Translate("Cancel Download"), MessageBoxButtons.YesNo) ==
                     (int)System.Windows.Forms.DialogResult.No)
                 {
                     e.Cancel = true;
@@ -300,7 +300,7 @@ namespace MissionPlanner.Log
         {
             TextReader tr = new StreamReader(logfile);
             //
-            AppendSerialLog(string.Format(LogStrings.CreatingKmlPrompt, Path.GetFileName(logfile)));
+            AppendSerialLog(string.Format(UiText.Translate(LogStrings.CreatingKmlPrompt), Path.GetFileName(logfile)));
 
             LogOutput lo = new LogOutput();
 
@@ -342,7 +342,7 @@ namespace MissionPlanner.Log
                     var entry = logEntries[a]; // mavlink_log_entry_t
                     string fileName = GetItemCaption(entry);
 
-                    AppendSerialLog(string.Format(LogStrings.FetchingLog, fileName));
+                    AppendSerialLog(string.Format(UiText.Translate(LogStrings.FetchingLog), fileName));
 
                     await GetLog(entry.id, fileName).ConfigureAwait(false);
 
@@ -353,12 +353,12 @@ namespace MissionPlanner.Log
 
                 UpdateProgress(0, totalBytes, totalBytes);
 
-                AppendSerialLog("Download complete.");
+                AppendSerialLog(UiText.Translate("Download complete."));
                 Console.Beep();
             }
             catch (Exception ex)
             {
-                AppendSerialLog("Error in log " + ex.Message);
+                AppendSerialLog(UiText.Format($"Error in log {ex.Message}"));
             }
 
             RunOnUIThread(() =>
@@ -432,7 +432,7 @@ namespace MissionPlanner.Log
                 int[] toDownload = GetSelectedLogIndices().ToArray();
                 if (toDownload.Length == 0)
                 {
-                    AppendSerialLog(LogStrings.NothingSelected);
+                    AppendSerialLog(UiText.Translate(LogStrings.NothingSelected));
                 }
                 else
                 {
@@ -449,13 +449,13 @@ namespace MissionPlanner.Log
 
         private void BUT_clearlogs_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show(LogStrings.Confirmation, UiText.Translate("sure"), MessageBoxButtons.YesNo) ==
+            if (CustomMessageBox.Show(UiText.Translate(LogStrings.Confirmation), UiText.Translate("sure"), MessageBoxButtons.YesNo) ==
                 (int)System.Windows.Forms.DialogResult.Yes)
             {
                 try
                 {
                     MainV2.comPort.EraseLog();
-                    AppendSerialLog(LogStrings.EraseComplete);
+                    AppendSerialLog(UiText.Translate(LogStrings.EraseComplete));
                     status = SerialStatus.Done;
                     CHK_logs.Items.Clear();
                 }
@@ -492,7 +492,7 @@ namespace MissionPlanner.Log
                     foreach (string logfile in openFileDialog1.FileNames)
                     {
                         AppendSerialLog(Environment.NewLine + Environment.NewLine +
-                            string.Format(LogStrings.ProcessingLog, logfile));
+                            string.Format(UiText.Translate(LogStrings.ProcessingLog), logfile));
                         this.Refresh();
                         LogOutput lo = new LogOutput();
                         try
@@ -507,12 +507,12 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            AppendSerialLog(LogStrings.ErrorProcessingLogfile + Environment.NewLine + ex.ToString());
+                            AppendSerialLog(UiText.Translate(LogStrings.ErrorProcessingLogfile) + Environment.NewLine + ex.ToString());
                         }
 
                         lo.writeKML(logfile + ".kml");
 
-                        AppendSerialLog(LogStrings.Done);
+                        AppendSerialLog(UiText.Translate(LogStrings.Done));
                     }
                 }
             }
@@ -549,7 +549,7 @@ namespace MissionPlanner.Log
                     foreach (string logfile in openFileDialog1.FileNames)
                     {
                         AppendSerialLog(Environment.NewLine + Environment.NewLine +
-                            string.Format(LogStrings.ProcessingLog, logfile));
+                            string.Format(UiText.Translate(LogStrings.ProcessingLog), logfile));
                         this.Refresh();
 
                         LogOutput lo = new LogOutput();
@@ -567,13 +567,13 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            AppendSerialLog(LogStrings.ErrorProcessingLogfile + Environment.NewLine + ex.Message);
+                            AppendSerialLog(UiText.Translate(LogStrings.ErrorProcessingLogfile) + Environment.NewLine + ex.Message);
                             continue;
                         }
 
                         lo.writeKMLFirstPerson(logfile + "-fp.kml");
 
-                        AppendSerialLog(LogStrings.Done);
+                        AppendSerialLog(UiText.Translate(LogStrings.Done));
                     }
                 }
             }
@@ -583,7 +583,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "Binary Log|*.bin;*.BIN";
+                ofd.Filter = UiText.Translate("Binary Log") + "|*.bin;*.BIN";
 
                 ofd.ShowDialog();
 
@@ -591,7 +591,7 @@ namespace MissionPlanner.Log
                 {
                     using (SaveFileDialog sfd = new SaveFileDialog())
                     {
-                        sfd.Filter = "log|*.log;*.LOG";
+                        sfd.Filter = UiText.Translate("log|*.log;*.LOG");
 
                         DialogResult res = sfd.ShowDialog();
 

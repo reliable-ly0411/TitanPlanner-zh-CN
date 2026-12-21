@@ -42,6 +42,8 @@ namespace MissionPlannerTests.Utilities
             private object Call(string name, params object[] values)
                 => type.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(context, values);
 
+            internal bool WaitingForVersion => (bool)Call("AwaitingArduPilotVersion", Rows);
+
             internal string Translate(string raw, byte severity = 6, ushort id = 0, byte sequence = 0,
                 string packetText = null)
             {
@@ -56,6 +58,18 @@ namespace MissionPlannerTests.Utilities
                 Assert.AreEqual(row, Rows[Rows.Count - 1]);
                 Assert.IsNull(Call("VoiceSuffix", Rows, row));
                 return (string)Call("Suffix", Rows, row);
+            }
+        }
+
+        [TestMethod]
+        public void RotorcraftStartupRowsWaitForArduPilotIdentity()
+        {
+            foreach (var model in new[] { MAVLink.MAV_TYPE.COAXIAL, MAVLink.MAV_TYPE.HELICOPTER })
+            {
+                var pending = new Fixture(vehicle: (byte)model, hash: null);
+                Assert.IsTrue(pending.WaitingForVersion);
+                Assert.IsNull(pending.Translate("EKF3 IMU0 tilt alignment complete"));
+                Assert.IsFalse(new Fixture(autopilot: 12, vehicle: (byte)model, hash: null).WaitingForVersion);
             }
         }
 

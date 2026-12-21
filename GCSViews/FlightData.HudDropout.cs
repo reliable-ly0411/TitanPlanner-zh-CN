@@ -53,8 +53,9 @@ namespace MissionPlanner.GCSViews
 
                 if (parent == MainH.Panel2)
                     CenterHudInPanel(MainH.Panel2);
-                else if (fromLeft && !wasCollapsed)
+                else if (fromLeft && !wasCollapsed && !hud1.Freeform)
                     QueueCompactHudBounds();
+                hud1.doResize();
             }
 
             window.FormClosed += (sender, args) =>
@@ -121,10 +122,22 @@ namespace MissionPlanner.GCSViews
                 FitHudToClient();
             }
 
-            private void FitHudToClient()
+            protected override void OnPaintBackground(PaintEventArgs e)
+            {
+                e.Graphics.Clear(Color.Black);
+            }
+
+            internal void FitHudToClient()
             {
                 if (hud == null || hud.Parent != this || WindowState == FormWindowState.Minimized)
                     return;
+
+                if (hud.Freeform)
+                {
+                    if (ClientSize.Width > 0 && ClientSize.Height > 0)
+                        hud.Bounds = FreeformHudBounds(ClientSize);
+                    return;
+                }
 
                 int units = Math.Min(ClientSize.Width / RatioWidth, ClientSize.Height / RatioHeight);
                 if (units == 0)
@@ -146,7 +159,7 @@ namespace MissionPlanner.GCSViews
                 // Only the bottom-right grip locks the outer shape. Side drags are native
                 // and unconstrained; the HUD fits the changed client rectangle independently.
                 if (message.Msg == WmSizing && message.WParam.ToInt32() == SizeBottomRight &&
-                    message.LParam != IntPtr.Zero && hud != null && WindowState == FormWindowState.Normal)
+                    message.LParam != IntPtr.Zero && hud != null && !hud.Freeform && WindowState == FormWindowState.Normal)
                 {
                     var rect = Marshal.PtrToStructure<SizingRect>(message.LParam);
                     int chromeWidth = Width - ClientSize.Width;

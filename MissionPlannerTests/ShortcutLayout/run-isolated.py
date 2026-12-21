@@ -25,9 +25,11 @@ def main():
         begin = planner.index(start)
         return planner[begin:planner.index(end, begin)]
 
-    # The production builder, bilingual dictionary and layout helpers remain verbatim.
+    # Extract the original inline dictionary too when testing a pre-migration source.
     planner_helpers = between('        private static void PrepareLayoutControls', '        private FlowLayoutPanel CreateWrapFlow')
-    shortcuts = between('        private static readonly Dictionary<string, string> ShortcutHelpChinese', '        private Control CreateSpeechAndAudioGroup')
+    legacy = '        private static readonly Dictionary<string, string> ShortcutHelpChinese'
+    shortcuts = between(legacy if legacy in planner else '        private static string ShortcutHelpText(',
+                        '        private Control CreateSpeechAndAudioGroup')
     columns = between('        private class GroupColumnsPanel', '        private static void PrepareLayoutControls')
     # Mono 6.x does not implement Control.DeviceDpi. Feed the test's scale into that property only.
     assert columns.count('DeviceDpi') == 1
@@ -43,9 +45,10 @@ def main():
         backstage = sorted((ROOT / 'ExtLibs/Controls/BackstageView').glob('*.cs'))
         exe = tmp / 'ShortcutRegression.exe'
         subprocess.run([args.mcs, '-nologo', '-langversion:latest', '-r:System.Drawing', '-r:System.Windows.Forms',
+                        '-r:System.Web.Extensions', str(ROOT / 'MissionPlannerTests/ShortcutLayout/ShortcutCatalog.cs.txt'),
                         '-out:' + str(exe), str(extracted), str(Path(__file__).with_name('Fixture.cs.txt')),
                         *map(str, backstage)], check=True)
-        subprocess.run([args.mono, str(exe), str(args.dpi), args.language], check=True)
+        subprocess.run([args.mono, str(exe), str(args.dpi), args.language], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

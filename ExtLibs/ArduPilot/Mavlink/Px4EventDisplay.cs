@@ -41,6 +41,8 @@ namespace MissionPlanner
                 "No valid data from optical flow sensor", null),
             [0x01862ac0] = (Health, "check_optical_sensor_missing", Error, null,
                 "Optical flow sensor missing", null),
+            [0x01c2a00a] = (Arming, "check_system_flight_term_active", Critical, null,
+                "Flight termination active", null),
             [0x01aeef7e] = (Arming, "check_modes_offboard_signal_lost", Error, null,
                 "No offboard signal", null),
             [0x01c1f936] = (Arming, "check_modes_offboard_no_local_velocity", Error, null,
@@ -722,6 +724,9 @@ namespace MissionPlanner
                 if (EarlierLiteralReviews.TryGetValue(id, out var literal) && entry.group == literal.Group &&
                     entry.name == literal.Name && entry.message == literal.Key)
                     return () => Localize(literal.Key);
+                // This 1.16.1 catalog uses the generic wording without the disengagement clause.
+                if (id == 0x01dedbd0 && identity == (0xea2ce734u, 0x06740718u))
+                    return CreateDynamicSuffix(DynamicReviews[id], severity, entry);
                 if (EarlierDynamicReviews.TryGetValue(id, out var olderDynamic))
                     return CreateDynamicSuffix(olderDynamic, severity, entry);
             }

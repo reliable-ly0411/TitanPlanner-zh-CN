@@ -47,7 +47,7 @@ namespace MissionPlannerTests.Utilities
                 Tuple.Create(Vehicle.FIXED_WING, Severity.NOTICE, "Trick 2 selected (Loop(s)/Turnaround)", "已选择特技动作 2（Loop(s)/Turnaround）"),
                 Tuple.Create(Vehicle.QUADROTOR, Severity.NOTICE, "Tuning: RLL done", "快速调参已完成，轴 RLL"),
                 Tuple.Create(Vehicle.FIXED_WING, Severity.CRITICAL, "Tuning: attitude error -1.3deg - ABORTING", "姿态误差 -1.3deg，快速调参已中止"),
-                Tuple.Create(Vehicle.VTOL_QUADROTOR, Severity.NOTICE, "Quicktune: DONE", "原生快速调参已完成"),
+                Tuple.Create(Vehicle.VTOL_TAILSITTER_QUADROTOR, Severity.NOTICE, "Quicktune: DONE", "原生快速调参已完成"),
                 Tuple.Create(Vehicle.GROUND_ROVER, Severity.INFO, "RTun: ATC_STR_RAT_FF 38% complete", "ATC_STR_RAT_FF 调参完成 38%"),
                 Tuple.Create(Vehicle.SURFACE_BOAT, Severity.INFO, "RTun: adjusted ATC_SPEED_I -0.143 -> 0.024", "已调整 ATC_SPEED_I，从 -0.143 到 0.024"),
                 Tuple.Create(Vehicle.GROUND_ROVER, Severity.WARNING, "RTun: increase turn rate (6 deg/s < 12)", "增大转向速率，6 deg/s 小于 12"),

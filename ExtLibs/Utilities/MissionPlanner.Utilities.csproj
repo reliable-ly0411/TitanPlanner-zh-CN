@@ -21,6 +21,7 @@
 
   <Import Project="ParameterDescriptionResources.targets" />
   <ItemGroup>
+    <EmbeddedResource Include="../../localization/parameters/px4-legacy-reference.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.px4-reference.xml" WithCulture="false" />
     <EmbeddedResource Include="../../localization/parameters/lua-reference.zh-CN.xml.gz" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.lua.xml" WithCulture="false" />
     <EmbeddedResource Include="../../localization/parameters/offline-reference.zh-CN.xml.gz" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.offline.xml" WithCulture="false" />
     <EmbeddedResource Include="../../localization/parameters/common-descriptions.zh-CN.xml" LogicalName="MissionPlanner.Utilities.ParameterDescriptions.common.xml" WithCulture="false" />
@@ -30,8 +31,6 @@
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
     <_ParameterDescriptionXml Include="../../localization/parameters/zh-CN.xml"
                               LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" OutputFileName="zh-CN.xml.gz" />
-    <_ParameterDescriptionXml Include="../../localization/parameters/simulator-first-batch.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" OutputFileName="simulator-first-batch.xml.gz" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,7 +66,6 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="SharpCompress" Version="0.48.1" />
     <PackageReference Include="SkiaSharp" Version="2.88.9" />
-    <PackageReference Include="System.CodeDom" Version="4.7.0" />
     <PackageReference Include="System.ComponentModel" Version="4.3.0" />
     <PackageReference Include="System.ComponentModel.Primitives" Version="4.3.0" />
     <PackageReference Include="System.Drawing.Primitives" Version="4.3.0" />

@@ -17,6 +17,68 @@ namespace MissionPlannerTests.Utilities
     [TestClass]
     public class ParameterFilterTests
     {
+        [TestMethod]
+        public void Px4DocumentReferencesRequireExactMetadataAndKeepShortNamesSeparate()
+        {
+            var find = typeof(ParameterMetaDataRepositoryPX4).GetMethod("FindReference",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.IsNotNull(find);
+            const string row = "<parameter default='1000.0' name='RC1_MIN' type='FLOAT'>" +
+                "<short_desc>RC Channel 1 Minimum</short_desc><long_desc>Minimum value for RC channel 1</long_desc>" +
+                "<min>800.0</min><max>1500.0</max><unit>us</unit></parameter>";
+            string Lookup(string record, string group = "Radio Calibration", string name = "RC1_MIN",
+                MAVLink.MAV_PARAM_TYPE type = MAVLink.MAV_PARAM_TYPE.REAL32)
+            {
+                var source = System.Xml.Linq.XDocument.Parse("<parameters><group name='" + group + "'>" +
+                    record + "</group></parameters>");
+                return (string)find.Invoke(null, new object[] {source, name, type});
+            }
+            var text = Lookup(row);
+            StringAssert.StartsWith(text, "Minimum value for RC channel 1\n\n");
+            StringAssert.Contains(text, "未核实当前固件");
+            StringAssert.Contains(text, "遥控通道 1 的最小值");
+            Assert.IsNull(Lookup(row + row));
+            Assert.IsNull(Lookup(row + row.Replace("RC1_MIN", "rc1_min")));
+            Assert.IsNull(Lookup(row, "Other"));
+            Assert.IsNull(Lookup(row, name: "rc1_min"));
+            Assert.IsNull(Lookup(row, type: MAVLink.MAV_PARAM_TYPE.INT32));
+            Assert.IsNull(Lookup(row.Replace("Minimum value", "Maximum value")));
+            Assert.IsNull(Lookup(row.Replace(">us<", ">ms<")));
+            Assert.IsNull(Lookup(row.Replace("800.0", "800.1")));
+            Assert.IsNull(Lookup(row.Replace("</parameter>", "<values><value code='0'>Off</value></values></parameter>")));
+            const string shortRow = "<parameter default='0' name='CAL_ACC0_ID' type='INT32'>" +
+                "<short_desc>ID of the Accelerometer that the calibration is for</short_desc></parameter>";
+            var title = Lookup(shortRow, "Sensor Calibration", "CAL_ACC0_ID", MAVLink.MAV_PARAM_TYPE.INT32);
+            StringAssert.Contains(title, "短名称参考");
+            StringAssert.Contains(title, "加速度计");
+            Assert.IsNull(Lookup(shortRow.Replace("</parameter>", "<long_desc>Added</long_desc></parameter>"),
+                "Sensor Calibration", "CAL_ACC0_ID", MAVLink.MAV_PARAM_TYPE.INT32));
+        }
+
+        [TestMethod]
+        public void Px4ReferenceTitlesRequireTheObservedTypeAndRespectLocalMetadata()
+        {
+            var find = typeof(ParameterMetaDataRepositoryPX4).GetMethod("FindReference",
+                BindingFlags.NonPublic | BindingFlags.Static);
+            string Title(string key, MAVLink.MAV_PARAM_TYPE type, string rows = "")
+            {
+                var doc = System.Xml.Linq.XDocument.Parse("<parameters><group>" + rows + "</group></parameters>");
+                return (string)find.Invoke(null, new object[] { doc, key, type });
+            }
+            const MAVLink.MAV_PARAM_TYPE real = MAVLink.MAV_PARAM_TYPE.REAL32;
+            const MAVLink.MAV_PARAM_TYPE integer = MAVLink.MAV_PARAM_TYPE.INT32;
+            StringAssert.Contains(Title("ASPD_SCALE", real), "指示空速");
+            StringAssert.Contains(Title("CP_GO_NO_DATA", integer), "无传感器数据");
+            StringAssert.Contains(Title("CP_GO_NO_DATA", real), "无传感器数据");
+            StringAssert.Contains(Title("SYS_ZY_UART_EN", integer), "键名释义");
+            Assert.IsNull(Title("ASPD_SCALE", integer));
+            Assert.IsNull(Title("aspd_scale", real));
+            Assert.IsNull(Title("ASPD_SCALE", real, "<parameter name='ASPD_SCALE'/>"));
+            Assert.IsNull(Title("ASPD_SCALE", real, "<parameter name='aspd_scale'/><parameter name='ASPD_SCALE'/>"));
+            Assert.IsNull(Title("GF_MAX_HOR_DIST", real, "<parameter name='GF_MAX_HOR_DIST' type='FLOAT'/>"));
+            Assert.IsNull(Title("UNLISTED", real));
+        }
+
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
         private static T Field<T>(object view, string name)

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <LangVersion>7.3</LangVersion>
+    <RepositoryRoot Condition="'$(RepositoryRoot)' == ''">$(MSBuildThisFileDirectory)../..</RepositoryRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Compile Include="Probe.cs.txt;Synthesizer.cs.txt;../WindowsSpeechProbe/Host.cs.txt" />
+    <Compile Include="$(RepositoryRoot)/Utilities/Speech.cs;$(RepositoryRoot)/Utilities/Speech.Windows.cs" />
+    <Compile Include="$(RepositoryRoot)/GCSViews/ConfigurationView/ConfigPlanner.SpeechVoice.cs" />
+    <Compile Include="$(RepositoryRoot)/ExtLibs/Utilities/ISpeech.cs;$(RepositoryRoot)/ExtLibs/Utilities/SpeechWording.cs;
+                      $(RepositoryRoot)/ExtLibs/Utilities/Settings.cs;$(RepositoryRoot)/ExtLibs/Utilities/UiText.cs" />
+    <EmbeddedResource Include="$(RepositoryRoot)/ExtLibs/Utilities/Resources/UiText.resx;
+                               $(RepositoryRoot)/ExtLibs/Utilities/Resources/UiText.zh-CN.resx">
+      <ManifestResourceName>MissionPlanner.Utilities.Resources.%(Filename)</ManifestResourceName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

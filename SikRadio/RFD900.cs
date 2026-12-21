@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using MissionPlanner.Radio;
+using MissionPlanner.Utilities;
 using System.IO;
 using System.Reflection;
 
@@ -1904,7 +1905,7 @@ namespace RFD.RFD900
         protected void ShowWrongFirmwareMessageBox()
         {
             {
-                string S = "File doesn't appear to be valid for this radio.  Could not find ";
+                string S = "";
                 var Tokens = GetFirmwareSearchTokens();
                 for (int n = 0; n < Tokens.Length; n++)
                 {
@@ -1912,7 +1913,7 @@ namespace RFD.RFD900
                     {
                         if (n >= (Tokens.Length - 1))
                         {
-                            S += " or ";
+                            S += UiText.Translate(" or ");
                         }
                         else
                         {
@@ -1922,9 +1923,8 @@ namespace RFD.RFD900
                     S += "\"" + Tokens[n] + "\"";
                 }
 
-                S += " in File.";
-
-                System.Windows.Forms.MessageBox.Show(S);
+                System.Windows.Forms.MessageBox.Show(string.Format(
+                    UiText.Translate("File doesn't appear to be valid for this radio.  Could not find {0} in File."), S));
             }
         }
 
@@ -2314,7 +2314,7 @@ namespace RFD.RFD900
         {
             while (!TryFirmwareProgrammingOnce(FilePath, Progress))
             {
-                switch (System.Windows.Forms.MessageBox.Show("Programming firmware failed.  Try again?", "Programming firmware failed.  Try again?", System.Windows.Forms.MessageBoxButtons.YesNoCancel))
+                switch (System.Windows.Forms.MessageBox.Show(UiText.Translate("Programming firmware failed.  Try again?"), UiText.Translate("Programming firmware failed.  Try again?"), System.Windows.Forms.MessageBoxButtons.YesNoCancel))
                 {
                     case System.Windows.Forms.DialogResult.Yes:
                         break;
@@ -2490,7 +2490,7 @@ namespace RFD.RFD900
                         }
                         else
                         {
-                            System.Windows.Forms.MessageBox.Show("The selected firmware is not certified to run on this modem.  Aborting.");
+                            System.Windows.Forms.MessageBox.Show(UiText.Translate("The selected firmware is not certified to run on this modem.  Aborting."));
                             return false;
                         }
                     }

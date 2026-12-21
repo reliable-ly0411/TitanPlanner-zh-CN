@@ -525,8 +525,12 @@ namespace MissionPlanner.Utilities
             return null;
         }
 
+        public static Task<bool> GetVerifiedSITLFileAsync(Uri source, string path, string cacheKey,
+            CancellationToken cancellationToken, TimeSpan? timeout) =>
+            GetVerifiedSITLFileAsync(source, path, cacheKey, cancellationToken, timeout, null);
+
         public static async Task<bool> GetVerifiedSITLFileAsync(Uri source, string path, string cacheKey,
-            CancellationToken cancellationToken, TimeSpan? timeout = null)
+            CancellationToken cancellationToken, TimeSpan? timeout = null, Action<long, long?> progress = null)
         {
             string temporary = path + "." + Guid.NewGuid().ToString("N") + ".new";
             string receipt = path + ".verified";
@@ -580,9 +584,26 @@ namespace MissionPlanner.Utilities
                                 return true;
                         }
 
+                        progress?.Invoke(0, headers.ContentLength);
                         using (var input = await response.Content.ReadAsStreamAsync().ConfigureAwait(false))
                         using (var output = new FileStream(temporary, FileMode.CreateNew))
-                            await input.CopyToAsync(output, 81920, transfer.Token).ConfigureAwait(false);
+                        {
+                            if (progress == null)
+                                await input.CopyToAsync(output, 81920, transfer.Token).ConfigureAwait(false);
+                            else
+                            {
+                                var buffer = new byte[81920];
+                                long received = 0;
+                                int count;
+                                while ((count = await input.ReadAsync(buffer, 0, buffer.Length, transfer.Token)
+                                           .ConfigureAwait(false)) > 0)
+                                {
+                                    await output.WriteAsync(buffer, 0, count, transfer.Token).ConfigureAwait(false);
+                                    received += count;
+                                    progress(received, headers.ContentLength);
+                                }
+                            }
+                        }
 
                         if (headers.ContentLength.HasValue && headers.ContentLength.Value != new FileInfo(temporary).Length)
                             throw new IOException("Downloaded SITL file is incomplete.");

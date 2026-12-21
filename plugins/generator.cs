@@ -1,5 +1,6 @@
 ﻿using MissionPlanner;
 using MissionPlanner.GCSViews;
+using MissionPlanner.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -9,6 +10,13 @@ namespace generator
 {
     public class generator : MyUserControl
     {
+        private static string GeneratorCaption(string source)
+        {
+            var key = "Generator: " + source;
+            var caption = UiText.Translate(key);
+            return caption == key ? source : caption;
+        }
+
         public generator()
         {
             InitializeComponent();
@@ -82,7 +90,8 @@ namespace generator
             // aGaugeSpeed
             // 
             this.aGaugeSpeed.BackColor = System.Drawing.Color.Transparent;
-            this.aGaugeSpeed.BackgroundImage = global::MissionPlanner.Properties.Resources.Gaugebg;
+            this.aGaugeSpeed.BackgroundImage = new System.Resources.ResourceManager(
+                "MissionPlanner.Properties.Resources", typeof(MainV2).Assembly).GetObject("Gaugebg") as System.Drawing.Image;
             this.aGaugeSpeed.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.aGaugeSpeed.BaseArcColor = System.Drawing.Color.Transparent;
             this.aGaugeSpeed.BaseArcRadius = 70;
@@ -105,7 +114,7 @@ namespace generator
         new System.Drawing.Point(10, 10),
         new System.Drawing.Point(10, 10)};
             this.aGaugeSpeed.CapsText = new string[] {
-        " Rate",
+        " " + GeneratorCaption("Rate"),
         "",
         "",
         "",
@@ -255,7 +264,7 @@ namespace generator
             this.runStatusTxt.Name = "runStatusTxt";
             this.runStatusTxt.Size = new System.Drawing.Size(130, 55);
             this.runStatusTxt.TabIndex = 8;
-            this.runStatusTxt.Text = "OK";
+            this.runStatusTxt.Text = GeneratorCaption("OK");
             // 
             // powerLabel
             // 
@@ -266,7 +275,7 @@ namespace generator
             this.powerLabel.Name = "powerLabel";
             this.powerLabel.Size = new System.Drawing.Size(42, 15);
             this.powerLabel.TabIndex = 4;
-            this.powerLabel.Text = "Power";
+            this.powerLabel.Text = UiText.Translate("Power");
             // 
             // voltageLabel
             // 
@@ -277,7 +286,7 @@ namespace generator
             this.voltageLabel.Name = "voltageLabel";
             this.voltageLabel.Size = new System.Drawing.Size(48, 15);
             this.voltageLabel.TabIndex = 3;
-            this.voltageLabel.Text = "Voltage";
+            this.voltageLabel.Text = UiText.Translate("Voltage");
             // 
             // runstatusLabel
             // 
@@ -288,7 +297,7 @@ namespace generator
             this.runstatusLabel.Name = "runstatusLabel";
             this.runstatusLabel.Size = new System.Drawing.Size(67, 15);
             this.runstatusLabel.TabIndex = 2;
-            this.runstatusLabel.Text = "Run Status";
+            this.runstatusLabel.Text = UiText.Translate("Run Status");
             // 
             // runTimeTxt
             // 
@@ -318,7 +327,7 @@ namespace generator
             this.runTimeLabel.Name = "runTimeLabel";
             this.runTimeLabel.Size = new System.Drawing.Size(101, 15);
             this.runTimeLabel.TabIndex = 0;
-            this.runTimeLabel.Text = "Run Time(h:mm)";
+            this.runTimeLabel.Text = UiText.Translate("Run Time(h:mm)");
             // 
             // nextMainTimeLabel
             // 
@@ -328,7 +337,7 @@ namespace generator
             this.nextMainTimeLabel.Name = "nextMainTimeLabel";
             this.nextMainTimeLabel.Size = new System.Drawing.Size(84, 15);
             this.nextMainTimeLabel.TabIndex = 0;
-            this.nextMainTimeLabel.Text = "Next Maint (h)";
+            this.nextMainTimeLabel.Text = UiText.Translate("Next Maint (h)");
             // 
             // generator
             // 
@@ -387,11 +396,33 @@ namespace generator
             public override bool Loaded()
             {
                 gen = new generator();
-                // force it to the top of the container to push down the tabcontrol
                 gen.Dock = DockStyle.Top;
+                viewport = new Panel { Dock = DockStyle.Top, AutoScroll = true };
+                viewport.Controls.Add(gen);
                 loopratehz = 1f;
 
                 return true;
+            }
+
+            private Panel viewport;
+            private Control pane;
+            private volatile bool hasSample;
+
+            private void ResizeViewport(object sender, EventArgs e)
+            {
+                // Keep room for the flight-data tabs without moving the user's splitter.
+                viewport.Height = Math.Min(gen.Height, pane.ClientSize.Height / 2);
+            }
+
+            private void RemovePanel()
+            {
+                if (pane == null)
+                    return;
+
+                pane.SizeChanged -= ResizeViewport;
+                pane = null;
+                viewport.Parent?.Controls.Remove(viewport);
+                viewport.AutoScrollPosition = System.Drawing.Point.Empty;
             }
 
             public override bool Loop()
@@ -401,12 +432,6 @@ namespace generator
                     if (sub == 0)
                         sub = MainV2.comPort.SubscribeToPacketType(MAVLink.MAVLINK_MSG_ID.GENERATOR_STATUS, message =>
                         {
-                            MainV2.instance.BeginInvoke((MethodInvoker)delegate
-                            {
-                                if (!FlightData.instance.tabControlactions.Parent.Controls.Contains(gen))
-                                    FlightData.instance.tabControlactions.Parent.Controls.Add(gen);
-                            });
-
                             var genmsg = (MAVLink.mavlink_generator_status_t)message.data;
                             status = genmsg.status;
                             generator_speed = genmsg.generator_speed;
@@ -414,11 +439,15 @@ namespace generator
                             bus_voltage = genmsg.bus_voltage;
                             run_time = genmsg.runtime;
                             timemaint = genmsg.time_until_maintenance;
+                            hasSample = true;
                             return true;
                         }, 0, 0);
 
                     MainV2.instance.BeginInvoke((MethodInvoker)delegate
                    {
+                       if (!hasSample)
+                           return;
+
                        gen.aGaugeSpeed.Value1 = (float)(generator_speed / 1000.0);
                        uint min = ((run_time) / 60) % 60;
                        uint hour = ((run_time) / 3600);
@@ -435,7 +464,7 @@ namespace generator
 
                            if (currentbit > 0)
                            {
-                               gen.runStatusTxt.Text += currentflag.ToString().ToLower() + " ";
+                               gen.runStatusTxt.Text += GeneratorCaption(currentflag.ToString().ToLower()) + " ";
                            }
                        }          
 
@@ -443,6 +472,15 @@ namespace generator
                        gen.powerTxt.Text =
                            (((float)load_current) *
                                ((float)bus_voltage)).ToString("F2") + "W";
+
+                       if (pane == null)
+                       {
+                           var host = FlightData.instance.panel_persistent;
+                           pane = host.Parent;
+                           pane.SizeChanged += ResizeViewport;
+                           ResizeViewport(pane, EventArgs.Empty);
+                           host.Controls.Add(viewport);
+                       }
                    });
                 }
                 else
@@ -451,6 +489,8 @@ namespace generator
                     {
                         MainV2.comPort.UnSubscribeToPacketType(sub);
                         sub = 0;
+                        hasSample = false;
+                        MainV2.instance.BeginInvoke((MethodInvoker)RemovePanel);
                     }
                 }
 

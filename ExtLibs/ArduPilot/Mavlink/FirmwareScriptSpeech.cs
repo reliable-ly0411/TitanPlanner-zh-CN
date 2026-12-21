@@ -137,8 +137,8 @@ namespace MissionPlanner
                 case Vehicle.FIXED_WING:
                     // ArduPlane can report FIXED_WING on QuadPlane. Match both distinct vocabularies.
                     return Match(Plane, severity, completeRawText) ?? Match(Tune, severity, completeRawText);
-                case Vehicle.VTOL_DUOROTOR:
-                case Vehicle.VTOL_QUADROTOR:
+                case Vehicle.VTOL_TAILSITTER_DUOROTOR:
+                case Vehicle.VTOL_TAILSITTER_QUADROTOR:
                 case Vehicle.VTOL_TILTROTOR:
                     return Match(Tune, severity, completeRawText) ?? Match(Plane, severity, completeRawText);
                 case Vehicle.QUADROTOR:

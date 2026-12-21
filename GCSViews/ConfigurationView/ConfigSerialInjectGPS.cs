@@ -38,6 +38,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         static nmea nmea = new nmea();
 
+        private string activeSeptentrioPort = Utilities.Septentrio.DefaultPorts;
+
         static DroneCAN.DroneCAN can = new DroneCAN.DroneCAN();
         // background thread
         private static System.Threading.Thread t12;
@@ -86,6 +88,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             status_line3 = null;
 
+            ComboBoxCaptions.LocalizePortList(CMB_serialport);
             CMB_serialport.Items.AddRange(SerialPort.GetPortNames());
             CMB_serialport.Items.Add("UDP Host");
             CMB_serialport.Items.Add("UDP Client");
@@ -587,7 +590,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             try
             {
-                await Utilities.Septentrio.ConfigureBaseReceiver(comPort);
+                activeSeptentrioPort = await Utilities.Septentrio.ConfigureBaseReceiver(comPort);
                 await UpdateSeptentrioBasePosition();
                 await UpdateSeptentrioRTCMSettings();
 
@@ -636,6 +639,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         {
                             this.lbl_status1.Text = line1;
                             this.lbl_status2.Text = line2;
+                            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+                            {
+                                // The padded live rates can extend into the next caption.
+                                int gap = label4.Font.Height / 2;
+                                label4.Left = lbl_status1.Right + gap;
+                                lbl_status2.Left = label4.Right + gap;
+                            }
                             this.lbl_status3.Text = line3;
                             this.labelmsgseen.Text = line4;
                         }
@@ -1204,7 +1214,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             updateLabel(String.Format("{0,10} bps", bps),
-                String.Format("{0,10} bps sent", bpsusefull), status_line3,
+                String.Format(UiText.Translate("{0,10} bps sent"), bpsusefull), status_line3,
                 sb.ToString());
             bps = 0;
             bpsusefull = 0;
@@ -1575,7 +1585,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         /// <exception cref="FormatException" />
         /// <exception cref="InvalidOperationException" />
         private async Task UpdateSeptentrioRTCMSettings()
-        {
+        { 
             Utilities.Septentrio.RTCMSignals signals = Utilities.Septentrio.RTCMSignals.None;
             Utilities.Septentrio.RTCMLevel level;
             float rtcmInterval;
@@ -1604,7 +1614,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     break;
             }
 
-            await Utilities.Septentrio.SetEnabledRTCM(comPort, level, signals);
+            string targetPorts = string.IsNullOrWhiteSpace(activeSeptentrioPort) ? Utilities.Septentrio.DefaultPorts : activeSeptentrioPort;
+            await Utilities.Septentrio.SetEnabledRTCM(comPort, level, signals, targetPorts);
 
             Settings.Instance["SerialInjectGPS_SeptentrioGPS"] = chk_septentriogps.Checked.ToString();
             Settings.Instance["SerialInjectGPS_SeptentrioGLONASS"] = chk_septentrioglonass.Checked.ToString();
@@ -1639,12 +1650,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (FormatException ex) {
                 log.Error(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval isn't a valid number"
+                    ? UiText.Translate("The RTCM interval isn't a valid number") : ex.Message);
             }
             catch (InvalidOperationException ex)
             {
                 this.LogError(ex.Message);
-                CustomMessageBox.Show(ex.Message);
+                CustomMessageBox.Show(ex.Message == "The RTCM interval should be between 0,1 and 600"
+                    ? UiText.Translate("The RTCM interval should be between 0,1 and 600") : ex.Message);
             }
         }
 

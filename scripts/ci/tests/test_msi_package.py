@@ -42,6 +42,17 @@ class MsiTests(unittest.TestCase):
             self.assertEqual('[INSTALLFOLDER]MissionPlanner.exe', shortcut.attrib['Target'])
             self.assertNotIn('Icon', shortcut.attrib)
 
+    def test_product_code_tracks_both_source_and_installer_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def product(sha, run):
+                return author(Path(tmp), sha, msi_version(run)).find(f'{{{NS}}}Product').attrib
+
+            first = product('a' * 40, 65535)
+            self.assertEqual(first, product('a' * 40, 65535))
+            for other in (product('a' * 40, 65536), product('b' * 40, 65535)):
+                self.assertNotEqual(first['Id'], other['Id'])
+                self.assertEqual(first['UpgradeCode'], other['UpgradeCode'])
+
     def test_version_monotonic_and_bounded(self):
         self.assertEqual('1.0.1', msi_version(1))
         self.assertEqual('1.1.0', msi_version(65536))

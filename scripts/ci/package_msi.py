@@ -32,7 +32,7 @@ def msi_version(run_number):
 
 def author(payload, sha, version):
     root = ET.Element('{'+NS+'}Wix')
-    product_code = str(uuid.uuid5(UPGRADE, sha))
+    product_code = str(uuid.uuid5(UPGRADE, f'product:{sha}:{version}'))
     product = add(root, 'Product', Id=product_code, Name='TitanPlanner-zh-CN',
                   Language='2052', Codepage='936', Version=version, Manufacturer='TitanPlanner-zh-CN contributors', UpgradeCode=str(UPGRADE))
     add(product, 'Package', InstallerVersion='500', Compressed='yes', InstallScope='perUser', Platform='x64', SummaryCodepage='936')

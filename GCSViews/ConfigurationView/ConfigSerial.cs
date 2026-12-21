@@ -89,7 +89,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -206,7 +206,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     if (ctsValue == 2)
                     {
-                        uartName = uartName + " (RTS/CTS Auto)";
+                        uartName = uartName + UiText.Translate(" (RTS/CTS Auto)");
                     }
                 }
                 //Port Name Label
@@ -430,7 +430,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                             setLabelOptions(portName + "_OPTIONS", optLabel);
                     });
                 }
-                noteLabel.Text = portName + " : " + rule.comment;
+                noteLabel.Text = portName + " : " + (rule.comment == null ? "" : UiText.Translate(rule.comment));
             }
             else
             {
@@ -455,7 +455,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             if (mavlinkPorts >= 4)
             {
-                noteLabel.Text = noteLabel.Text + UiText.Translate("\r\nWarning: Maximum number of Mavlink ports are 5 including the USB port!");
+                noteLabel.Text = noteLabel.Text + UiText.Translate("\r\nWarning: at most 5 Mavlink ports including USB (8 on 4.6+ boards with more than 1MB flash)!");
             }
        }
 

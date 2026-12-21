@@ -542,7 +542,13 @@ namespace MissionPlanner.Controls
             OfflineMapPack.GetSizeKm(region.Bounds, out widthKm, out heightKm);
             _valSize.Text = string.Format(CultureInfo.CurrentCulture, "{0:0.#} × {1:0.#} km", widthKm, heightKm);
             _valAdded.Text = region.Created.ToString("yyyy-MM-dd HH:mm");
-            _valSource.Text = region.Source ?? "";
+            // Translate only built-in descriptions. Leave the stored source and path intact.
+            const string importPrefix = "Imported from ";
+            var source = region.Source ?? "";
+            _valSource.Text = source == "Downloaded" ? UiText.Translate("Downloaded")
+                : source.StartsWith(importPrefix, StringComparison.Ordinal)
+                    ? UiText.Format($"Imported from {source.Substring(importPrefix.Length)}")
+                    : source;
 
             OfflineMapPack.RegionStats stats;
             if (_stats.TryGetValue(region.Id, out stats))
@@ -787,7 +793,7 @@ namespace MissionPlanner.Controls
             using (var dlg = new SaveFileDialog
             {
                 Title = UiText.Translate("Export offline map pack"),
-                Filter = OfflineMapPack.FileFilter,
+                Filter = UiText.Translate(OfflineMapPack.FileFilter),
                 DefaultExt = OfflineMapPack.FileExtension,
                 AddExtension = true,
                 OverwritePrompt = true,
@@ -830,7 +836,7 @@ namespace MissionPlanner.Controls
             using (var dlg = new OpenFileDialog
             {
                 Title = UiText.Translate("Import offline map pack"),
-                Filter = OfflineMapPack.FileFilter,
+                Filter = UiText.Translate(OfflineMapPack.FileFilter),
                 DefaultExt = OfflineMapPack.FileExtension,
                 InitialDirectory = Settings.Instance.GetString(LastDirSetting, Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments))
             })

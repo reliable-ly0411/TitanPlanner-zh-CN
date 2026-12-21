@@ -204,10 +204,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             TXT_info.Clear();
 
-            if (Value.Contains(","))
-                Value = Value.Replace(",", ".");
-
-            var value = float.Parse(Value, CultureInfo.InvariantCulture);
+            var value = DecimalInput.Parse(Value);
 
             var rc = ((RangeControl)sender);
             log.Info(rc.Name + " " + rc.Value);
@@ -223,14 +220,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 CustomMessageBox.Show(UiText.Translate("Failed to change setting ") + ex.Message);
                 return;
             }
-            TXT_info.AppendText("set " + rc.Name + " " + rc.Value + "\r\n");
+            TXT_info.AppendText(UiText.Translate("set ") + rc.Name + " " + rc.Value + "\r\n");
 
             foreach (var item in relitems)
             {
                 try
                 {
                     MainV2.comPort.setParam(item.paramaname, value * item.multiplier);
-                    TXT_info.AppendText("set " + item.paramaname + " " + value * item.multiplier + "\r\n");
+                    TXT_info.AppendText(UiText.Translate("set ") + item.paramaname + " " + value * item.multiplier + "\r\n");
                 }
                 catch (Exception ex)
                 {

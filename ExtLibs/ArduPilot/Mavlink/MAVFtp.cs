@@ -41,6 +41,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
         /// incremented anytime its not a retransmit
         private uint16_t seq_no = 0;
+        // Retain a matching open ACK even when cancellation wins, so its owner can close it.
+        public byte? ReadSession { get; private set; }
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<(uint, int), object> locker =
             new System.Collections.Concurrent.ConcurrentDictionary<(uint, int), object>();
@@ -54,6 +56,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
             _mavint = mavint;
             _sysid = sysid;
             _compid = compid;
+            fileTransferProtocol.target_system = (byte)sysid;
+            fileTransferProtocol.target_component = compid;
 
             transferLock = locker.GetOrAdd((sysid, compid), key => new object());
         }
@@ -589,13 +593,17 @@ namespace MissionPlanner.ArduPilot.Mavlink
                     return null;
                 if (seq_no == 0)
                     seq_no = unchecked((ushort)(0x4000 | (Environment.TickCount & 0x3fff)));
-                if (!OpenFile(file, out var size, cancel, resetIfBusy: false))
+                if (!kCmdOpenFileRO(file, out var size, cancel, resetOnNoSessions: false) || !ReadSession.HasValue)
                     return null;
+                var session = ReadSession.Value;
                 try
                 {
                     if (size <= 0 || size > limit || cancel.IsCancellationRequested)
                         return null;
-                    var result = kCmdBurstReadFile(file, size, cancel);
+                    // Burst reads use session zero. Leave that session alone if the server assigned another.
+                    var result = session == 0
+                        ? kCmdBurstReadFile(file, size, cancel)
+                        : kCmdReadFile(file, size, cancel, session: session);
                     if (!cancel.IsCancellationRequested && result?.Length == size)
                         return result;
                     result?.Dispose();
@@ -604,7 +612,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
                 finally
                 {
                     if (!cancel.IsCancellationRequested)
-                        TerminateSession(cancel);
+                        TerminateSession(session, cancel);
                 }
             }
         }
@@ -673,10 +681,11 @@ namespace MissionPlanner.ArduPilot.Mavlink
         }
 
         public bool kCmdOpenFileRO(string file, out int size, CancellationTokenSource cancel) =>
-            OpenFile(file, out size, cancel, resetIfBusy: true);
+            kCmdOpenFileRO(file, out size, cancel, true);
 
-        private bool OpenFile(string file, out int size, CancellationTokenSource cancel, bool resetIfBusy)
+        public bool kCmdOpenFileRO(string file, out int size, CancellationTokenSource cancel, bool resetOnNoSessions)
         {
+            ReadSession = null;
             fileTransferProtocol.target_system = (byte)(_sysid);
             fileTransferProtocol.target_component = _compid;
             fileTransferProtocol.target_network = 0;
@@ -695,18 +704,17 @@ namespace MissionPlanner.ArduPilot.Mavlink
             var localsize = size;
             var sub = _mavint.SubscribeToPacketType(MAVLink.MAVLINK_MSG_ID.FILE_TRANSFER_PROTOCOL, message =>
             {
+                var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
+                FTPPayloadHeader ftphead = msg.payload;
+                if (payload.opcode != ftphead.req_opcode || (ushort)(payload.seq_number + 1) != ftphead.seq_number)
+                    return true;
+                if (ftphead.opcode == FTPOpcode.kRspAck) ReadSession = ftphead.session;
                 if (cancel != null && cancel.IsCancellationRequested)
                 {
                     timeout.RetriesCurrent = 999;
                     log.Info($"cancel {payload.opcode}");
                     return true;
                 }
-
-                var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
-                FTPPayloadHeader ftphead = msg.payload;
-                if (!resetIfBusy && (payload.opcode != ftphead.req_opcode ||
-                    unchecked((ushort)(payload.seq_number + 1)) != ftphead.seq_number))
-                    return true;
                 // error at far end
                 if (ftphead.opcode == FTPOpcode.kRspNak)
                 {
@@ -740,21 +748,21 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                     if (errorcode == FTPErrorCode.kErrNoSessionsAvailable)
                     {
-                        if (resetIfBusy)
+                        if (resetOnNoSessions)
                         {
                             kCmdResetSessions();
                             timeout.RetriesCurrent = 0;
                         }
                         else
+                        {
                             timeout.Retries = 0;
+                            ex = new IOException("Camera has no free MAVFTP sessions");
+                        }
                     }
 
                     return true;
                 }
 
-                // not for us or bad seq no
-                if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
-                    return true;
                 // only ack's
                 if (ftphead.opcode != FTPOpcode.kRspAck)
                     return true;
@@ -1636,7 +1644,10 @@ namespace MissionPlanner.ArduPilot.Mavlink
             return ans;
         }
 
-        public MemoryStream kCmdReadFile(string file, int size, CancellationTokenSource cancel, byte readsize = rwSize)
+        public MemoryStream kCmdReadFile(string file, int size, CancellationTokenSource cancel, byte readsize = rwSize) =>
+            kCmdReadFile(file, size, cancel, session: 0, readsize: readsize);
+
+        public MemoryStream kCmdReadFile(string file, int size, CancellationTokenSource cancel, byte session, byte readsize = rwSize)
         {
             RetryTimeout timeout = new RetryTimeout();
             var payload = new FTPPayloadHeader()
@@ -1644,7 +1655,7 @@ namespace MissionPlanner.ArduPilot.Mavlink
                 opcode = FTPOpcode.kCmdReadFile,
                 seq_number = seq_no++,
                 offset = 0,
-                session = 0,
+                session = session,
                 size = readsize
             };
             fileTransferProtocol.payload = payload;
@@ -1663,6 +1674,9 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                 var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
                 FTPPayloadHeader ftphead = msg.payload;
+                if (payload.opcode != ftphead.req_opcode || (ushort)(payload.seq_number + 1) != ftphead.seq_number)
+                    return true;
+                if (ftphead.session != session && ftphead.opcode == FTPOpcode.kRspAck) return true;
                 //log.Debug("got " + ftphead.ToJSON());
                 // error at far end
                 if (ftphead.opcode == FTPOpcode.kRspNak)
@@ -1694,9 +1708,6 @@ namespace MissionPlanner.ArduPilot.Mavlink
                     return true;
                 }
 
-                // not for us or bad seq no
-                if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
-                    return true;
                 // only ack's
                 if (ftphead.opcode != FTPOpcode.kRspAck)
                     return true;
@@ -2052,15 +2063,17 @@ namespace MissionPlanner.ArduPilot.Mavlink
             return ans;
         }
 
-        public bool kCmdTerminateSession() => TerminateSession(null);
+        public bool kCmdTerminateSession() => kCmdTerminateSession(0);
 
-        private bool TerminateSession(CancellationTokenSource cancel)
+        public bool kCmdTerminateSession(byte session) => TerminateSession(session, null);
+
+        private bool TerminateSession(byte session, CancellationTokenSource cancel)
         {
             var payload = new FTPPayloadHeader()
             {
                 opcode = FTPOpcode.kCmdTerminateSession,
                 seq_number = seq_no++,
-                session = 0
+                session = session
             };
             fileTransferProtocol.payload = payload;
             log.Info("get " + payload.opcode);
@@ -2224,6 +2237,9 @@ namespace MissionPlanner.ArduPilot.Mavlink
 
                     var msg = (MAVLink.mavlink_file_transfer_protocol_t) message.data;
                     FTPPayloadHeader ftphead = msg.payload;
+                    // not for us or bad seq no - checked before a NAK too, so a reply to another request can't abort this write
+                    if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
+                        return true;
                     // error at far end
                     if (ftphead.opcode == FTPOpcode.kRspNak)
                     {
@@ -2251,13 +2267,10 @@ namespace MissionPlanner.ArduPilot.Mavlink
                         return true;
                     }
 
-                    // not for us or bad seq no
-                    if (payload.opcode != ftphead.req_opcode || payload.seq_number + 1 != ftphead.seq_number)
-                        return true;
                     // only ack's
                     if (ftphead.opcode != FTPOpcode.kRspAck)
                         return true;
-                    if ((payload.offset - destoffset) >= size)
+                    if ((payload.offset - destoffset) + payload.data.Length >= size)
                     {
                         timeout.Complete = true;
                         return true;
@@ -2296,7 +2309,8 @@ namespace MissionPlanner.ArduPilot.Mavlink
                     _mavint.sendPacket(fileTransferProtocol, _sysid, _compid);
                 };
                 var ans = timeout.DoWork();
-                Progress?.Invoke(friendlyname, 100);
+                if (ans && ex == null)
+                    Progress?.Invoke(friendlyname, 100);
                 _mavint.UnSubscribeToPacketType(sub);
                 if (ex != null)
                     throw ex;

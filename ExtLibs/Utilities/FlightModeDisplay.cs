@@ -34,7 +34,7 @@ namespace MissionPlanner.Utilities
             "Auto: Landing", "Auto: Ready", "Auto: Takeoff", "Autoland", "Autorotate", "Autotune",
             "Avoid Adsb", "Brake", "Circle", "Cruise", "Dock", "Drift",
             "FBWA", "FBWB", "Flip", "Flowhold", "Fly By Wire A", "Fly By Wire B",
-            "Follow", "Guided", "Guided Nogps", "Heli Autorotate", "Hold", "Initialising",
+            "Follow", "Glide", "Guided", "Guided Nogps", "Heli Autorotate", "Hold", "Initialising",
             "Initializing", "Land", "Loiter", "Loiter Alt QLAND", "Loiter To QLAND", "Manual",
             "Motordetect", "Offboard Control", "Poshold", "Position Control", "QACRO", "QAUTOTUNE",
             "QHOVER", "QLAND", "QLOITER", "QRTL", "QSTABILIZE", "RTL",

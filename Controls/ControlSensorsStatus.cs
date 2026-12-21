@@ -1,14 +1,19 @@
-﻿using System;
+﻿using MissionPlanner.Utilities;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace MissionPlanner.Controls
 {
+    /// <summary>
+    /// The selected vehicle's sensors as SYS_STATUS reports them: enabled, present, and healthy. Those present come
+    /// first; the rest are dimmed, as their health means nothing.
+    /// </summary>
     public partial class ControlSensorsStatus : UserControl
     {
-        private static readonly string[] SensorNames = Enum.GetNames(typeof(MAVLink.MAV_SYS_STATUS_SENSOR));
-        private const string SensorPrefix = "MAV_SYS_STATUS_";
         private static readonly Dictionary<string, string> SensorHelp = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["3D_GYRO"] = "三轴陀螺仪：测量机体绕三个轴的转动角速度。",
@@ -44,184 +49,236 @@ namespace MissionPlanner.Controls
             ["PROPULSION"] = "推进系统：表示飞控报告的动力系统状态。",
             ["EXTENSION_USED"] = "扩展状态标志：表示系统状态还使用了扩展字段，并非一个传感器。"
         };
+
         private static readonly string[] ColumnHelp =
         {
-            "从左到右：启用（En/Dis）、存在（Present/No）、健康（Ok/Bad）。",
-            "启用：En 表示已启用；Dis 表示未启用。",
-            "存在：Present 表示飞控报告存在；No 表示未报告存在。",
-            "健康：Ok 表示飞控报告健康；Bad 表示健康位未置位。未连接或未报告时，不能据此判定故障。"
+            "从左到右：启用、存在、健康状态。",
+            "启用：“开启”表示已启用，“关闭”表示未启用。",
+            "存在：“是”表示飞控报告存在，“否”表示未报告存在。",
+            "健康：“正常”表示飞控报告健康，“异常”表示健康位未置位。未报告存在时显示短横线。"
         };
 
-        private Font readableFont;
         private ToolTip chineseToolTip;
+
+        internal void UseReadableLayout(Font font, bool showChineseHelp)
+        {
+            Font = font;
+            if (showChineseHelp && chineseToolTip == null)
+                chineseToolTip = new ToolTip(components) { InitialDelay = 400, AutoPopDelay = 9000 };
+            if (chineseToolTip != null)
+                chineseToolTip.Active = showChineseHelp;
+            if (Dock == DockStyle.None)
+            {
+                int nameWidth = Sensors.Max(sensor => TextRenderer.MeasureText(SensorLabel(sensor.Name), font).Width);
+                Size = new Size(nameWidth + 12 + Headings.Sum(title => ColumnWidth(title)),
+                    RowHeight * (Sensors.Length + 1));
+            }
+        }
+
+        private static string[] Headings => new[] {UiText.Translate("Enabled"), UiText.Translate("Present"), UiText.Translate("Health")};
+        private int ColumnWidth(string title) => TextRenderer.MeasureText(title, Font).Width + 8;
+
+        // The grid is owner-drawn. Resolve the row in the same presence order and scroll position as OnPaint.
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (chineseToolTip == null || !chineseToolTip.Active)
+                return;
+
+            string tip = null;
+            int row = (e.Y - AutoScrollPosition.Y) / RowHeight;
+            if (shown.Seen && row >= 0 && row <= Sensors.Length)
+            {
+                var headings = Headings;
+                int column = headings.Length;
+                int right = ClientSize.Width - 4;
+                while (column > 0 && e.X < (right -= ColumnWidth(headings[column - 1])))
+                    column--;
+                if (row == 0)
+                    tip = ColumnHelp[column] + Environment.NewLine + SensorHelp["EXTENSION_USED"];
+                else
+                {
+                    var sensor = Sensors.OrderBy(s => (shown.Present & s.Bit) == 0).ElementAt(row - 1);
+                    string key = ((MAVLink.MAV_SYS_STATUS_SENSOR)sensor.Bit).ToString()
+                        .Replace("MAV_SYS_STATUS_", "").Trim('_');
+                    if (!SensorHelp.TryGetValue(key, out string description))
+                        description = sensor.Name + "：飞控报告的系统状态。";
+                    tip = description + Environment.NewLine + ColumnHelp[column];
+                }
+            }
+            if (chineseToolTip.GetToolTip(this) != (tip ?? ""))
+                chineseToolTip.SetToolTip(this, tip);
+        }
+
+        protected override void OnScroll(ScrollEventArgs se)
+        {
+            base.OnScroll(se);
+            chineseToolTip?.SetToolTip(this, null);
+        }
+
+        private static readonly Dictionary<string, string> Names = new Dictionary<string, string>
+        {
+            {"3D_GYRO", "Gyro"},
+            {"3D_ACCEL", "Accelerometer"},
+            {"3D_MAG", "Compass"},
+            {"3D_GYRO2", "Gyro 2"},
+            {"3D_ACCEL2", "Accelerometer 2"},
+            {"3D_MAG2", "Compass 2"},
+            {"ABSOLUTE_PRESSURE", "Barometer"},
+            {"DIFFERENTIAL_PRESSURE", "Airspeed"},
+            {"ANGULAR_RATE_CONTROL", "Rate Control"},
+            {"ATTITUDE_STABILIZATION", "Attitude Control"},
+            {"Z_ALTITUDE_CONTROL", "Altitude Control"},
+            {"XY_POSITION_CONTROL", "Position Control"},
+            {"RC_RECEIVER", "RC Receiver"},
+            {"PREARM_CHECK", "Pre-arm Checks"},
+            {"GPS", "GPS"},
+            {"AHRS", "AHRS"},
+        };
+
+        private static readonly (uint Bit, string Name)[] Sensors = Enum.GetValues(typeof(MAVLink.MAV_SYS_STATUS_SENSOR))
+            .Cast<MAVLink.MAV_SYS_STATUS_SENSOR>()
+            .Where(s => s != MAVLink.MAV_SYS_STATUS_SENSOR.MAV_SYS_STATUS_EXTENSION_USED)
+            .Select(s => ((uint) s, Pretty(s.ToString())))
+            .ToArray();
+
+        private (bool Seen, uint Enabled, uint Present, uint Health) shown;
 
         public ControlSensorsStatus()
         {
             InitializeComponent();
-
-            tableLayoutPanel1.ColumnCount = SensorNames.Length;
+            DoubleBuffered = true;
+            ResizeRedraw = true;
+            AutoScroll = true;
         }
 
-        internal void UseReadableLayout(Font font, bool showChineseHelp)
+        private static string SensorLabel(string name) =>
+            name == "Terrain" && CultureInfo.CurrentUICulture.Name == "zh-CN"
+                ? UiText.Translate("Terrain data")
+                : UiText.Translate(name);
+
+        private static string Pretty(string name)
         {
-            readableFont = font;
-            if (showChineseHelp && chineseToolTip == null)
-                chineseToolTip = new ToolTip(components) { InitialDelay = 400, AutoPopDelay = 9000 };
-
-            AutoSize = false;
-            tableLayoutPanel1.ColumnCount = 4;
-            tableLayoutPanel1.RowCount = SensorNames.Length;
-            tableLayoutPanel1.RowStyles.Clear();
-            int rowHeight = font.Height + Math.Max(3, font.Height / 4);
-            for (int row = 0; row < SensorNames.Length; row++)
-                tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, rowHeight));
-
-            int nameWidth = 0;
-            foreach (string name in SensorNames)
-                nameWidth = Math.Max(nameWidth, TextRenderer.MeasureText(GetDisplayName(name), font).Width);
-            int statusWidth = TextRenderer.MeasureText("Present", font).Width + 8;
-            for (int column = 1; column < 4; column++)
-                tableLayoutPanel1.ColumnStyles[column].Width = statusWidth;
-
-            Size = new Size(nameWidth + 12 + 3 * statusWidth, SensorNames.Length * rowHeight);
-            foreach (Label label in tableLayoutPanel1.Controls)
-                ConfigureReadableCell(label, tableLayoutPanel1.GetColumn(label), tableLayoutPanel1.GetRow(label));
+            name = name.Replace("MAV_SYS_STATUS_", "").Trim('_');
+            if (Names.TryGetValue(name, out var pretty))
+                return pretty;
+            return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(name.Replace('_', ' ').ToLowerInvariant());
         }
 
-        private static string GetDisplayName(string name)
-        {
-            return name.Replace("MAV_SYS_STATUS", "").Replace("_", " ").Trim();
-        }
+        private int RowHeight => Font.Height + 8;
 
-        private Label NewStatusCell(int column, int row)
+        private static (bool, uint, uint, uint) Read()
         {
-            var label = new Label
-            {
-                Margin = new Padding(0), Padding = new Padding(0)
-            };
-            if (readableFont == null)
-            {
-                var legacyFont = new Font(Font.FontFamily, 5);
-                label.Font = legacyFont;
-                label.Disposed += (sender, args) => legacyFont.Dispose();
-            }
-            else
-            {
-                ConfigureReadableCell(label, column, row);
-            }
-            return label;
-        }
-
-        private void ConfigureReadableCell(Label label, int column, int row)
-        {
-            label.Font = readableFont;
-            label.Dock = DockStyle.Fill;
-            label.TextAlign = column == 0 ? ContentAlignment.MiddleLeft : ContentAlignment.MiddleCenter;
-
-            if (chineseToolTip == null)
-                return;
-            string name = SensorNames[row];
-            if (name.StartsWith(SensorPrefix, StringComparison.Ordinal))
-                name = name.Substring(SensorPrefix.Length);
-            if (name.StartsWith("SENSOR_", StringComparison.Ordinal))
-                name = name.Substring("SENSOR_".Length);
-            name = name.TrimStart('_');
-            if (!SensorHelp.TryGetValue(name, out string description))
-                description = GetDisplayName(SensorNames[row]) + "：飞控报告的系统状态。";
-            chineseToolTip.SetToolTip(label, description + Environment.NewLine + ColumnHelp[column]);
+            var cs = MainV2.comPort?.MAV?.cs;
+            if (cs == null)
+                return (false, 0, 0, 0);
+            return (cs.sensors_present.seen, cs.sensors_enabled.Value, cs.sensors_present.Value, cs.sensors_health.Value);
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-
-            update();
-
+            shown = Read();
+            AutoScrollMinSize = new Size(0, RowHeight * (Sensors.Length + 1));
             timer1.Start();
         }
 
-        public void update()
+        protected override void OnFontChanged(EventArgs e)
         {
-            for (int row = 0; row < SensorNames.Length; row++)
-            {
-                if (tableLayoutPanel1.GetControlFromPosition(0, row) != null)
-                    continue;
-
-                var label = NewStatusCell(0, row);
-                label.Text = GetDisplayName(SensorNames[row]);
-                tableLayoutPanel1.Controls.Add(label, 0, row);
-            }
-
-            // enabled
-            var a = 0;
-            var mask = 1;
-            foreach (var name in SensorNames)
-            {
-                if ((MainV2.comPort.MAV.cs.sensors_enabled.Value & mask) > 0)
-                {
-                    updateLabel(1, a, "En", Color.Green);
-                }
-                else
-                {
-                    updateLabel(1, a, "Dis", Color.Red);
-                }
-                mask = mask << 1;
-                a++;
-            }
-
-            // present
-            a = 0;
-            mask = 1;
-            foreach (var name in SensorNames)
-            {
-                if ((MainV2.comPort.MAV.cs.sensors_present.Value & mask) > 0)
-                {
-                    updateLabel(2, a, "Present", Color.Green);
-                }
-                else
-                {
-                    updateLabel(2, a, "No", Color.Red);
-                }
-                mask = mask << 1;
-                a++;
-            }
-
-            // health
-            a = 0;
-            mask = 1;
-            foreach (var name in SensorNames)
-            {
-                if ((MainV2.comPort.MAV.cs.sensors_health.Value & mask) > 0)
-                {
-                    updateLabel(3, a, "Ok", Color.Green);
-                }
-                else
-                {
-                    updateLabel(3, a, "Bad", Color.Red);
-                }
-                mask = mask << 1;
-                a++;
-            }
-        }
-
-        private void updateLabel(int coloum, int row, string text, Color color)
-        {
-            var ctl = tableLayoutPanel1.GetControlFromPosition(coloum, row);
-
-            if (ctl == null)
-            {
-                ctl = NewStatusCell(coloum, row);
-                tableLayoutPanel1.Controls.Add(ctl, coloum, row);
-            }
-
-            ctl.Text = text;
-            if (color != null)
-                ctl.BackColor = color;
+            base.OnFontChanged(e);
+            AutoScrollMinSize = new Size(0, RowHeight * (Sensors.Length + 1));
         }
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-            update();
+            var now = Read();
+            if (now.Equals(shown))
+                return;
+            if (now.Item1 != shown.Seen || now.Item3 != shown.Present)
+                chineseToolTip?.SetToolTip(this, null);
+            shown = now;
+            Invalidate();
+        }
+
+        private static Color Blend(Color from, Color to, double amount)
+        {
+            return Color.FromArgb(
+                (int) (from.R + (to.R - from.R) * amount),
+                (int) (from.G + (to.G - from.G) * amount),
+                (int) (from.B + (to.B - from.B) * amount));
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            var g = e.Graphics;
+            var fore = ForeColor;
+            var dim = Blend(BackColor, ForeColor, 0.5);
+            var line = Blend(BackColor, ForeColor, 0.15);
+            bool dark = BackColor.GetBrightness() < 0.5f;
+            var good = dark ? Color.FromArgb(102, 187, 106) : Color.FromArgb(46, 125, 50);
+            var bad = dark ? Color.FromArgb(239, 83, 80) : Color.FromArgb(198, 40, 40);
+
+            if (!shown.Seen)
+            {
+                TextRenderer.DrawText(g, UiText.Translate("Connect to see the vehicle's sensors."), Font, ClientRectangle, dim,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak);
+                return;
+            }
+
+            int row = RowHeight;
+            int width = ClientSize.Width;
+            int top = AutoScrollPosition.Y;
+
+            // three columns on the right, each as wide as its heading; the name has the rest
+            var headings = Headings;
+            var lefts = new int[headings.Length];
+            var widths = new int[headings.Length];
+            int right = width - 4;
+            for (int c = headings.Length - 1; c >= 0; c--)
+            {
+                widths[c] = ColumnWidth(headings[c]);
+                right -= widths[c];
+                lefts[c] = right;
+            }
+
+            void Cell(string text, int column, int cellTop, Color color)
+            {
+                TextRenderer.DrawText(g, text, Font, new Rectangle(lefts[column], cellTop, widths[column], row), color,
+                    TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+            }
+
+            var nameFlags = TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
+                            TextFormatFlags.NoPrefix;
+            int nameWidth = lefts[0] - 4;
+
+            TextRenderer.DrawText(g, UiText.Translate("Sensor"), Font, new Rectangle(4, top, nameWidth, row), dim, nameFlags);
+            for (int c = 0; c < headings.Length; c++)
+                Cell(headings[c], c, top, dim);
+            using (var pen = new Pen(line))
+                g.DrawLine(pen, 4, top + row - 1, width - 4, top + row - 1);
+
+            int y = top + row;
+            foreach (var sensor in Sensors.OrderBy(s => (shown.Present & s.Bit) == 0))
+            {
+                bool enabled = (shown.Enabled & sensor.Bit) != 0;
+                bool present = (shown.Present & sensor.Bit) != 0;
+                bool healthy = (shown.Health & sensor.Bit) != 0;
+
+                if (y + row >= 0 && y <= ClientSize.Height)
+                {
+                    TextRenderer.DrawText(g, SensorLabel(sensor.Name), Font, new Rectangle(4, y, nameWidth, row),
+                        present ? fore : dim, nameFlags);
+                    Cell(enabled ? UiText.Translate("On") : UiText.Translate("Off"), 0, y, enabled ? fore : dim);
+                    Cell(present ? UiText.Translate("Yes") : UiText.Translate("No"), 1, y, present ? fore : dim);
+                    if (present)
+                        Cell(healthy ? (CultureInfo.CurrentUICulture.Name == "zh-CN" ? UiText.Translate("Healthy") : "OK") : UiText.Translate("Bad"), 2, y, healthy ? good : bad);
+                    else
+                        Cell("–", 2, y, dim);
+                }
+
+                y += row;
+            }
         }
     }
 }

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CATALOG = ROOT / 'localization/zh-Hans/ui-translations.json'
 # 可替换为其他语言后缀，例如 zh-Hant；须同时提供对应语言词典。
 LANGUAGE = 'zh-CN'
-DISPLAY_KEY = re.compile(r'\.(Text|ToolTip|ToolTipText|HeaderText|Title|Items\d*)$')
+DISPLAY_KEY = re.compile(r'\.(Text|ToolTip|ToolTipText|HeaderText|Title|Filter|Items\d*)$')
 
 
 def resources():
@@ -67,6 +67,8 @@ def main():
         if override is None and key in entries and entries[key] != english and entries[key].strip():
             continue
         translation = override if override is not None else catalog[english]
+        if key.endswith('.Filter') and translation.split('|')[1::2] != english.split('|')[1::2]:
+            raise ValueError(f'文件筛选模式发生变化: {target}:{key}')
         node = f'  <data name={quoteattr(key)} xml:space="preserve"><value>{escape(translation)}</value></data>'
         pattern = r'  <data\s+name="' + re.escape(key) + r'"[^>]*>.*?</data>'
         if key in entries:

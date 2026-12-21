@@ -102,8 +102,25 @@ def sync(branch, github=False):
             git_update(upstream, ref, current, target)
         if remote_sha(destination, ref) != target:
             raise RuntimeError(f'{branch} did not match {target} after the update')
-        if remote_sha(upstream, UPSTREAM_REF) != target:
-            raise RuntimeError('upstream master moved during synchronization')
+        latest = remote_sha(upstream, UPSTREAM_REF)
+        if latest != target:
+            # Only a confirmed forward move after successful readback can wait.
+            if not latest:
+                raise RuntimeError('upstream master disappeared during synchronization')
+            if github:
+                project = upstream.removeprefix('https://github.com/').removesuffix('.git')
+                status = subprocess.check_output([
+                    'gh', 'api', f'repos/{project}/compare/{target}...{latest}?per_page=1',
+                    '--jq', '.status'], text=True).strip()
+                forward = status == 'ahead'
+            else:
+                git('fetch', '--no-tags', '--no-recurse-submodules', upstream, UPSTREAM_REF)
+                forward = (git('rev-parse', 'FETCH_HEAD') == latest and
+                           subprocess.run(['git', 'merge-base', '--is-ancestor', target, latest]).returncode == 0)
+            if not forward:
+                raise RuntimeError('upstream history changed during synchronization')
+            print(f'::warning::{branch} verified at {target}; upstream advanced to {latest}. '
+                  'The next sync will pick it up.')
     result = 'already exact' if current == target else 'fast-forwarded'
     message = f'{branch} {result} at {target} ({upstream} master)'
     print(message)

@@ -91,7 +91,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             CustomMessageBox.Show(UiText.Translate("This is beta, please confirm the output file"));
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "tlog or bin/log|*.tlog;*.bin;*.log";
+                ofd.Filter = UiText.Translate("tlog or bin/log") + "|*.tlog;*.bin;*.log";
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {

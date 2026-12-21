@@ -178,6 +178,27 @@ class FirmwareParameterScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'encoded identity'):
             px4_report(self.write_xml('px4.xml.gz', root))
 
+    def test_simulator_shares_english_only_with_its_own_pinned_record(self):
+        root = ET.Element('releases')
+        release = ET.SubElement(root, 'release', family='Copter', version='4.8.0',
+                                firmwareType='0', gitSha='b'*40)
+        source = self.paramfile()
+        release.append(source)
+        catalog = ET.SubElement(release, 'parameterTranslations', englishSource='documentation')
+        note = self.annotate(catalog, '4.8.0', source.find('.//param'))
+        note.remove(note.find('english'))
+        row, = simulator_report(self.write_xml('simulator.xml', root))
+        self.assertEqual(row['chinese_descriptions'], 1)
+        for attr in ('englishSha256', 'recordSha256'):
+            original = note.get(attr)
+            note.set(attr, '0' * 64)
+            with self.assertRaisesRegex(ValueError, 'Unverified'):
+                simulator_report(self.write_xml('invalid.xml', root))
+            note.set(attr, original)
+        catalog.attrib.pop('englishSource')
+        with self.assertRaisesRegex(ValueError, 'Unverified'):
+            simulator_report(self.write_xml('missing.xml', root))
+
     def test_simulator_fingerprints_and_ambiguity_preserve_untranslated_count(self):
         root = ET.Element('releases')
         r = ET.SubElement(root, 'release', family='Copter', version='4.8.0',

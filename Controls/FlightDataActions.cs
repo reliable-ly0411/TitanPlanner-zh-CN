@@ -20,8 +20,10 @@ namespace MissionPlanner.Controls
                 grpCommand, tableCommand, grpSetpoints, tableSetpoints, grpTools, tableTools,
                 grpAux, tableAux, grpPayload, tablePayload, grpServos, flowServos, grpRelays, flowRelays);
 #endif
-            ConfigureCommandDisplay(cmbAction);
-            ConfigureCommandDisplay(cmbModes);
+            ComboBoxCaptions.Attach(cmbAction, DisplayCommandLabel);
+            ComboBoxCaptions.Attach(cmbModes, DisplayCommandLabel);
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+                ComboBoxCaptions.Attach(cmbMount, DisplayCommandLabel);
             CreateAuxRows();
             CreateServoRows();
             scrollPanel.Resize += ScrollPanel_Resize;
@@ -31,36 +33,6 @@ namespace MissionPlanner.Controls
         {
             var translated = UiText.Translate(raw);
             return translated == raw ? raw : translated + " (" + raw + ")";
-        }
-
-        // Paint bilingual labels without changing Text/SelectedValue used by command handlers.
-        private static void ConfigureCommandDisplay(ComboBox combo)
-        {
-            combo.DrawMode = DrawMode.OwnerDrawFixed;
-            combo.ItemHeight = Math.Max(combo.ItemHeight, combo.Font.Height + 6);
-            combo.DrawItem += (sender, e) =>
-            {
-                e.DrawBackground();
-                if (e.Index >= 0 && e.Index < combo.Items.Count)
-                {
-                    var raw = combo.GetItemText(combo.Items[e.Index]);
-                    var label = DisplayCommandLabel(raw);
-                    TextRenderer.DrawText(e.Graphics, label, combo.Font, e.Bounds, e.ForeColor,
-                        TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                }
-                e.DrawFocusRectangle();
-            };
-            combo.DropDown += (sender, e) =>
-            {
-                var width = combo.Width;
-                foreach (var item in combo.Items)
-                {
-                    var raw = combo.GetItemText(item);
-                    var label = DisplayCommandLabel(raw);
-                    width = Math.Max(width, TextRenderer.MeasureText(label, combo.Font).Width + 30);
-                }
-                combo.DropDownWidth = Math.Min(width, Screen.FromControl(combo).WorkingArea.Width);
-            };
         }
 
         private void ScrollPanel_Resize(object sender, EventArgs e)

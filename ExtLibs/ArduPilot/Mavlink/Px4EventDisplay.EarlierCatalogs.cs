@@ -477,6 +477,7 @@ namespace MissionPlanner
             [(0x01c09747, 2)] = 0x007F1FFF, // commander_remote_id_lost
             [(0x01c0a4d5, 3)] = 0x0000001F, // ackermann_vel_control_conf_invalid_speed_lim
             [(0x01c1a1ec, 2)] = 0x0FFFFFFF, // check_modes_local_alt
+            [(0x01c2a00a, 2)] = 1u << 6, // check_system_flight_term_active
             [(0x01c2d3d5, 3)] = 0x1FFFFFFF, // navigator_mis_multiple_land
             [(0x01c2dc72, 2)] = 0x007F1FFF, // commander_failsafe_enter_autopilot_disengaged
             [(0x01c30301, 2)] = 0x0FFFFFFF, // check_estimator_gps_jamming_critical

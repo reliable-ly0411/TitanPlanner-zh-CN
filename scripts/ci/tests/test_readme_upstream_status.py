@@ -69,8 +69,8 @@ class StatusSnapshotTests(unittest.TestCase):
             with self.assertRaises(KeyError):
                 status.read_heads()
 
-    def test_retired_fix_refs_keep_paths_without_stale_counts(self):
-        for retired in ({status.LINES[-2]}, {status.LINES[-1]}, status.OPTIONAL):
+    def test_retired_refs_keep_paths_without_stale_counts(self):
+        for retired in ({status.COMPACT}, {status.LINES[-2]}, {status.LINES[-1]}, status.OPTIONAL):
             listing = "\n".join(f"{self.refs[line]}\trefs/heads/{line}" for line in status.LINES
                                 if line not in retired)
             with patch.object(status, "git", return_value=listing.encode()), \

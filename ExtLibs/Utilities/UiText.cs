@@ -1,6 +1,6 @@
 using System;
 using System.Globalization;
-using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using System.Resources;
@@ -13,7 +13,10 @@ namespace MissionPlanner.Utilities
         private static readonly ResourceManager Resources = new ResourceManager(
             "MissionPlanner.Utilities.Resources.UiText", typeof(UiText).Assembly);
 
-        private static readonly ConcurrentDictionary<string, string> Keys = new ConcurrentDictionary<string, string>();
+        // 只缓存中文2中实际存在的词条。达到上限后，新词条仍从资源正常读取。
+        private const int CacheLimit = 16384;
+        private static readonly Dictionary<string, string> Translations =
+            new Dictionary<string, string>(StringComparer.Ordinal);
 
         private static string ResourceKey(string english)
         {
@@ -25,12 +28,37 @@ namespace MissionPlanner.Utilities
 
         public static string Translate(string english)
         {
-            // 每次读取当前 UI 语言，避免切换语言后仍命中旧语言缓存。
-            return Resources.GetString(Keys.GetOrAdd(english, ResourceKey), CultureInfo.CurrentUICulture) ?? english;
+            if (string.IsNullOrEmpty(english))
+                return english;
+
+            var culture = CultureInfo.CurrentUICulture;
+            if (!string.Equals(culture.Name, "zh-CN", StringComparison.OrdinalIgnoreCase))
+                return english;
+
+            lock (Translations)
+            {
+                if (Translations.TryGetValue(english, out var cached))
+                    return cached;
+            }
+
+            // 在锁外计算资源键并加载卫星资源，不保留未命中的动态文本。
+            var translated = Resources.GetString(ResourceKey(english), culture);
+            if (translated == null)
+                return english;
+
+            lock (Translations)
+            {
+                if (Translations.Count < CacheLimit)
+                    Translations[english] = translated;
+            }
+            return translated;
         }
 
         public static string Format(FormattableString text)
         {
+            if (text == null)
+                return null;
+
             // 只翻译格式模板；变量值和格式说明符由 .NET 原样处理。
             return string.Format(CultureInfo.CurrentCulture, Translate(text.Format), text.GetArguments());
         }

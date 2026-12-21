@@ -29,6 +29,19 @@ namespace MissionPlanner.Controls
         {
             InitializeComponent();
 
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Keep the original values for connection selection and the backing rows.
+                ComboBoxCaptions.Attach(cmbType, UiText.Translate, padding: 0);
+                ComboBoxCaptions.Attach(cmbDirection, UiText.Translate, padding: 0);
+                dgvConnections.CellFormatting += (sender, e) =>
+                {
+                    if ((e.ColumnIndex == colType.Index || e.ColumnIndex == colDirection.Index ||
+                         e.ColumnIndex == colStatus.Index) && e.Value is string value)
+                        e.Value = UiText.Translate(value);
+                };
+            }
+
             MissionPlanner.Utilities.Tracking.AddPage(this.GetType().ToString(), this.Text);
         }
 
@@ -41,7 +54,7 @@ namespace MissionPlanner.Controls
             // Refresh the grid with any existing mirrors
             RefreshConnectionsList();
 
-            Log("MAVLink Output ready");
+            Log(UiText.Translate("MAVLink Output ready"));
         }
 
         private void cmbType_SelectedIndexChanged(object sender, EventArgs e)
@@ -135,7 +148,7 @@ namespace MissionPlanner.Controls
                             listener.BeginAcceptTcpClient(DoAcceptTcpClientCallback, (listener, tcp));
 
                             address = $":{port}";
-                            Log($"TCP listener started on port {port}");
+                            Log(UiText.Format($"TCP listener started on port {port}"));
                         }
                         else // Outbound
                         {
@@ -159,7 +172,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream.Open();
 
                             address = $"{host}:{port}";
-                            Log($"TCP connection established to {address}");
+                            Log(UiText.Format($"TCP connection established to {address}"));
                         }
                         break;
 
@@ -183,7 +196,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream = udp;
 
                             address = $":{port}";
-                            Log($"UDP listener started on port {port}");
+                            Log(UiText.Format($"UDP listener started on port {port}"));
                         }
                         else // Outbound
                         {
@@ -205,7 +218,7 @@ namespace MissionPlanner.Controls
                             mirror.MirrorStream = udp;
 
                             address = $"{host}:{port}";
-                            Log($"UDP connection established to {address}");
+                            Log(UiText.Format($"UDP connection established to {address}"));
                         }
                         break;
 
@@ -231,7 +244,7 @@ namespace MissionPlanner.Controls
                         direction = "-";
 
                         address = $"{comPort}@{baudRate}";
-                        Log($"Serial port {address} opened");
+                        Log(UiText.Format($"Serial port {address} opened"));
                         break;
 
                     default:
@@ -271,7 +284,7 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                Log($"Error: {ex.Message}");
+                Log(UiText.Format($"Error: {ex.Message}"));
                 CustomMessageBox.Show(UiText.Format($"Failed to create connection: {ex.Message}"));
             }
         }
@@ -301,7 +314,7 @@ namespace MissionPlanner.Controls
                     {
                         BeginInvoke((Action)(() =>
                         {
-                            Log($"TCP client connected from {remote}");
+                            Log(UiText.Format($"TCP client connected from {remote}"));
                         }));
                     }
                 }
@@ -324,7 +337,7 @@ namespace MissionPlanner.Controls
                 {
                     BeginInvoke((Action)(() =>
                     {
-                        Log($"TCP accept error: {ex.Message}");
+                        Log(UiText.Format($"TCP accept error: {ex.Message}"));
                     }));
                 }
             }
@@ -373,7 +386,7 @@ namespace MissionPlanner.Controls
 
                     activeConnections.Remove(connInfo);
 
-                    Log($"Stopped {connInfo.Type} connection to {connInfo.Address}");
+                    Log(UiText.Format($"Stopped {UiText.Translate(connInfo.Type)} connection to {connInfo.Address}"));
                 }
 
                 // Remove row from grid
@@ -391,7 +404,7 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                Log($"Error stopping connection: {ex.Message}");
+                Log(UiText.Format($"Error stopping connection: {ex.Message}"));
             }
         }
 

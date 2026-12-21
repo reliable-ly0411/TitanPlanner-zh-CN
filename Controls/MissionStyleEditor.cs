@@ -195,7 +195,7 @@ namespace MissionPlanner.Controls
         private bool TrySaveAs()
         {
             var saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "Mission Style Files (*.mpmissionstyle)|*.mpmissionstyle";
+            saveFileDialog.Filter = UiText.Translate("Mission Style Files (*.mpmissionstyle)") + "|*.mpmissionstyle";
             saveFileDialog.InitialDirectory = Settings.GetUserDataDirectory();
 
             while (saveFileDialog.ShowDialog() == DialogResult.OK)

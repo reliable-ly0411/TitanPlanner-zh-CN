@@ -152,6 +152,25 @@ git push origin "$EXPECTED:refs/heads/missionmain"
             self.assertEqual(self.remote('missionmain'), self.mission_head)
             self.assertEqual(self.remote('Titanmain'), self.titan_base)
 
+    def test_late_upstream_advance_requires_exact_readback_and_forward_history(self):
+        import runpy
+        from unittest.mock import patch
+        sync = runpy.run_path(str(SCRIPT))['sync']
+        old, target, latest = self.titan_base, self.titan_head, 'b' * 40
+        for readback, tip, status in ((target, latest, 'ahead'), (old, latest, 'ahead'),
+                                      (target, latest, 'diverged'), (target, None, '')):
+            with self.subTest(readback=readback, tip=tip, status=status), \
+                    patch.dict(os.environ, GITHUB_STEP_SUMMARY=''), \
+                    patch.dict(sync.__globals__, github_update=lambda *args: None), \
+                    patch('subprocess.check_output', side_effect=[old, target, readback, tip or '', status]), \
+                    patch('builtins.print') as log:
+                if readback == target and status == 'ahead':
+                    sync('Titanmain', True)
+                    self.assertIn('::warning::', str(log.call_args_list))
+                else:
+                    with self.assertRaises(RuntimeError):
+                        sync('Titanmain', True)
+
     def test_only_permission_errors_can_use_the_scoped_key(self):
         import runpy
         from unittest.mock import Mock, patch

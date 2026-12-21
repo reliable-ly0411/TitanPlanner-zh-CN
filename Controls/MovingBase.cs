@@ -26,7 +26,16 @@ namespace MissionPlanner.Controls
             Instance = this;
 
             InitializeComponent();
+            if (CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // Win32 multiline edits need CRLF even when resources are built on Linux.
+                textBox1.Text = string.Join(Environment.NewLine, textBox1.Lines);
+                textBox1.ReadOnly = true;
+                textBox1.TabStop = false;
+                textBox1.Enabled = true;
+            }
 
+            ComboBoxCaptions.LocalizePortList(CMB_serialport);
             CMB_serialport.Items.AddRange(SerialPort.GetPortNames());
             CMB_serialport.Items.Add("TCP Host - 14551");
             CMB_serialport.Items.Add("TCP Client");

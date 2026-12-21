@@ -29,9 +29,11 @@ namespace MissionPlanner.GCSViews
     {
         internal static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        // Default Apollo XI Field location (always available), where the DATA map starts too
+        public static readonly SITLLocation ApolloXIFieldLocation = new SITLLocation("Apollo XI Field", 34.174424, -118.480992, 324);
         private const string SelectedLocationKey = "sitl_explicit_location_v1";
-        private const string WoodleyId = "builtin:woodley";
-        private static readonly SITLLocation WoodleyLocation = new SITLLocation("Woodley", 34.174424, -118.480992, 324);
+        // Retain the persisted id across the upstream rename.
+        private const string ApolloXIFieldId = "builtin:woodley";
 
 #if !LIB
         private enum LocationCategory { All, Competition, CampusSports, OriginalAndCustom }
@@ -229,11 +231,15 @@ namespace MissionPlanner.GCSViews
         {
             InitializeComponent();
 #if !LIB
+            var planeChain = AddPlaneSwarmChainButton();
             if (UsesEnhancedChinese)
                 ConfigureLocationCatalog();
             if (UsesBilingualSimulationModelList)
                 ConfigureSimulationModelList();
-            ConfigureResponsiveLayout();
+            ConfigureResponsiveLayout(planeChain);
+#else
+            AddPlaneSwarmChainButton();
+            LayOutBoxes();
 #endif
 
             if (!Directory.Exists(sitldirectory))
@@ -351,7 +357,7 @@ namespace MissionPlanner.GCSViews
 
         // Resource anchors were designed at 1853 px: anchoring the 382 px
         // location group to both sides makes its width collapse on small windows.
-        private void ConfigureResponsiveLayout()
+        private void ConfigureResponsiveLayout(MyButton planeChain)
         {
             var host = new Panel { Name = "sitlLayoutRoot", Dock = DockStyle.Fill, AutoScroll = true };
             var advanced = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, AutoSize = true };
@@ -376,6 +382,7 @@ namespace MissionPlanner.GCSViews
             addField(label2, num_simspeed);
             addField(label7, cmb_model);
             addField(label8, txt_cmdline);
+            int commandWidth = txt_cmdline.Width;
             chk_wipe.Anchor = AnchorStyles.None;
             chk_wipe.Margin = new Padding(gap);
             advanced.Controls.Add(chk_wipe);
@@ -384,11 +391,14 @@ namespace MissionPlanner.GCSViews
             {
                 Name = "sitlSwarmRow", WrapContents = true, Margin = Padding.Empty
             };
-            foreach (Control control in new Control[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover })
+            var swarmButtons = new[] { but_swarmseq, but_swarmlink, but_swarmplane, but_swarmrover, planeChain };
+            var itemMargin = new Padding(gap / 2, gap, gap / 2, gap);
+            foreach (var button in swarmButtons)
             {
-                control.Anchor = AnchorStyles.None;
-                control.Margin = new Padding(gap);
-                swarm.Controls.Add(control);
+                button.AutoSize = false;
+                button.Anchor = AnchorStyles.None;
+                button.Margin = itemMargin;
+                swarm.Controls.Add(button);
             }
             advanced.Controls.Add(swarm);
             groupBox4.Controls.Add(advanced);
@@ -414,7 +424,7 @@ namespace MissionPlanner.GCSViews
             for (int i = 0; i < cards.Length; i++)
                 cards[i] = new VehicleCard(pictures[i], captions[i], actions[i], leaveCards, imageHeight, gap)
                 {
-                    TabIndex = i, Dock = DockStyle.Fill, Margin = new Padding(gap)
+                    TabIndex = i, Dock = DockStyle.Fill, Margin = itemMargin
                 };
             panel1.Controls.Clear();
             groupBox2.Controls.Remove(panel1);
@@ -444,7 +454,22 @@ namespace MissionPlanner.GCSViews
                     groupBox4.Width = beside ? width - optionsWidth - gap : width;
                     int advancedWidth = groupBox4.DisplayRectangle.Width;
                     var advancedSize = new System.Drawing.Size(advancedWidth, 0);
-                    // Keep the swarm controls in their own band, wrapping only when the band is narrow.
+                    // Keep Wipe beside the command line. Wrap both together if the input would get too short.
+                    int fixedWidth = advanced.Controls.Cast<Control>().Where(c => c != swarm)
+                        .Sum(c => c.PreferredSize.Width + c.Margin.Horizontal) - txt_cmdline.Width;
+                    int available = advancedWidth - fixedWidth;
+                    bool wrapCommand = available < cmb_model.Width;
+                    advanced.SetFlowBreak(cmb_model.Parent, wrapCommand);
+                    txt_cmdline.Width = wrapCommand ? commandWidth : Math.Min(commandWidth, available);
+
+                    // Size the buttons for the current language instead of the English designer widths.
+                    var textWidths = swarmButtons.Select(b => TextRenderer.MeasureText(b.Text, b.Font).Width).ToArray();
+                    int padding = (advancedWidth - textWidths.Sum()) / swarmButtons.Length - itemMargin.Horizontal;
+                    int buttonColumns = FitColumns(advancedWidth, textWidths.Max() + gap + itemMargin.Horizontal, swarmButtons.Length);
+                    for (int i = 0; i < swarmButtons.Length; i++)
+                        swarmButtons[i].Width = padding >= gap
+                            ? textWidths[i] + padding
+                            : advancedWidth / buttonColumns - itemMargin.Horizontal;
                     swarm.Size = new System.Drawing.Size(advancedWidth, swarm.GetPreferredSize(advancedSize).Height);
                     int advancedHeight = advanced.GetPreferredSize(advancedSize).Height
                         + groupBox4.Height - groupBox4.DisplayRectangle.Height;
@@ -452,8 +477,8 @@ namespace MissionPlanner.GCSViews
                         beside ? y : y + optionsHeight + gap, groupBox4.Width, advancedHeight);
                     y = Math.Max(groupBox3.Bottom, groupBox4.Bottom) + gap;
                     groupBox2.Width = width;
-                    int cardWidth = cards.Max(card => card.ContentWidth) + gap * 4;
-                    int columns = Math.Max(1, Math.Min(cards.Length, groupBox2.DisplayRectangle.Width / cardWidth));
+                    int cardWidth = cards.Max(card => card.ContentWidth) + itemMargin.Horizontal;
+                    int columns = FitColumns(groupBox2.DisplayRectangle.Width, cardWidth, cards.Length);
                     int rowCount = (cards.Length + columns - 1) / columns;
                     if (vehicles.ColumnCount != columns)
                     {
@@ -480,6 +505,14 @@ namespace MissionPlanner.GCSViews
                 finally { arranging = false; }
             };
             host.PerformLayout();
+        }
+
+        private static int FitColumns(int width, int itemWidth, int count)
+        {
+            int columns = Math.Max(1, Math.Min(count, width / itemWidth));
+            // Balance the rows when all five items cannot fit (3 + 2 instead of 4 + 1).
+            int rows = (count + columns - 1) / columns;
+            return (count + rows - 1) / rows;
         }
 
         private sealed class VehicleCard : Panel
@@ -515,7 +548,7 @@ namespace MissionPlanner.GCSViews
                 picture.MouseDown += FocusCard;
             }
 
-            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth) + gap * 2;
+            public int ContentWidth => Math.Max(picture.Width, caption.PreferredWidth);
             public int ContentHeight => imageHeight + caption.PreferredHeight + gap * 3;
 
             private void FocusCard(object sender, MouseEventArgs e)
@@ -623,6 +656,52 @@ namespace MissionPlanner.GCSViews
         }
 #endif
 
+#if LIB
+        /// <summary>
+        /// The boxes in a table: the map takes the height, Options keeps its width beside Advanced, and the firmware runs
+        /// along the bottom, each with a gap around it. Anchored to both sides as the designer has them, Options and
+        /// Advanced each lost all of what the screen was narrower than the designer's, so Options could shrink to
+        /// nothing, and on a wider screen grew into Advanced.
+        /// </summary>
+        private void LayOutBoxes()
+        {
+            const int gap = 6;
+            SuspendLayout();
+
+            var table = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 2,
+                RowCount = 3,
+                Padding = new Padding(gap),
+                Margin = new Padding(0)
+            };
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, groupBox3.Width + gap * 2));
+            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            table.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, Math.Max(groupBox3.Height, groupBox4.Height) + gap * 2));
+            table.RowStyles.Add(new RowStyle(SizeType.Absolute, groupBox2.Height + gap * 2));
+
+            foreach (var box in new[] {groupBox1, groupBox2, groupBox3, groupBox4})
+            {
+                Controls.Remove(box);
+                box.Dock = DockStyle.Fill;
+                box.Margin = new Padding(gap);
+            }
+
+            table.Controls.Add(groupBox1, 0, 0);
+            table.SetColumnSpan(groupBox1, 2);
+            table.Controls.Add(groupBox3, 0, 1);
+            table.Controls.Add(groupBox4, 1, 1);
+            table.Controls.Add(groupBox2, 0, 2);
+            table.SetColumnSpan(groupBox2, 2);
+            Controls.Add(table);
+
+            ResumeLayout(true);
+        }
+
+#endif
+
         /// <summary>
         /// Loads saved locations from Settings
         /// </summary>
@@ -667,7 +746,7 @@ namespace MissionPlanner.GCSViews
             if (location is PresetLocation preset)
                 return preset.Id;
 #endif
-            return ReferenceEquals(location, WoodleyLocation) ? WoodleyId : "custom:" + location.Name;
+            return ReferenceEquals(location, ApolloXIFieldLocation) ? ApolloXIFieldId : "custom:" + location.Name;
         }
 
         private static bool IsValidCoordinates(double lat, double lng) =>
@@ -675,10 +754,10 @@ namespace MissionPlanner.GCSViews
 
         private void PopulateLocationDropdown(SITLLocation selected = null)
         {
-            var locations = new List<SITLLocation> { WoodleyLocation };
+            var locations = new List<SITLLocation> { ApolloXIFieldLocation };
             locations.AddRange(_savedLocations.Where(location =>
                 location != null && !string.IsNullOrWhiteSpace(location.Name) &&
-                !location.Name.Equals(WoodleyLocation.Name, StringComparison.OrdinalIgnoreCase) &&
+                !location.Name.Equals(ApolloXIFieldLocation.Name, StringComparison.OrdinalIgnoreCase) &&
                 IsValidCoordinates(location.Lat, location.Lng) &&
                 location.Heading >= NUM_heading.Minimum && location.Heading <= NUM_heading.Maximum));
 
@@ -855,10 +934,10 @@ namespace MissionPlanner.GCSViews
                 return;
             }
 
-            // Don't allow overwriting Woodley
-            if (locationName.Equals("Woodley", StringComparison.OrdinalIgnoreCase))
+            // Don't allow overwriting Apollo XI Field
+            if (locationName.Equals(ApolloXIFieldLocation.Name, StringComparison.OrdinalIgnoreCase))
             {
-                CustomMessageBox.Show(UiText.Translate("Cannot overwrite the default Woodley location."), UiText.Translate("Invalid Name"));
+                CustomMessageBox.Show(UiText.Translate("Cannot overwrite the default Apollo XI Field location."), UiText.Translate("Invalid Name"));
                 return;
             }
 
@@ -1275,7 +1354,8 @@ namespace MissionPlanner.GCSViews
         const int S_IXOTH = 0x1;
 
         /// <summary>
-        /// Try BundlePath first, then arm manifest, then cygwin on server
+        /// Try BundlePath first, then arm manifest, then cygwin on server. The cygwin build and its libraries come in
+        /// a window showing the download's progress (DownloadDialog); null when that is canceled or fails.
         /// </summary>
         /// <param name="filename"></param>
         /// <returns></returns>
@@ -1512,62 +1592,111 @@ namespace MissionPlanner.GCSViews
 
         private string DownloadWindowsSITLImage(Uri baseUri, string filename, string image)
         {
-            using (var cancellation = new CancellationTokenSource())
-            using (var progress = new ProgressReporterDialogue
-            {
-                StartPosition = FormStartPosition.CenterScreen,
-                Text = UiText.Translate("Downloading")
-            })
-            {
-                bool downloaded = false;
-                progress.UpdateProgressAndStatus(-1, UiText.Translate("Downloading sitl software"));
-                progress.doWorkArgs.CancelRequestChanged += (sender, args) => cancellation.Cancel();
-                progress.DoWork += sender =>
-                {
-                    try
-                    {
-                        downloaded = DownloadWindowsSITLFiles(baseUri, filename, image, WindowsSITLRuntimeFiles, cancellation.Token)
-                            .GetAwaiter().GetResult();
-                    }
-                    catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-                    {
-                    }
-                    finally
-                    {
-                        sender.doWorkArgs.CancelAcknowledged = cancellation.IsCancellationRequested;
-                    }
-                };
-                ThemeManager.ApplyThemeTo(progress);
-                progress.RunBackgroundOperationAsync();
-                if (cancellation.IsCancellationRequested)
-                    return null;
-                return downloaded ? image : "";
-            }
+            var download = new VerifiedSitlDownload(baseUri, filename, image);
+            using (var dialog = new DownloadDialog("SITL", download))
+                dialog.ShowDialog(FindForm());
+
+            // A failure remains visible in the dialog. Neither failure nor cancel starts the simulator.
+            return download.State == FileSetDownload.Stage.Done ? image : null;
         }
 
-        private async Task<bool> DownloadWindowsSITLFiles(Uri baseUri, string filename, string image, string[] dependencies,
-            CancellationToken cancellationToken)
+        // Use the upstream progress window, but only reuse a file if its source and verified receipt
+        // match the selected channel. A generic offline fallback to an arbitrary local file is unsafe here.
+        private sealed class VerifiedSitlDownload : IDownloadProgress
         {
-            var directory = Path.GetDirectoryName(image);
-            var binary = Download.GetVerifiedSITLFileAsync(new Uri(baseUri, filename), image, filename, cancellationToken);
-            using (var slots = new SemaphoreSlim(2))
+            private readonly Uri source;
+            private readonly string filename, image;
+            private long done, currentDone, currentSize;
+            private volatile int filesDone;
+            private volatile string current;
+            private volatile FileSetDownload.Stage state = FileSetDownload.Stage.Checking;
+
+            internal VerifiedSitlDownload(Uri source, string filename, string image)
             {
-                var runtime = dependencies.Select(async name =>
+                this.source = source;
+                this.filename = filename;
+                this.image = image;
+            }
+
+            public FileSetDownload.Stage State => state;
+            public string CheckingLine => UiText.Translate("Downloading sitl software");
+            public string Error { get; private set; }
+            public string Current => current;
+            public long CurrentDone => Interlocked.Read(ref currentDone);
+            public long CurrentSize => Interlocked.Read(ref currentSize);
+            public long Done => Interlocked.Read(ref done);
+            public int FilesDone => filesDone;
+            public int FilesToGet => WindowsSITLRuntimeFiles.Length + 1;
+
+            // The verified GET can reuse a cached file without transferring its body. No aggregate
+            // length is known up front, so count the files and the fraction of the one being fetched.
+            public long Total => state == FileSetDownload.Stage.Done ? Done : 0;
+            public int Percent
+            {
+                get
                 {
-                    await slots.WaitAsync(cancellationToken).ConfigureAwait(false);
+                    if (state == FileSetDownload.Stage.Checking)
+                        return -1;
+                    if (state == FileSetDownload.Stage.Done)
+                        return 100;
+                    long size = CurrentSize;
+                    int part = size > 0 ? FileSetDownload.PercentOf(CurrentDone, size) : 0;
+                    return Math.Min(99, (FilesDone * 100 + part) / FilesToGet);
+                }
+            }
+
+            public Task RunAsync(CancellationToken cancel)
+            {
+                // Keep disk verification and cache publication off the UI thread as well as network I/O.
+                return Task.Run(async () =>
+                {
                     try
                     {
-                        var path = Path.Combine(directory, name);
-                        return await Download.GetVerifiedSITLFileAsync(new Uri(baseUri, name), path, name,
-                            cancellationToken).ConfigureAwait(false);
+                        var directory = Path.GetDirectoryName(image);
+                        foreach (var name in new[] { filename }.Concat(WindowsSITLRuntimeFiles))
+                        {
+                            cancel.ThrowIfCancellationRequested();
+                            var path = Path.Combine(directory, name);
+                            if (name == filename)
+                                path = image; // the Windows .elf is installed as an .exe
+
+                            current = name;
+                            state = FileSetDownload.Stage.Downloading;
+                            long before = Done;
+                            bool ok = await Download.GetVerifiedSITLFileAsync(new Uri(source, name), path, name,
+                                cancel, progress: (received, size) =>
+                                {
+                                    Interlocked.Exchange(ref currentSize, size ?? 0);
+                                    Interlocked.Exchange(ref currentDone, received);
+                                    Interlocked.Exchange(ref done, before + received);
+                                }).ConfigureAwait(false);
+                            cancel.ThrowIfCancellationRequested();
+                            if (!ok)
+                            {
+                                Error = Strings.Failed_to_download_the_SITL_image + " " + name;
+                                state = FileSetDownload.Stage.Failed;
+                                return;
+                            }
+
+                            Interlocked.Exchange(ref currentDone, 0);
+                            Interlocked.Exchange(ref currentSize, 0);
+                            filesDone++;
+                        }
+
+                        current = null;
+                        state = FileSetDownload.Stage.Done;
                     }
-                    finally
+                    catch (OperationCanceledException) when (cancel.IsCancellationRequested)
                     {
-                        slots.Release();
+                        state = FileSetDownload.Stage.Canceled;
                     }
-                }).ToArray();
-                var results = await Task.WhenAll(new[] { binary }.Concat(runtime)).ConfigureAwait(false);
-                return results.All(ok => ok);
+                    catch (Exception ex)
+                    {
+                        log.Error(ex);
+                        Error = ex.Message;
+                        state = FileSetDownload.Stage.Failed;
+                    }
+                });
             }
         }
 
@@ -1611,13 +1740,11 @@ namespace MissionPlanner.GCSViews
                 if (!await Download.getFilefromNetAsync(
                         "https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/" + file,
                         staged).ConfigureAwait(false) || !File.Exists(staged))
-                    throw new InvalidDataException("Copter X: unable to download required SITL defaults " + file +
-                        ". Check the connection and try again.");
+                    throw new InvalidDataException(UiText.Format($"Copter X: unable to download required SITL defaults {file}. Check the connection and try again."));
 
                 var data = File.ReadAllText(staged);
                 if (string.IsNullOrWhiteSpace(data))
-                    throw new InvalidDataException("Copter X: downloaded SITL defaults are empty: " + file +
-                        ". Check the connection and try again.");
+                    throw new InvalidDataException(UiText.Format($"Copter X: downloaded SITL defaults are empty: {file}. Check the connection and try again."));
                 return data;
             }
             finally
@@ -1632,13 +1759,13 @@ namespace MissionPlanner.GCSViews
         {
             var list = files as JArray ?? new JArray(files);
             if (list.Count == 0)
-                throw new InvalidDataException("Copter X: the SITL catalog has an empty defaults list.");
+                throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog has an empty defaults list."));
 
             var data = new System.Text.StringBuilder();
             foreach (var token in list)
             {
                 if (token.Type != JTokenType.String || string.IsNullOrWhiteSpace((string)token))
-                    throw new InvalidDataException("Copter X: the SITL catalog contains an invalid defaults entry.");
+                    throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog contains an invalid defaults entry."));
                 data.AppendLine();
                 data.Append(await ReadFreshCopterXDefault((string)token).ConfigureAwait(false));
             }
@@ -1693,7 +1820,7 @@ namespace MissionPlanner.GCSViews
                             if (preferCopterCatalog)
                             {
                                 if (configs == null)
-                                    throw new InvalidDataException("Copter X: the SITL catalog is missing its defaults list.");
+                                    throw new InvalidDataException(UiText.Translate("Copter X: the SITL catalog is missing its defaults list."));
                                 return await BuildCopterXDefaults(configs).ConfigureAwait(false);
                             }
 
@@ -2214,7 +2341,11 @@ SIM_DRIFT_TIME=0
             }
         }
 
-        public async void StartSwarmChain()
+        /// <summary>
+        /// Starts a swarm on one link: each vehicle passes the next one's MAVLink on, so they all arrive on the first
+        /// one's port and are told apart by system id.
+        /// </summary>
+        public async void StartSwarmChain(Firmwares firmware = Firmwares.ArduCopter2)
         {
             if (!TryGetLaunchHome(out var position, out var heading))
                 return;
@@ -2240,8 +2371,8 @@ SIM_DRIFT_TIME=0
             {
             }
 
-            var exepath = CheckandGetSITLImage("ArduCopter.elf");
-            var model = "+";
+            var exepath = CheckandGetSITLImage(firmware == Firmwares.ArduPlane ? "ArduPlane.elf" : "ArduCopter.elf");
+            var model = firmware == Firmwares.ArduPlane ? "plane" : "+";
 
             if (exepath == null)
                 return;
@@ -2343,7 +2474,13 @@ SIM_DRIFT_TIME=0
                     MainV2.instance.doConnect(MainV2.comPort, "preset", "5760", false);
                     try
                     {
-                        _ = MainV2.comPort.getParamListMavftpAsync(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent);
+                        // this downloads the vehicle selected; the loader does the others on the link
+                        var port = MainV2.comPort;
+                        var first = port.MAV;
+                        VehicleParamLoader.Instance.ExternalStarted(port, first);
+                        _ = port.getParamListMavftpAsync(first.sysid, first.compid)
+                            .ContinueWith(t => VehicleParamLoader.Instance.ExternalFinished(port, first));
+                        VehicleParamLoader.Instance.PortReady(port);
                     }
                     catch
                     {
@@ -2362,6 +2499,26 @@ SIM_DRIFT_TIME=0
         private void but_swarmseq_Click(object sender, EventArgs e)
         {
              StartSwarmChain();
+        }
+
+        // beside the designer's swarm buttons
+        private MyButton AddPlaneSwarmChainButton()
+        {
+            var button = new MyButton
+            {
+                Name = "but_swarmplaneseq",
+                Text = UiText.Translate("Plane Swarm - Single link"),
+                Location = new System.Drawing.Point(but_swarmrover.Right + 6, but_swarmrover.Top),
+                Size = new System.Drawing.Size(165, but_swarmrover.Height),
+                Anchor = but_swarmrover.Anchor,
+                Font = but_swarmrover.Font,
+                TabIndex = but_swarmrover.TabIndex + 1
+            };
+            button.Click += (s, e) => StartSwarmChain(Firmwares.ArduPlane);
+#if LIB
+            but_swarmrover.Parent.Controls.Add(button);
+#endif
+            return button;
         }
 
         private void but_swarmlink_Click(object sender, EventArgs e)

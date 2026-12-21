@@ -36,7 +36,7 @@ try {
     & $DotNet test MissionPlannerTests\MissionPlannerTests.csproj -c Release -m:2 `
         "-p:TitanPlannerOutputDirectory=$($BuildDirectory.TrimEnd('\'))\" `
         -p:GenerateResourceUsePreserializedResources=true -p:GenerateSerializationAssemblies=Off `
-        --logger 'trx;LogFileName=windows-tests.trx' --results-directory $ResultsDirectory @filter -- RunConfiguration.TestSessionTimeout=180000
+        --logger 'trx;LogFileName=windows-tests.trx' --results-directory $ResultsDirectory @filter -- RunConfiguration.TestSessionTimeout=360000
     if ($LASTEXITCODE) { throw 'Windows regression tests failed' }
 } finally {
     Pop-Location

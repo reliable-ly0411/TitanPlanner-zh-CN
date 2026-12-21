@@ -65,6 +65,7 @@ namespace MissionPlanner.Controls
                 }
             };
             InitializeComponent();
+            columnHeaderModified.Text = UiText.Translate("Date modified");
 
             ThemeManager.ApplyThemeTo(this);
 
@@ -175,7 +176,7 @@ namespace MissionPlanner.Controls
                 item = new ListViewItem(dir.Name, 0);
                 subItems = new ListViewItem.ListViewSubItem[]
                 {
-                    new ListViewItem.ListViewSubItem(item, UiText.Translate("Directory")),
+                    new ListViewItem.ListViewSubItem(item, UiText.Translate("Directory")) { Tag = dir },
                     new ListViewItem.ListViewSubItem(item, "".ToString()),
                     new ListViewItem.ListViewSubItem(item, ModifiedString(dir.ModifiedUtc))
                 };
@@ -342,7 +343,7 @@ namespace MissionPlanner.Controls
                     CancellationTokenSource cancel = new CancellationTokenSource();
                     prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                     {
-                        prd.doWorkArgs.ErrorMessage = "User Cancel";
+                        prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                         cancel.Cancel();
                         _mavftp.kCmdResetSessions();
                     };
@@ -426,7 +427,7 @@ namespace MissionPlanner.Controls
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -468,9 +469,9 @@ namespace MissionPlanner.Controls
             var folders = listView1.SelectedItems.Cast<ListViewItem>().Where(IsDirectory).ToList();
             if (folders.Count > 0 &&
                 CustomMessageBox.Show(folders.Count == 1
-                        ? "Delete the folder " + folders[0].Text + " and everything in it?"
-                        : "Delete " + folders.Count + " folders and everything in them?",
-                    "Delete", MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
+                        ? UiText.Format($"Delete the folder {folders[0].Text} and everything in it?")
+                        : UiText.Format($"Delete {folders.Count} folders and everything in them?"),
+                    UiText.Translate("Delete"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
                 return;
 
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
@@ -480,7 +481,7 @@ namespace MissionPlanner.Controls
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -520,7 +521,7 @@ namespace MissionPlanner.Controls
 
         private static bool IsDirectory(ListViewItem item)
         {
-            return item.SubItems.Count > 1 && item.SubItems[1].Text == "Directory";
+            return item.SubItems.Count > 1 && item.SubItems[1].Tag is DirectoryInfo;
         }
 
         private void RenameToolStripMenuItem_Click(object sender, EventArgs e)
@@ -532,11 +533,13 @@ namespace MissionPlanner.Controls
         {
             if (e.Label == null)
                 return;
+            
+            e.CancelEdit = true;
             ProgressReporterDialogue prd = new ProgressReporterDialogue();
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -566,7 +569,7 @@ namespace MissionPlanner.Controls
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                 {
-                    prd.doWorkArgs.ErrorMessage = "User Cancel";
+                    prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                     cancel.Cancel();
                     _mavftp.kCmdResetSessions();
                 };
@@ -595,7 +598,7 @@ namespace MissionPlanner.Controls
             CancellationTokenSource cancel = new CancellationTokenSource();
             prd.doWorkArgs.CancelRequestChanged += (o, args) =>
             {
-                prd.doWorkArgs.ErrorMessage = "User Cancel";
+                prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                 cancel.Cancel();
                 _mavftp.kCmdResetSessions();
             };
@@ -664,7 +667,7 @@ namespace MissionPlanner.Controls
                     CancellationTokenSource cancel = new CancellationTokenSource();
                     prd.doWorkArgs.CancelRequestChanged += (o, args) =>
                     {
-                        prd.doWorkArgs.ErrorMessage = "User Cancel";
+                        prd.doWorkArgs.ErrorMessage = UiText.Translate("User Cancel");
                         cancel.Cancel();
                         _mavftp.kCmdResetSessions();
                     };

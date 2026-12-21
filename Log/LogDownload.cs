@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using MissionPlanner.GCSViews.ConfigurationView;
+using MethodInvoker = System.Windows.Forms.MethodInvoker;
 
 namespace MissionPlanner.Log
 {
@@ -203,7 +204,7 @@ namespace MissionPlanner.Log
                    try
                    {
                        if (comPort.IsOpen)
-                           TXT_status.Text = status.ToString() + " " + receivedbytes + " " + comPort.BytesToRead;
+                           TXT_status.Text = UiText.Translate(status.ToString()) + " " + receivedbytes + " " + comPort.BytesToRead;
                    }
                    catch
                    {
@@ -294,7 +295,7 @@ namespace MissionPlanner.Log
 
                             this.Invoke(
                                 (System.Windows.Forms.MethodInvoker)
-                                    delegate () { TXT_seriallog.AppendText("Creating KML for " + logfile); });
+                                    delegate () { TXT_seriallog.AppendText(UiText.Format($"Creating KML for {logfile}")); });
 
                             LogOutput lo = new LogOutput();
 
@@ -512,7 +513,7 @@ namespace MissionPlanner.Log
                 System.Threading.Thread.Sleep(500);
                 comPort.Write("erase\r");
                 System.Threading.Thread.Sleep(100);
-                TXT_seriallog.AppendText("!!Allow 30-90 seconds for erase\n");
+                TXT_seriallog.AppendText(UiText.Translate("!!Allow 30-90 seconds for erase") + "\n");
                 status = serialstatus.Done;
                 CHK_logs.Items.Clear();
             }
@@ -542,7 +543,7 @@ namespace MissionPlanner.Log
                 {
                     foreach (string logfile in openFileDialog1.FileNames)
                     {
-                        TXT_seriallog.AppendText("\n\nProcessing " + logfile + "\n");
+                        TXT_seriallog.AppendText("\n\n" + UiText.Format($"Processing {logfile}") + "\n");
                         this.Refresh();
                         LogOutput lo = new LogOutput();
                         try
@@ -563,7 +564,7 @@ namespace MissionPlanner.Log
 
                         lo.writeKML(logfile + ".kml");
 
-                        TXT_seriallog.AppendText("Done\n");
+                        TXT_seriallog.AppendText(UiText.Translate("Done") + "\n");
                     }
                 }
             }
@@ -590,7 +591,7 @@ namespace MissionPlanner.Log
                 {
                     foreach (string logfile in openFileDialog1.FileNames)
                     {
-                        TXT_seriallog.AppendText("\n\nProcessing " + logfile + "\n");
+                        TXT_seriallog.AppendText("\n\n" + UiText.Format($"Processing {logfile}") + "\n");
                         this.Refresh();
 
                         LogOutput lo = new LogOutput();
@@ -615,7 +616,7 @@ namespace MissionPlanner.Log
 
                         lo.writeKMLFirstPerson(logfile + "-fp.kml");
 
-                        TXT_seriallog.AppendText("Done\n");
+                        TXT_seriallog.AppendText(UiText.Translate("Done") + "\n");
                     }
                 }
             }
@@ -639,7 +640,7 @@ namespace MissionPlanner.Log
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "Binary Log|*.bin;*.BIN";
+                ofd.Filter = UiText.Translate("Binary Log") + "|*.bin;*.BIN";
 
                 ofd.ShowDialog();
 
@@ -647,7 +648,7 @@ namespace MissionPlanner.Log
                 {
                     using (SaveFileDialog sfd = new SaveFileDialog())
                     {
-                        sfd.Filter = "log|*.log;*.LOG";
+                        sfd.Filter = UiText.Translate("log|*.log;*.LOG");
 
                         DialogResult res = sfd.ShowDialog();
 

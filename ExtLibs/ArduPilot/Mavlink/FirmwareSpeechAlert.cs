@@ -143,11 +143,26 @@ namespace MissionPlanner
             }
         }
 
-        internal Func<string> ReplayDiagnosticSpeech(uint sysid, byte severity, string raw)
+        private static bool IsPlaneBeforeVersion(Proof proof) =>
+            proof.HasHeartbeat && !proof.HasVersion && !proof.Conflict &&
+            proof.Autopilot == MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA && proof.Vehicle == MAVLink.MAV_TYPE.FIXED_WING &&
+            (proof.ReplayBanner == null || proof.ReplayBanner.StartsWith("ArduPlane V", StringComparison.Ordinal));
+
+        internal Func<string> ReplayDiagnosticSpeech(uint sysid, byte severity, string raw, byte[] wireText)
         {
             lock (gate)
             {
                 if (!systems.TryGetValue(sysid, out var proof)) return null;
+                // Plane can report recovery before AUTOPILOT_VERSION. The assembler
+                // stops at NUL, so check the remaining bytes of this ASCII literal too.
+                if (severity == (byte)MAVLink.MAV_SEVERITY.WARNING && raw == "Throttle failsafe off" &&
+                    IsPlaneBeforeVersion(proof) && wireText.Skip(raw.Length).All(b => b == 0))
+                {
+                    return () =>
+                    {
+                        lock (gate) return IsPlaneBeforeVersion(proof) ? Caption(raw) : null;
+                    };
+                }
                 if (severity == (byte)MAVLink.MAV_SEVERITY.CRITICAL && IsPlane434(proof))
                 {
                     var translation = Plane434Diagnostic(proof, severity, raw);

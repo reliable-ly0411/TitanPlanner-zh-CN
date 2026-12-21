@@ -1,5 +1,13 @@
 # 参数表双语说明与验证边界
 
+## PX4 历史日志中的名称参考
+
+进入「配置/调试 → 全部参数表」，输入中文名称或原始参数键查找。先用匹配的固件说明。没有匹配板包时，增强简中按实际收到的参数键和类型查询参考资料，参考文字会提示「未核实当前固件」。键名释义只解释缩写，不能据此判断设置值。
+
+8 份已有 PX4 TLog 按文件内参数键去重，共 4,893 行。文档提供 1,516 行长说明和 761 行短名称。本次新增 2,616 行，覆盖 752 个键、753 种键与类型组合。其中 2,604 行有同名资料，另 12 行来自 `LED_RGB2_MAXBRT`、`SENS_UWB_CFG`、`SYS_ZY_FOLLOW_EN`、`SYS_ZY_UART_EN` 四个扩展键。
+
+这批样本可按中文查到 4,893 行，精确匹配当前固件说明的行数仍为 0。用户替换文档后如记录有改动或重复，则沿用原始显示。下表单独统计正式板包和固件目录。
+
 本功能保留参数键、官方英文及原始单位、范围、枚举编号，在“中文(简体)2”参数表增加独立中文说明与中文搜索。显示时完整英文在前，中文解释在后；缺译、待复核和冲突提示也放在原文之后。中文可重新组织解释，但只对已登记的机型、正式版本及原文/字段指纹生效。缺译保留英文；原文或关联字段变化显示“待复核”，不复用旧中文。首批只改变显示、搜索与阅读布局，参数读取、写入、范围校验、默认值及位掩码编辑算法沿用原链路。
 
 ## 当前范围
@@ -209,7 +217,14 @@ Windows Stable/Beta 的 ArduPilot 4.7.3 使用已发布模拟器构建 `7881f752
 
 官方 1.16.1 发布页上的这两个附件使用内嵌 RC2 标识，实际版本码为 `0x011001c0`。正式版码 `0x011001ff` 无法匹配这两个 RC2 目录。组件身份来自已收到的帧。PX4 1.12 系列使用旧报文时也沿用相同的板卡与 CRC 匹配条件。13 个已登记的旧版默认板包采用 AUTOPILOT_VERSION 的版本码、八个原始构建字节、厂商、产品与线上板号匹配。说明来自官方附件内的原始参数 XML。同板型的已查发布变体可能缺少某些键，已对照的同名记录字段均一致。其他构建、板型和未登记键继续使用英文。[PX4 1.12.3](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.12.3) · [PX4 1.15.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.15.0) · [PX4 1.16.1](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.16.1)
 
-说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。507 个采用组件元数据的板包共有 886,527 个展开参数，13 个旧版默认板包共有 16,390 个，译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。从仓库根目录运行 `gzip -dc localization/parameters/px4-sd-logging.zh-CN.xml.gz` 可读出原 XML。更新说明后可通过 `python scripts/localization/build_parameter_catalog.py --pack-px4-audit 已更新的.xml` 按原字节打包。
+说明已覆盖部分日志、状态、电池、通信、传感器、遥控、估计器和接口设置。同键同原文在语境一致时可以复用中文，每个目标继续保留自己的完整记录指纹与原始字段。507 个采用组件元数据的板包共有 885,507 个展开参数，13 个旧版默认板包共有 9,343 个。译文范围以[完整分版审计源（gzip）](../localization/parameters/px4-sd-logging.zh-CN.xml.gz)为准。该文件采用 schema 4，按原顺序保存参数集，只有完整字段相同的记录才共享词条。每个板包独立保存身份、来源与指纹。完整记录和有序集合的 SHA-256 在读取时校验。
+
+从仓库根目录运行以下命令展开为便于审阅的 schema 1 XML。输出路径须为新文件。展开时还原字段、顺序与译文，XML 排版与属性顺序可不同。完成审阅后再执行第二条命令重新打包。构建会核对 [组件校验表](../localization/parameters/px4-component-crcs.xml)，直接嵌入压缩资源。
+
+```sh
+python scripts/localization/build_parameter_catalog.py --expand-px4-audit audit.xml
+python scripts/localization/build_parameter_catalog.py --pack-px4-audit audit.xml
+```
 
 [1.17.0](https://github.com/PX4/PX4-Autopilot/blob/d6f12ad1c4f70ad3230afd7d86e971421e02fef4/.github/workflows/build_all_targets.yml#L254) 和 [1.18.0](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/.github/workflows/build_all_targets.yml#L296) 的发布流程按版本归档元数据。可从 `https://px4-travis.s3.amazonaws.com/Firmware/{tag}/{target}/parameters.json.xz` 取对应原件，先核对压缩字节的 CRC 与板包组件清单声明，再核对解压后元数据的 SHA-256 和每条完整记录指纹。运行时仍以组件清单 CRC 区分板包。
 
@@ -223,11 +238,11 @@ PX4 1.14 及以上已登记 349 个正式默认板包，626,526 个版本参数�
 
 PX4 1.18.0 Auterion FMUv6X 的官方默认包通过 `AUTOPILOT_VERSION` 报告厂商号 `0`、产品号和线上板号 `53`，组件 CRC 为 `0x8ea11289`。首次登记时复用 1,843 条完整记录一致的中文说明。[固定板卡配置](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/auterion/fmu-v6x/src/board_config.h#L478-L480)
 
-Auterion FMUv6X 1.18.0 另有 14 条内燃机（ICE）中文说明。该默认板包目前有 1,863／1,866 条中文说明。`ICE_STRT_DUR` 继续显示英文，固定实现的首次尝试超时还会另加点火等待和阻风门时间。[固定 ICE 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp#L363-L387)
+Auterion FMUv6X 1.18.0 另有 14 条内燃机（ICE）中文说明。该批完成时有 1,863／1,866 条中文说明。后续审阅为 `ICE_STRT_DUR` 补充了中文说明，保留英文原文、秒单位和原范围。[固定 ICE 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp#L363-L387)
 
-PX4 1.18.0 的 ARK、CUAV 与 Auterion FMUv6X 再补 19 条传感器、串口直通、PWM 接口电压及转速说明。原单位和选项按各板原件保留。ARK 的 `IMU_GYRO_FFT_LEN` 原单位为 Hz，实现使用采样点数，继续显示英文。[固定 FFT 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp#L84-L144)
+PX4 1.18.0 的 ARK、CUAV 与 Auterion FMUv6X 再补 19 条传感器、串口直通、PWM 接口电压及转速说明。原单位和选项按各板原件保留。ARK 的 `IMU_GYRO_FFT_LEN` 后续已补充中文说明，解释实现采用采样点数的差异，保留原单位 Hz 和全部原选项。[固定 FFT 实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp#L84-L144)
 
-PX4 1.17.0 Cube Orange 和 Cube Orange+ 的两个默认包各有 1,962 个原始参数，各提供 1,960 条中文说明。两包共用原参数记录，线上板号和组件 CRC 分别登记。
+PX4 1.17.0 Cube Orange 和 Cube Orange+ 的两个默认包各有 1,962 个原始参数，首次登记时各提供 1,960 条中文说明。两包后来均补入 `PCA9685_DUTY_EN` 的中文说明，保留全部 16 个位选项。两包共用原参数记录，线上板号和组件 CRC 分别登记。
 
 PX4 1.16.0 和 1.16.2 的 Cube Orange 与 Cube Orange+ 默认包各有 1,994 个原始参数，各提供 1,991 条中文说明。四包的完整参数记录相同，版本、构建、线上板号及组件 CRC 仍按各板包核对。
 
@@ -240,6 +255,8 @@ CUAV X7 Pro 五个正式默认板包提供 10,156／10,180 条中文说明。它
 同版本源码核对后，为 193 个板包的 439 条 LPE 光流与 GPS、MicroStrain 安装偏移及姿态变换、UWB 偏移说明补充中文勘误。完整英文、单位、原字段和每条记录指纹照常显示。[LPE 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/local_position_estimator/sensors) · [MicroStrain 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/ins/microstrain) · [UWB 固定实现](https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/uwb/uwb_sr150)
 
 PX4 1.15.0 至 1.18.0 的 231 个正式包新增 233 条中文说明，覆盖 PCA9685 占空比、PPS 捕获、AFBR 测距回差、陀螺仪 FFT 长度和发动机单次起动时长。每条说明关联该板包的完整原始记录。增强汉化附加源代码核对后的说明，英文正文及各原字段仍可查阅。[PCA9685 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/pca9685_pwm_out/main.cpp) · [PPS 固定实现](https://github.com/PX4/PX4-Autopilot/blob/54f0455ffcd755534539a7cf33a09a20bf71d29d/src/drivers/pps_capture/PPSCapture.cpp) · [AFBR 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp) · [陀螺仪 FFT 固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/gyro_fft/GyroFFT.cpp) · [发动机固定实现](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/src/modules/internal_combustion_engine_control/InternalCombustionEngineControl.cpp)
+
+针对上述历次补录，`--px4-exact-default-boards` 以开发线审阅提交 `8ee5cc26b` 中的 ARK、Auterion 和两个 Cube 板包为依据，核对 FFT 长度、单次起动时长及 PCA9685 占空比说明。板级审阅提交 `49d5139aa` 为 1.18.0 的 ARK、CUAV、Auterion FMUv6X 及 FMUv5 默认包补入 `PWM_AUX_FAIL9` 的说明。测试对照各自的键、英文、中文、单位及完整选项，并检查来源和其他板包缺失记录的回退。
 
 156 个正式板包新增 403 条板级 PWM 中文说明。236 条说明捕获输入及其对应的功能参数，167 条说明各定时器组在该板包提供的协议选项。每条按同版板级定时器定义和实际参数元数据核对，增强汉化保留原文与原选项。[固定定时器元数据生成器](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/Tools/module_config/output_groups_from_timer_config.py) · [Durandal 固定板级定义](https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/boards/holybro/durandal-v1/src/timer_config.cpp)
 
@@ -277,7 +294,7 @@ HKUST NXT v1 和 NXT Dual 的八个正式默认板包共提供 13,914／13,944 �
 
 CUAV X25 Evo 1.17.0／1.18.0 与 X25 Mega、X25 Super 1.18.0 共提供 7,645／7,692 条中文说明。四个默认板包均使用线上板号 76，各自按构建与组件 CRC 匹配。47 条保留英文，其中 43 条的上游说明与板卡字段或驱动实现冲突。[PX4 1.17.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.17.0) · [PX4 1.18.0](https://github.com/PX4/PX4-Autopilot/releases/tag/v1.18.0)
 
-Holybro Pix32 v5 五个正式默认包提供 10,434／10,479 条中文说明。MicoAir H743 板族十三个正式默认包提供 23,313／23,418 条中文说明。FMUv6X 五版的 PWM_AUX_FAIL9 与 1.18.0 的 PWM_AUX_TIM2 逐条回退到英文，原文分别引用错误通道和未提供的输出协议。原字段与选项保留。
+Holybro Pix32 v5 五个正式默认包提供 10,434／10,479 条中文说明。MicoAir H743 板族十三个正式默认包提供 23,313／23,418 条中文说明。该批审阅时，FMUv6X 五版的 `PWM_AUX_FAIL9` 与 1.18.0 的 `PWM_AUX_TIM2` 曾因原文冲突回退到英文。后续板级审阅按各板包记录补充说明，原字段与选项保留。
 
 Auterion 和 ARK 的五个 FMUv6S 正式默认包提供 8,912／8,938 条中文说明。Auterion 1.16.0 与 1.16.2 的发布映像报告零厂商、产品与线上板号，各自仍须匹配实际构建和组件 CRC。Auterion 1.17.0 与 1.18.0 报告线上板号 60，ARK 1.18.0 报告厂商号 12677 与线上板号 60。
 
@@ -297,7 +314,7 @@ ARK FMUv6X 的四个正式默认包和 PX4 1.17.0 的 CUAV、Auterion FMUv6X 默
 
 PX4 1.15.0 Cube Orange+ 与相同版本的 Cube Orange 共用 1,960 条中文说明。Cube Yellow 1.16.0 和 1.16.2 共用 2,095 条说明，分别匹配各自的实际构建。Cube Yellow 的封包板号为 120，线上板号为 4114。Cube Yellow 1.15.0、1.17.0、1.18.0 另有 6,106／6,124 条中文说明，按各自的版本、构建和组件 CRC 匹配。
 
-参数说明审计 XML 为每个板包保留完整记录。PX4 内嵌资源在构建时移除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份，不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。内嵌 PX4 目录按 CRLF 换行测得 36,417,623 个 UTF-16 代码单元，专用上限为 35 Mi，外部 XML 仍为 24 Mi。
+PX4 参数审计源在打包时去除标签之间的排版空白，内容及顺序完全相同的整套说明共用一份。不同集合也可共享内容完全一致的单条记录。集合校验仍使用完整记录及原顺序。版本、构建、线上板号、组件 CRC 和来源按各板包分别读取。内嵌 PX4 目录按 LF 换行测得 36,462,374 个 UTF-16 代码单元，专用上限为 35 Mi，外部 XML 仍为 24 Mi。
 
 ### ArduPilot 直升机共用说明
 
@@ -860,6 +877,8 @@ ArduPilot 源码 `Parameters.cpp` 和各库中的 `@DisplayName`、`@Description
 显示层独立解析正式固件的完整版本字符串，与已经收到的 `AUTOPILOT_VERSION` 数字版本及类型交叉核对。机型必须一致；beta/rc/dev/自定义后缀、未知固件或两个版本信号冲突时不应用中文。报告的 Git SHA 若无法与元数据出处对应，也不应用中文；没有报告 SHA 时只表示按正式版本查官方参考，不能证明任意同版本定制构建都相同。
 
 下载先请求带实际版本号的官方 `Parameters/versioned/.../stable-x.y.z/apm.pdef.xml`，有空档时再试 `https://firmware.ardupilot.org/<目录>/stable-x.y.z/__METADATA__/apm.pdef.xml`（Tracker 目录为 `AntennaTracker`）。备用文件必须在文档内明确标识同版本和构建，不能只信 URL；缓存和提示记录实际采用的来源。不把移动的 `stable` 或最新开发目录冒充当前固件。下载后检查 XML 结构、机型、可用的版本出处及构建标识，原始元数据文件按源 SHA256 分开缓存；最后才原子更新指针。校验失败、超时、无写权限或断网保留旧的有效同版本数据；冷启动离线只提供上述小子集。缓存成功检查间隔为 7 天，网络不阻塞 UI；未知版本没有凭空生成的离线记录。中文只依赖登记的原文 SHA256 和整条字段指纹，不调用在线翻译服务。
+
+如需排查参数说明加载失败，可在本机订阅 .NET EventSource `MissionPlanner-ParameterDescriptions` 的警告事件 1。事件仅包含读取缓存、刷新或写入缓存的阶段名和固定错误类别，不附带文件路径、网址、异常正文、设备标识或参数内容。该诊断不会主动创建日志文件。离线测试入口为 `--parameter-load-diagnostics`。
 
 Copter 和 Plane 的 4.7.2、4.7.3 正式版均有各自的固定来源。两版的元数据不能互换；各版本、构建和参数记录按登记范围核对，未登记说明沿用英文。
 

@@ -47,18 +47,19 @@ namespace MissionPlanner
             this.label1.Size = new System.Drawing.Size(364, 17);
             this.label1.TabIndex = 0;
             this.label1.Tag = "custom";
-            this.label1.Text = UiText.Translate("by Michael Oborne | Modified by Mohammad Adib");
+            this.label1.Text = "by Michael Oborne | Enhanced by Titan Dynamics";
             this.label1.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // TXT_version
             // 
+            this.TXT_version.AutoSize = true;
             this.TXT_version.BackColor = System.Drawing.Color.Transparent;
             this.TXT_version.ForeColor = System.Drawing.Color.White;
-            this.TXT_version.Location = new System.Drawing.Point(22, 333);
+            this.TXT_version.Location = new System.Drawing.Point(22, 339);
             this.TXT_version.Name = "TXT_version";
-            this.TXT_version.Size = new System.Drawing.Size(155, 25);
+            this.TXT_version.Size = new System.Drawing.Size(48, 13);
             this.TXT_version.TabIndex = 1;
-            this.TXT_version.Text = "Version: ";
+            this.TXT_version.Text = UiText.Translate("Version: ");
             this.TXT_version.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // titanLogo

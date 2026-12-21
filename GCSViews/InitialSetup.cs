@@ -133,6 +133,10 @@ namespace MissionPlanner.GCSViews
                     return false;
                 }
 
+                // a vehicle whose background download hasn't started has no parameters and no count yet
+                if (VehicleParamLoader.Instance.IsLoading(MainV2.comPort.MAV))
+                    return false;
+
                 return true;
             }
         }
@@ -220,6 +224,11 @@ namespace MissionPlanner.GCSViews
             {
                 AddBackstageViewPage(typeof(ConfigMotorTest), rm.GetString("backstageViewPageMotorTest.Text"), isConnected && gotAllParams, mand);
             }
+            else if (MainV2.DisplayConfiguration.displayMotorTest && isPlane)
+            {
+                // a plane's motors are its throttle outputs, which ArduPlane's motor test doesn't spin
+                AddBackstageViewPage(typeof(ConfigFixedWingMotorTest), rm.GetString("backstageViewPageMotorTest.Text"), isConnected && gotAllParams, mand);
+            }
             if (MainV2.DisplayConfiguration.displayServoOutput)
             {
                 AddBackstageViewPage(typeof(ConfigRadioOutput), UiText.Translate("Servo Output"), isConnected && gotAllParams, mand);
@@ -258,7 +267,7 @@ namespace MissionPlanner.GCSViews
                 var rtcmStr = rm.GetString("backstageViewPageSerialInjectGPS.Text");
                 if(rtcmStr == null)
                     {
-                    rtcmStr = "RTK/GPS Inject";
+                    rtcmStr = UiText.Translate("RTK/GPS Inject");
                 }
                 AddBackstageViewPage(typeof(ConfigSerialInjectGPS), rtcmStr, true, opt);
             }
@@ -324,10 +333,6 @@ namespace MissionPlanner.GCSViews
             {
                 AddBackstageViewPage(typeof(ConfigAntennaTracker), rm.GetString("backstageViewPageAntTrack.Text"), isTracker, opt);
             }
-            if (MainV2.DisplayConfiguration.displayMotorTest)
-            {
-                AddBackstageViewPage(typeof(ConfigAM32), "AM32", true, opt);
-            }
             if (MainV2.DisplayConfiguration.displayBluetooth)
             {
                 AddBackstageViewPage(typeof(ConfigHWBT), rm.GetString("backstageViewPagehwbt.Text"), true, opt);
@@ -348,6 +353,15 @@ namespace MissionPlanner.GCSViews
             {
                 AddBackstageViewPage(typeof(ConfigFFT), UiText.Translate("FFT Setup"), isConnected && gotAllParams, opt);
             }
+
+            var web = AddBackstageViewPage(typeof(ConfigWebTools), UiText.Translate("Web Tools"));
+            if (MainV2.DisplayConfiguration.displayMotorTest)
+            {
+                AddBackstageViewPage(typeof(ConfigAM32), "AM32", true, web);
+            }
+            AddBackstageViewPage(typeof(ConfigTitanLRS), UiText.Translate("TitanLRS Flasher"), true, web);
+            AddBackstageViewPage(typeof(ConfigLRSBackpack), UiText.Translate("LRS Backpack"), true, web);
+            AddBackstageViewPage(typeof(ConfigEdgeTXBuddy), "EdgeTX Buddy", true, web);
 
             if (MainV2.DisplayConfiguration.isAdvancedMode)
             {

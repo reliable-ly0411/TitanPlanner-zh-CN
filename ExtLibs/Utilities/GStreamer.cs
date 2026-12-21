@@ -1213,14 +1213,12 @@ namespace MissionPlanner.Utilities
             }
             catch (DllNotFoundException ex)
             {
-                CustomMessageBox.Show("The file was not found at " + GstLaunch +
-                                      "\nPlease verify permissions " + ex.ToString());
+                CustomMessageBox.Show(string.Format(UiText.Translate("The file was not found at {0}\nPlease verify permissions {1}"), GstLaunch, ex));
                 return;
             }
             catch (BadImageFormatException)
             {
-                CustomMessageBox.Show("The incorrect exe architecture has been detected at " + GstLaunch +
-                                      "\nPlease install gstreamer for the correct architecture");
+                CustomMessageBox.Show(string.Format(UiText.Translate("The incorrect exe architecture has been detected at {0}\nPlease install gstreamer for the correct architecture"), GstLaunch));
                 return;
             }
 

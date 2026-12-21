@@ -117,7 +117,10 @@ def generate(args):
                     source['parameters'] = sum(1 for _ in release.iter('param'))
                     counts['addedRecords'] += added
             else:
-                require(ft in ('0', '255') and release.get('sourceKind') == 'simulator-from-source', key)
+                # Pinned beta builds use type 128. Field-derived excerpts retain their origin.
+                kind = release.get('sourceKind')
+                require((kind == 'simulator-from-source' and ft in ('0', '128', '255')) or
+                        (kind == 'field-from-source' and ft == '128' and release.get('partial') == 'true'), key)
             index = records_by_key(release.find('paramfile'))
             group = ET.SubElement(root, 'release', scope=scope, family=family, version=version,
                                   git=git, source=digest, ft=ft)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
@@ -23,10 +24,13 @@ namespace MissionPlanner.Utilities
         public string Title { get; }
         public string Details { get; }
 
-        private OfflineParameterReference(XElement row)
+        public bool SamePx4Package { get; }
+
+        private OfflineParameterReference(XElement row, Px4ParameterDescriptionCatalog.Release package)
         {
             Key = (string)row.Attribute("key");
-            Title = Key + " · " + (string)row.Attribute("family") + " "
+            SamePx4Package = package != null && package.IsReferenceSource(row);
+            Title = (SamePx4Package ? "【同版板包文档】" : "") + Key + " · " + (string)row.Attribute("family") + " "
                 + (string)row.Attribute("version") + " · " + (string)row.Attribute("scope")
                 + " · " + ((string)row.Attribute("git")).Substring(0, 8);
             var script = (string)row.Attribute("script");
@@ -64,14 +68,22 @@ namespace MissionPlanner.Utilities
         public static OfflineParameterReference[] ForKey(string key) =>
             HasKey(key) ? ReadEntries(key) : new OfflineParameterReference[0];
 
-        private static OfflineParameterReference[] ReadEntries(string key)
+        // Only rank documents in the manual viewer. Never bind these notes to live parameters.
+        public static OfflineParameterReference[] ForKey(string key, Px4ParameterDescriptionCatalog.Release package)
+        {
+            if (package == null) return ForKey(key);
+            if (!HasKey(key)) return new OfflineParameterReference[0];
+            return ReadEntries(key, package).OrderByDescending(entry => entry.SamePx4Package).ToArray();
+        }
+
+        private static OfflineParameterReference[] ReadEntries(string key, Px4ParameterDescriptionCatalog.Release package = null)
         {
             var entries = new List<OfflineParameterReference>();
             Read(reader =>
             {
                 if (key != null && !string.Equals(key, reader.GetAttribute("key"), StringComparison.Ordinal)) return;
                 using (var subtree = reader.ReadSubtree())
-                    entries.Add(new OfflineParameterReference(XElement.Load(subtree)));
+                    entries.Add(new OfflineParameterReference(XElement.Load(subtree), package));
             });
             return entries.ToArray();
         }
@@ -406,40 +418,70 @@ namespace MissionPlanner.Utilities
     /// <summary>Independent, source-fingerprinted Chinese display notes; no mutation of raw metadata.</summary>
     public sealed class ParameterDescriptionCatalog
     {
-        private readonly Dictionary<string, XElement[]> translations;
+        internal sealed class Translation
+        {
+            internal readonly string EnglishHash, RecordHash, Chinese;
+            internal readonly string[] Versions;
+
+            internal Translation(XElement entry, Dictionary<string, string> fingerprints,
+                Dictionary<string, string[]> versions)
+            {
+                EnglishHash = Share((string)entry.Attribute("englishSha256"), fingerprints);
+                RecordHash = Share((string)entry.Attribute("recordSha256"), fingerprints);
+                Chinese = (string)entry.Element("chinese");
+                var list = (string)entry.Attribute("versions") ?? "";
+                if (!versions.TryGetValue(list, out Versions))
+                    versions.Add(list, Versions = list.Split(','));
+            }
+
+            private static string Share(string value, Dictionary<string, string> pool)
+            {
+                if (value == null) return null;
+                if (pool.TryGetValue(value, out var shared)) return shared;
+                pool.Add(value, value);
+                return value;
+            }
+        }
+
+        private readonly Dictionary<string, Translation[]> translations;
+
         public ParameterDescriptionCatalog(byte[] xml)
             : this(ReadRuntimeCatalog(xml))
         {
         }
 
-        private static XElement ReadRuntimeCatalog(byte[] xml)
+        private static IEnumerable<XElement> ReadRuntimeCatalog(byte[] xml)
         {
-            var catalog = ParameterDescriptionSnapshot.ReadXml(xml, embedded: true).Root;
-            // This parsed tree is ours. Keep audit English in the resource, while display English
-            // comes from the PDEF snapshot. Do not change a caller's shared XElement tree.
-            if (catalog?.Name == "parameterTranslations")
+            using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(xml, embedded: true))
+            using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, embedded: true))
             {
-                catalog.Elements("translation").Elements("english").Remove();
-                // Reuse equal fingerprint strings only within this owned tree.
-                var fingerprints = new Dictionary<string, string>(StringComparer.Ordinal);
-                foreach (var attribute in catalog.Elements("translation").Attributes()
-                    .Where(a => a.Name == "englishSha256" || a.Name == "recordSha256"))
+                reader.MoveToContent();
+                if (!reader.IsStartElement("parameterTranslations", ""))
+                    throw new InvalidDataException("Invalid parameter translation catalog.");
+                while (reader.Read())
                 {
-                    string shared;
-                    if (fingerprints.TryGetValue(attribute.Value, out shared))
-                        attribute.Value = shared;
-                    else
-                        fingerprints.Add(attribute.Value, attribute.Value);
+                    if (reader.NodeType != XmlNodeType.Element || reader.Depth != 1 ||
+                        !reader.IsStartElement("translation", "")) continue;
+                    // Consume only this row. The display English still comes from the PDEF.
+                    using (var subtree = reader.ReadSubtree())
+                        yield return XElement.Load(subtree);
                 }
             }
-            return catalog;
         }
 
         internal ParameterDescriptionCatalog(XElement catalog)
+            : this(catalog?.Name == "parameterTranslations" ? catalog.Elements("translation")
+                : throw new InvalidDataException("Invalid parameter translation catalog."))
         {
-            if (catalog == null || catalog.Name != "parameterTranslations") throw new InvalidDataException("Invalid parameter translation catalog.");
-            translations = catalog.Elements("translation").GroupBy(t => ScopeKey((string)t.Attribute("family"), (string)t.Attribute("parameter"),
-                (string)t.Attribute("field"), (string)t.Attribute("code")), StringComparer.Ordinal)
+        }
+
+        private ParameterDescriptionCatalog(IEnumerable<XElement> entries)
+        {
+            var fingerprints = new Dictionary<string, string>(StringComparer.Ordinal);
+            var versions = new Dictionary<string, string[]>(StringComparer.Ordinal);
+            translations = entries.GroupBy(t => ScopeKey((string)t.Attribute("family"), (string)t.Attribute("parameter"),
+                (string)t.Attribute("field"), (string)t.Attribute("code")),
+                t => new Translation(t, fingerprints, versions), StringComparer.Ordinal)
                 .ToDictionary(g => g.Key, g => g.ToArray(), StringComparer.Ordinal);
         }
 
@@ -457,15 +499,18 @@ namespace MissionPlanner.Utilities
         {
             needsReview = false;
             if (context == null) return null;
-            XElement[] scoped;
-            if (!translations.TryGetValue(ScopeKey(context.Family, name, field, code), out scoped)) return null;
-            var candidates = scoped.Where(t => ((string)t.Attribute("versions") ?? "").Split(',').Contains(context.Version)).ToArray();
-            if (candidates.Length == 0) return null;
-            var fingerprint = Hash(Encoding.UTF8.GetBytes(english ?? ""));
-            var exact = candidates.FirstOrDefault(t => (string)t.Attribute("englishSha256") == fingerprint
-                && (recordFingerprint == null || (string)t.Attribute("recordSha256") == recordFingerprint));
-            needsReview = exact == null && candidates.Length > 0;
-            return exact?.Element("chinese")?.Value;
+            if (!translations.TryGetValue(ScopeKey(context.Family, name, field, code), out var scoped)) return null;
+            string fingerprint = null;
+            foreach (var entry in scoped)
+            {
+                if (Array.IndexOf(entry.Versions, context.Version) < 0) continue;
+                if (fingerprint == null) fingerprint = Hash(Encoding.UTF8.GetBytes(english ?? ""));
+                if (entry.EnglishHash == fingerprint &&
+                    (recordFingerprint == null || entry.RecordHash == recordFingerprint))
+                    return entry.Chinese;
+            }
+            needsReview = fingerprint != null;
+            return null;
         }
 
         public string ChoiceLabel(ParameterDescriptionContext context, string name, string field, string code, string english, bool chinese, string recordFingerprint = null)
@@ -641,25 +686,42 @@ namespace MissionPlanner.Utilities
         public sealed class Release
         {
             private readonly XElement source;
-            private readonly XElement parameters;
-            private readonly IReadOnlyDictionary<string, XElement> parameterRecords;
+            private readonly Lazy<Dictionary<string, XElement>> index;
 
-            internal Release(XElement source, XElement parameters, IReadOnlyDictionary<string, XElement> parameterRecords)
+            internal Release(XElement source, XElement[] records)
             {
                 this.source = source;
-                this.parameters = parameters;
-                this.parameterRecords = parameterRecords;
+                index = new Lazy<Dictionary<string, XElement>>(() =>
+                {
+                    var result = new Dictionary<string, XElement>(records.Length, StringComparer.Ordinal);
+                    foreach (var record in records)
+                    {
+                        var name = (string)record.Attribute("name");
+                        // Old inline catalogs use the first matching entry.
+                        if (name != null && !result.ContainsKey(name)) result.Add(name, record);
+                    }
+                    return result;
+                });
             }
 
             public string Key => (string)source.Attribute("tag") + "/" + (string)source.Attribute("target") + "/"
                 + (string)source.Attribute("git");
 
+            internal bool IsReferenceSource(XElement row)
+            {
+                var scope = (string)row.Attribute("scope");
+                var digest = (string)source.Attribute("metadataSha256");
+                return (scope == "PX4 默认包" || scope == "PX4 变体") &&
+                    !string.IsNullOrEmpty(digest) && digest == (string)row.Attribute("sourceSha256") &&
+                    (string)source.Attribute("target") == (string)row.Attribute("family") &&
+                    (string)source.Attribute("tag") == (string)row.Attribute("version") &&
+                    (string)source.Attribute("git") == (string)row.Attribute("git") &&
+                    (string)source.Attribute("sourceUrl") == (string)row.Attribute("source");
+            }
+
             public ParameterDescriptionText Present(string name, bool chinese)
             {
-                var slot = parameters.Elements("param").FirstOrDefault(p => (string)p.Attribute("name") == name);
-                if (slot == null) return null;
-                var record = ResolveRecord(slot, parameterRecords);
-                if (record == null) return null;
+                if (name == null || !index.Value.TryGetValue(name, out var record)) return null;
                 var description = (string)record.Element("english");
                 if (chinese) description += "\n\n中文说明：\n" + (string)record.Element("chinese");
                 return new ParameterDescriptionText(description, (string)record.Attribute("units"),
@@ -669,7 +731,8 @@ namespace MissionPlanner.Utilities
         }
 
         private readonly XElement[] releases;
-        private readonly Dictionary<string, XElement> parameterSets;
+        private readonly Dictionary<string, Lazy<XElement[]>> parameterSets =
+            new Dictionary<string, Lazy<XElement[]>>(StringComparer.Ordinal);
         private readonly IReadOnlyDictionary<string, XElement> parameterRecords;
 
         public Px4ParameterDescriptionCatalog(byte[] metadata)
@@ -682,23 +745,42 @@ namespace MissionPlanner.Utilities
             releases = metadata.Root.Elements("release").ToArray();
             var schemaVersion = (string)metadata.Root.Attribute("schemaVersion");
             if (schemaVersion == "3" || schemaVersion == "4")
-                parameterRecords = ReadRecordPool(metadata.Root, schemaVersion == "4");
-            parameterSets = metadata.Root.Elements("parameterSets").Elements("parameterSet")
-                .GroupBy(set => (string)set.Attribute("id"), StringComparer.Ordinal)
-                .Where(group => !string.IsNullOrEmpty(group.Key) && group.Count() == 1)
-                .Select(group => group.First())
-                .Where(ValidateParameterSet)
-                .ToDictionary(set => (string)set.Attribute("id"), StringComparer.Ordinal);
+                parameterRecords = ReadRecordPool(metadata.Root.Elements("parameterRecords").Elements("record"),
+                    schemaVersion == "4");
+            foreach (var set in metadata.Root.Elements("parameterSets").Elements("parameterSet"))
+                AddParameterSet(set);
+        }
+
+        // Only the embedded schema 4 resource has this fixed section order. Keep support
+        // for older and mixed layouts in the public byte-array constructor.
+        private Px4ParameterDescriptionCatalog(XmlReader reader)
+        {
+            reader.MoveToContent();
+            if (!reader.IsStartElement("px4ParameterDescriptions") || reader.GetAttribute("schemaVersion") != "4")
+                throw new InvalidDataException("Expected bundled PX4 schema 4.");
+            reader.ReadStartElement();
+            var identities = new List<XElement>();
+            while (reader.IsStartElement("release"))
+                identities.Add((XElement)XNode.ReadFrom(reader));
+            releases = identities.ToArray();
+            if (!reader.IsStartElement("parameterRecords")) throw new InvalidDataException("Missing record pool.");
+            var pool = (XElement)XNode.ReadFrom(reader);
+            parameterRecords = ReadRecordPool(pool.Elements("record"), true);
+            reader.ReadStartElement("parameterSets");
+            while (reader.IsStartElement("parameterSet"))
+                AddParameterSet((XElement)XNode.ReadFrom(reader));
+            reader.ReadEndElement();
+            reader.ReadEndElement();
+            reader.MoveToContent();
         }
 
         private static string CanonicalRecord(XElement record) =>
             record.ToString(SaveOptions.DisableFormatting).Replace("\r\n", "\n");
 
-        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(XElement root, bool shortReferences)
+        private static IReadOnlyDictionary<string, XElement> ReadRecordPool(IEnumerable<XElement> definitions, bool shortReferences)
         {
             var records = new Dictionary<string, XElement>(StringComparer.Ordinal);
-            foreach (var group in root.Elements("parameterRecords").Elements("record")
-                .GroupBy(definition => (string)definition.Attribute("id"), StringComparer.Ordinal))
+            foreach (var group in definitions.GroupBy(definition => (string)definition.Attribute("id"), StringComparer.Ordinal))
             {
                 if (string.IsNullOrEmpty(group.Key) || group.Count() != 1) continue;
                 if (shortReferences && (!int.TryParse(group.Key, NumberStyles.None, CultureInfo.InvariantCulture, out var index) ||
@@ -726,14 +808,29 @@ namespace MissionPlanner.Utilities
                 (string)record.Attribute("name") == (string)slot.Attribute("name") ? record : null;
         }
 
-        private bool ValidateParameterSet(XElement set)
+        private void AddParameterSet(XElement set)
         {
-            if (!set.HasElements || set.Elements().Any(slot => slot.Name != "param")) return false;
+            var id = (string)set.Attribute("id");
+            if (string.IsNullOrEmpty(id)) return;
+            if (parameterSets.ContainsKey(id) || !set.HasElements || set.Elements().Any(slot => slot.Name != "param"))
+            {
+                parameterSets[id] = null;
+                return;
+            }
 
-            // Keep the original ordered full-record digest even when a set stores references.
             var records = GetParameterRecords(set);
-            return records != null && (string)set.Attribute("id") == ParameterDescriptionCatalog.Hash(
-                Encoding.UTF8.GetBytes(string.Concat(records.Select(CanonicalRecord))));
+            if (records == null)
+            {
+                parameterSets[id] = null;
+                return;
+            }
+            // Unlink single-use records so their parent cannot retain all the reference slots.
+            set.RemoveNodes();
+            // Validate the original ordered full-record digest once, before the first use
+            // of this set. An invalid set must never become a selectable release.
+            parameterSets[id] = new Lazy<XElement[]>(() =>
+                id == ParameterDescriptionCatalog.Hash(Encoding.UTF8.GetBytes(
+                    string.Concat(records.Select(CanonicalRecord)))) ? records : null);
         }
 
         private XElement[] GetParameterRecords(XElement parameters)
@@ -750,12 +847,15 @@ namespace MissionPlanner.Utilities
         {
             if (identity == null) return null;
             var reference = (string)identity.Attribute("parametersRef");
+            XElement[] records;
             if (reference != null)
-                return !identity.HasElements && parameterSets.TryGetValue(reference, out var parameters)
-                    ? new Release(identity, parameters, parameterRecords) : null;
-
-            return parameterRecords == null || GetParameterRecords(identity) != null
-                ? new Release(identity, identity, parameterRecords) : null;
+            {
+                if (identity.HasElements || !parameterSets.TryGetValue(reference, out var set)) return null;
+                records = set?.Value;
+            }
+            else
+                records = GetParameterRecords(identity);
+            return records == null ? null : new Release(identity, records);
         }
 
         public static Px4ParameterDescriptionCatalog LoadBundled()
@@ -766,7 +866,7 @@ namespace MissionPlanner.Utilities
                 if (resource == null) throw new InvalidDataException("Missing parameter description resource: " + name);
                 using (var stream = new GZipStream(resource, CompressionMode.Decompress))
                 using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(stream, MaxBundledXmlCharacters))
-                    return new Px4ParameterDescriptionCatalog(XDocument.Load(reader));
+                    return new Px4ParameterDescriptionCatalog(reader);
             }
         }
 
@@ -871,6 +971,28 @@ namespace MissionPlanner.Utilities
 
         private static XElement ReadRelease(byte[] data, string family, string version, int? firmwareType = null, string build = null)
         {
+            // Current simulator bundles index the complete source identity. Older bundles are XML or gzip.
+            if (firmwareType.HasValue && data.Length >= 4 && data[0] == 'P' && data[1] == 'K')
+            {
+                var prefix = string.Join("/", family, version, firmwareType.Value.ToString(CultureInfo.InvariantCulture), build);
+                using (var archive = new ZipArchive(new MemoryStream(data, writable: false), ZipArchiveMode.Read))
+                {
+                    var matches = archive.Entries.Where(e => e.FullName.StartsWith(prefix, StringComparison.Ordinal)).Take(2).ToArray();
+                    if (matches.Length == 0) return null;
+                    if (matches.Length != 1) throw new InvalidDataException("Ambiguous simulator firmware identity.");
+                    using (var input = matches[0].Open())
+                    using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(input, embedded: true))
+                    {
+                        var selected = XDocument.Load(reader).Root;
+                        if (selected?.Name != "release" || matches[0].FullName != string.Join("/",
+                            (string)selected.Attribute("family"), (string)selected.Attribute("version"),
+                            (string)selected.Attribute("firmwareType"), (string)selected.Attribute("gitSha")))
+                            throw new InvalidDataException("Simulator index and release identity differ.");
+                        return selected;
+                    }
+                }
+            }
+
             XElement release = null;
             using (var stream = ParameterDescriptionSnapshot.OpenDescriptionStream(data, embedded: true))
             using (var reader = firmwareType.HasValue
@@ -990,6 +1112,27 @@ namespace MissionPlanner.Utilities
             return snapshot;
         }
 
+        // Opt-in local tracing. Never include exception text, paths, URIs, or metadata.
+        [EventSource(Name = "MissionPlanner-ParameterDescriptions")]
+        private sealed class LoadEvents : EventSource
+        {
+            internal static readonly LoadEvents Instance = new LoadEvents();
+
+            [Event(1, Level = EventLevel.Warning)]
+            public void LoadFailure(string stage, string reason) => WriteEvent(1, stage, reason);
+        }
+
+        private static void ReportLoadFailure(string stage, Exception error)
+        {
+            if (!LoadEvents.Instance.IsEnabled()) return;
+            var reason = error is HttpRequestException ? "http"
+                : error is OperationCanceledException ? "canceled"
+                : error is UnauthorizedAccessException ? "access"
+                : error is XmlException ? "xml"
+                : error is InvalidDataException ? "invalid-data" : "io";
+            LoadEvents.Instance.LoadFailure(stage, reason);
+        }
+
         public async Task<ParameterDescriptionSnapshot> LoadAsync(ParameterDescriptionContext context)
         {
             if (context == null) return null;
@@ -1018,7 +1161,10 @@ namespace MissionPlanner.Utilities
                     }
                     if (cached != null && cached.MatchesReportedBuild && File.GetLastWriteTimeUtc(pointer).AddDays(7) > utcNow()) return cached;
                 }
-                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException) { }
+                catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException)
+                {
+                    ReportLoadFailure("cache-read", ex);
+                }
                 foreach (var sourceUri in context.SourceUris)
                 {
                     try
@@ -1037,10 +1183,16 @@ namespace MissionPlanner.Utilities
                             WriteAtomic(pointer, Encoding.UTF8.GetBytes(snapshot.SourceSha256 + "\n" + sourceUri.AbsoluteUri));
                             File.SetLastWriteTimeUtc(pointer, utcNow());
                         }
-                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { }
+                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                        {
+                            ReportLoadFailure("cache-write", ex);
+                        }
                         return snapshot;
                     }
-                    catch (Exception ex) when (ex is HttpRequestException || ex is OperationCanceledException || ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException) { }
+                    catch (Exception ex) when (ex is HttpRequestException || ex is OperationCanceledException || ex is IOException || ex is UnauthorizedAccessException || ex is XmlException || ex is InvalidDataException)
+                    {
+                        ReportLoadFailure("refresh", ex);
+                    }
                 }
                 if (cached != null) cached.Origin = "cache; refresh unavailable";
                 var bundled = ReadBundled(context, release);

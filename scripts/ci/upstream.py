@@ -51,6 +51,14 @@ def proposal(branch, reason):
     print(result.stdout)
 
 
+def check_policy(base, candidate):
+    # Also check reused branches. A rename out of a protected tree is a deletion.
+    protected = git('diff', '--no-renames', '--name-only', base, candidate, '--',
+                    '.github/workflows', '.github/release_policy', 'scripts/ci', 'scripts/localization')
+    if protected:
+        raise RuntimeError('Automation policy changed; no candidate pushed, target unchanged: ' + protected)
+
+
 def prepare(sync, upstream=UPSTREAM):
     if TARGET == 'zh-CN':
         raise ValueError('Source synchronization cannot advance stable directly')
@@ -80,10 +88,7 @@ def prepare(sync, upstream=UPSTREAM):
             # triggers before a PR is reviewed. Preserve master and report the paths.
             raise RuntimeError('Upstream merge conflicts; no candidate pushed, master unchanged: ' + conflicts)
         candidate = git('rev-parse', 'HEAD')
-    # Automation must not silently replace its own validation/release policy.
-    protected = git('diff', '--name-only', base, candidate, '--', '.github/workflows', '.github/release_policy', 'scripts/ci')
-    if protected:
-        raise RuntimeError('Automation policy changed; no candidate pushed, master unchanged: ' + protected)
+    check_policy(base, candidate)
     if not existing:
         git('push', 'origin', candidate + ':refs/heads/' + branch)
     output(sha=candidate, base=base, candidate=branch, upstream=upstream_sha, changed='true')
@@ -103,6 +108,7 @@ def promote(base, sha):
         raise RuntimeError('master advanced during validation; rerun against its new head')
     if not ancestor(base, sha):
         raise RuntimeError('Candidate is not a descendant of tested base')
+    check_policy(base, sha)
     # Ordinary fast-forward push also protects against a race after the fetch.
     git('push', 'origin', sha + ':refs/heads/' + TARGET)
 

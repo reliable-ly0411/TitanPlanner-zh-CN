@@ -156,7 +156,9 @@ for row in rows:
                             sourceUrl='https://github.com/ArduPilot/ardupilot/tree/'+commit,
                             sourceSha256=row['sha256'], inputClosureSha256=row['inputClosureSha256'])
     release.append(paramfile)
-    catalog = ET.SubElement(release, 'parameterTranslations', schemaVersion='1', locale='zh-CN', license='GPL-3.0-or-later')
+    # The pinned PDEF in this release already contains the exact English text.
+    catalog = ET.SubElement(release, 'parameterTranslations', schemaVersion='1', locale='zh-CN',
+                            license='GPL-3.0-or-later', englishSource='documentation')
     definitions = records_by_key(paramfile)
     statuses = Counter()
     lua_keys = 0
@@ -194,7 +196,6 @@ for row in rows:
             continue
         note = ET.SubElement(catalog, 'translation', family=family, parameter=key, field='Description',
                              versions=version, englishSha256=sha(english), recordSha256=digest)
-        ET.SubElement(note, 'english').text = english
         ET.SubElement(note, 'chinese').text = chinese
     assert sum(statuses.values()) == len(definitions)
     report.append({'commit': commit, 'family': family, 'version': version, 'firmwareType': revision,
@@ -206,7 +207,8 @@ assert len({(x['commit'],x['family']) for x in report}) == 9
 assert matched_wording == reviewed_wording.keys()
 
 data=bundle_resource(output)
-assert len(data.decode()) < 64 * 1024 * 1024
+# XmlReader counts UTF-16 units. Leave room for Windows checkout line endings.
+assert len(data.decode().encode('utf-16-le')) // 2 + data.count(b'\n') - data.count(b'\r\n') < 64 * 1024 * 1024
 args.output.write_bytes(data)
 summary={'sourceEntries':report,'bytes':len(data),'characters':len(data.decode()),
          'sha256':hashlib.sha256(data).hexdigest()}

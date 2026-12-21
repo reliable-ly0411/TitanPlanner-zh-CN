@@ -1,6 +1,14 @@
 # 增强简体中文语音播报
 
-在 Windows 的「地面站设置 → 语音播报」可选实际后端枚举到的微软中文音色。自动模式优先匹配简体中文语言，缺少可用音色时回退为系统默认。开启语音后可在空闲时试听。正式播报进入语音后端时会取消当前试听。已保存的音色随地面站设置读写。普通简中和英文沿用其原有声音。Linux/Mono 沿用 Festival。
+## 回放时的中文播报
+
+语音仍由原接收器依据语音开关、严重度、队列和就绪状态触发。能在消息列表看到中文的行不一定会触发播报。没有适用译文时保留原播报文字，收到版本信息后不补播先前的消息。
+
+[11 份 PX4 实飞 TLog](firmware-message-display.zh-CN.md) 在 Windows 离线接收器中共向语音接口提交 255 次，其中 251 次为中文。新增三份的 154 次调用全部提交中文，前后次数一致。测试设置为语音开启、等级阈值 4，记录接口始终就绪。统计范围到语音接口为止，未评价实际音色、发声或人耳听感。
+
+## 设置与音色
+
+在 Windows 的「地面站设置 → 语音合成」可选实际后端枚举到的微软中文音色。列表在名称后标注语言区域（例如 zh-CN、zh-TW），设置仍按原音色名保存。切换音色会停止正在播放的试听，已提交的普通播报保留原音色。自动模式优先匹配简体中文语言，缺少可用音色时回退为系统默认。开启语音后可在空闲时试听。正式播报进入语音后端时会取消当前试听。已保存的音色随地面站设置读写。普通简中和英文沿用其原有声音。Linux/Mono 沿用 Festival。
 
 ### Windows 微软晓晓离线语音包
 
@@ -54,3 +62,7 @@ ArduPilot 脚本规则固定到 4.7.3 的八字节构建标识，并核对同一
 新增 applet 来源。[MissionSelector.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/MissionSelector.lua) · [plane_precland.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/plane_precland.lua) · [Heli_IM_COL_Tune.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/Heli_IM_COL_Tune.lua) · [quadplane_terrain_avoid.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/quadplane_terrain_avoid.lua) · [Gimbal_Camera_Mode.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/Gimbal_Camera_Mode.lua) · [runcam_on_arm.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/runcam_on_arm.lua) · [BattEstimate.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/BattEstimate.lua) · [crash-actions.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/crash-actions.lua)
 
 Windows 独立语音回归用 [WindowsSpeechProbe](../MissionPlannerTests/WindowsSpeechProbe/README.zh-CN.md)。完整应用的原生设置控件由 Windows 回归脚本加载。第二种中文音色、实际卸载音色包和操作员听感需要相应 Windows 环境。
+
+### 语音队列离线回归
+
+在仓库根目录运行 `dotnet build MissionPlannerTests/SpeechLifecycleProbe/SpeechLifecycleProbe.csproj -c Release`，再运行该项目 `bin/Release/net472/SpeechLifecycleProbe.exe`。Linux 可在 Xvfb 下用 Mono 运行。此项目只编入语音源码、音色设置分部、设置与翻译资源。它使用独立的 WinForms 容器、替身按钮和替身合成器，无需扬声器。检查音色名称保存、切换与试听、取消漏回调、迟到和同步回调、异常恢复及并发退出。故障用例会输出预期的测试异常，三组均输出 PASS 且退出码为零才算通过。Windows 原生音色、发声和完整设置页另行验收。

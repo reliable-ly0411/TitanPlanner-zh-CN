@@ -88,8 +88,8 @@ namespace MissionPlanner
             switch (vehicle)
             {
                 case Vehicle.FIXED_WING:
-                case Vehicle.VTOL_DUOROTOR:
-                case Vehicle.VTOL_QUADROTOR:
+                case Vehicle.VTOL_TAILSITTER_DUOROTOR:
+                case Vehicle.VTOL_TAILSITTER_QUADROTOR:
                 case Vehicle.VTOL_TILTROTOR:
                     return Match(AppletPlane, severity, text) ?? Match(AppletCommon, severity, text);
                 case Vehicle.HELICOPTER:

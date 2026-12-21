@@ -779,7 +779,7 @@
   "Spin when Armed": "解锁时旋转",
   "Spin minimum": "最小转速",
   "Spin Maximum": "最大转速",
-  "Leave as 0 to use RX input range": "保留为 0 时使用接收机输入范围",
+  "Set to your ESC's PWM range (not 0)": "请设置为电调的 PWM 范围，不能为 0",
   "speed when motors are armed but throttle is at zero (idle)": "已解锁但油门为零时的电机转速（怠速）",
   "minimum speed of motors while in flight (slightly higher than \"Spin when Armed\")": "飞行时的电机最低转速（略高于“解锁时旋转”）",
   "maximum speed of motors while in flight (almost all escs have a deadzone at the top)": "飞行时的电机最高转速（几乎所有电调在顶端都有死区）",

@@ -1,0 +1,178 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Speech.Synthesis;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MissionPlanner.Utilities;
+
+namespace MissionPlanner
+{
+    internal static partial class MainV2
+    {
+        internal static ISpeech speechEngine;
+    }
+}
+
+namespace MissionPlanner.Controls
+{
+    internal class MyButton : Button { }
+}
+
+namespace MissionPlanner.Utilities
+{
+    public partial class Speech
+    {
+        internal Speech(SpeechSynthesizer synth)
+        {
+            MONO = false;
+            _speechwindows = synth;
+            speechEnable = true;
+        }
+    }
+}
+
+namespace MissionPlanner.GCSViews.ConfigurationView
+{
+    public partial class ConfigPlanner
+    {
+        private readonly CheckBox CHK_enablespeech = new CheckBox { Checked = true };
+        private FlowLayoutPanel CreateWrapFlow() => new FlowLayoutPanel { AutoSize = true };
+
+        private static void Check(bool passed, string message)
+        {
+            if (!passed) throw new InvalidOperationException(message);
+        }
+
+        private void Choose(int index)
+        {
+            voiceNames.SelectedIndex = index;
+            typeof(ComboBox).GetMethod("OnSelectionChangeCommitted", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(voiceNames, new object[] { EventArgs.Empty });
+        }
+
+        private void CheckControls(Speech speech, SpeechSynthesizer synth)
+        {
+            MainV2.speechEngine = speech;
+            using (CHK_enablespeech)
+            using (var group = new GroupBox())
+            {
+                var table = new TableLayoutPanel { ColumnCount = 2 };
+                group.Controls.Add(table);
+                AddChineseVoiceSettings(group, table, 0);
+                Check(voiceNames.Items.Count == 4 && voiceNames.Text == "自动（系统默认）", "voice filtering");
+                Check(voiceNames.Items[1].ToString().Contains("zh-CN") &&
+                      voiceNames.Items[2].ToString().Contains("zh-TW"), "voice language labels");
+                Choose(1);
+                Check(Settings.Instance[Speech.ChineseVoiceSetting] == "Microsoft A", "persist raw name");
+                voicePreview.PerformClick();
+                Check(synth.Last?.Builder.Voice == "Microsoft A" &&
+                      synth.Last.Builder.Text == "这是地面站语音试听。", "localized preview");
+                Choose(2);
+                Check(synth.CanceledPreviews == 1 && speech.TrySpeakAsync("普通文本"), "stop old preview");
+                Choose(0);
+                Check(synth.CanceledPreviews == 1 && synth.Last.Builder.Voice == "Microsoft B" &&
+                      !speech.TryPreviewChineseVoice(), "preserve ordinary speech");
+                speech.SpeakAsyncCancelAll();
+                Choose(3);
+                Check(Settings.Instance[Speech.ChineseVoiceSetting] == Speech.OfflineXiaoxiaoVoiceSetting,
+                    "offline choice");
+                Choose(0);
+                Settings.Instance[Speech.ChineseVoiceSetting] = "Missing";
+                RefreshChineseVoiceSettings();
+                Check(voiceNames.SelectedIndex == 0 && voiceHint.Text.Length > 0 &&
+                      Settings.Instance[Speech.ChineseVoiceSetting] == "Missing", "missing voice fallback");
+                synth.FailEnumeration = true;
+                RefreshChineseVoiceSettings();
+                Check(voiceNames.Items.Count == 2, "failed enumeration");
+                synth.FailEnumeration = false;
+                Choose(0);
+                CHK_enablespeech.Checked = false;
+                RefreshChineseVoiceSettings();
+                Check(!voicePreview.Enabled, "preview disabled");
+            }
+            Console.WriteLine("PASS WinForms choices, preview, switch, fallback and disabled state");
+        }
+
+        private static void CheckQueue(Speech speech, SpeechSynthesizer synth)
+        {
+            Check(speech.TrySpeakAsync("One") && speech.TrySpeakAsync("Two"), "normal queue");
+            var old = synth.Last;
+            speech.SpeakAsyncCancelAll();
+            Check(speech.TryPreviewChineseVoice(), "canceled without completion");
+            synth.Complete(old, canceled: true);
+            synth.State = SynthesizerState.Ready;
+            Check(!speech.TryPreviewChineseVoice(), "late callback cleared newer preview");
+            synth.CompleteOnCancel = true;
+            Check(speech.IsReady && speech.TrySpeakAsync("Three"), "interrupt preview");
+            speech.SpeakAsyncCancelAll();
+            Check(synth.CallbackTimeouts == 0, "completion blocked by cancellation");
+            synth.FailCancel = true;
+            Check(speech.TrySpeakAsync("Four"), "submit before failure");
+            speech.SpeakAsyncCancelAll();
+            synth.FailCancel = false;
+            synth.FailSubmit = true;
+            Check(!speech.TryPreviewChineseVoice(), "submission failure");
+            synth.FailSubmit = false;
+            Check(speech.TryPreviewChineseVoice(), "recovery after exceptions");
+            synth.State = SynthesizerState.Ready;
+            synth.Complete(synth.Last, new InvalidOperationException("test async failure"));
+            Check(speech.TryPreviewChineseVoice(), "async error cleanup");
+            speech.SpeakAsyncCancelAll();
+            synth.CompleteInline = true;
+            Check(speech.TrySpeakAsync("Inline") && speech.TryPreviewChineseVoice(), "inline completion");
+            synth.CompleteInline = false;
+            speech.speechEnable = false;
+            Check(!speech.TryPreviewChineseVoice() && !speech.TrySpeakAsync("Five"), "disabled engine");
+            speech.speechEnable = true;
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+            Check(!speech.TryPreviewChineseVoice() && speech.TrySpeakAsync("Six") &&
+                  synth.Last.Builder.Voice == null, "ordinary language");
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+            Console.WriteLine("PASS omitted, late and concurrent callbacks, errors and language gate");
+        }
+
+        private static void CheckShutdown(Speech speech, SpeechSynthesizer synth)
+        {
+            using (var entered = new ManualResetEventSlim())
+            using (var release = new ManualResetEventSlim())
+            using (var competing = new CountdownEvent(2))
+            {
+                synth.BeforeSubmit = () => { entered.Set(); release.Wait(5000); };
+                var submit = Task.Run(() => speech.TrySpeakAsync("Goodbye"));
+                Check(entered.Wait(5000), "entry timeout");
+                var cancel = Task.Run(() => { competing.Signal(); speech.SpeakAsyncCancelAll(); });
+                var close = Task.Run(() => { competing.Signal(); speech.Dispose(); });
+                Check(competing.Wait(3000), "shutdown callers did not start");
+                release.Set();
+                Check(Task.WaitAll(new Task[] { submit, cancel, close }, 8000) && submit.Result, "exit timeout");
+            }
+            speech.Dispose();
+            speech.SpeakAsyncCancelAll();
+            Check(!speech.IsReady && !speech.TrySpeakAsync("Late") && !speech.TryPreviewChineseVoice() &&
+                  speech.RefreshChineseVoiceNames().Length == 0, "late use");
+            Check(synth.Disposals == 1 && synth.CallsAfterDispose == 0 && !synth.Subscribed &&
+                  synth.CallbackTimeouts == 0, "engine ownership");
+            Console.WriteLine("PASS concurrent submission, cancellation, shutdown and repeated disposal");
+        }
+
+        [STAThread]
+        private static void Main()
+        {
+            Settings.CustomUserDataDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Settings.AppConfigName = "SpeechLifecycleProbe";
+            Settings.PreviousAppConfigNames = Array.Empty<string>();
+            Settings.FileName = "probe.xml";
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+            var synth = new SpeechSynthesizer();
+            using (var speech = new Speech(synth))
+            {
+                new ConfigPlanner().CheckControls(speech, synth);
+                CheckQueue(speech, synth);
+                CheckShutdown(speech, synth);
+            }
+        }
+    }
+}

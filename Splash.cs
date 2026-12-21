@@ -8,6 +8,9 @@ using MissionPlanner.Utilities;
 
 namespace MissionPlanner
 {
+    // drawn as designed: MainV2 themes a form whose activation changes (WM_NCACTIVATE), which gave the splash's
+    // transparent labels the theme's colors as the main window took over
+    [PreventTheming]
     public partial class Splash : Form
     {
         public Splash()
@@ -18,7 +21,7 @@ namespace MissionPlanner
                 ? File.ReadAllText("version.txt").Trim()
                 : Assembly.GetExecutingAssembly().GetName().Version.ToString();
 
-            TXT_version.Text = UiText.Translate("Version: Titan ") + strVersion;
+            TXT_version.Text = UiText.Translate("Version: ") + strVersion;
 
             // Use theme color for bottom line instead of hardcoded green
             label1.ForeColor = ThemeManager.BannerColor2;
@@ -33,10 +36,10 @@ namespace MissionPlanner
         }
 
 #if !LIB
-        // Exact unique upstream merge bases for the development source used here.
-        // Keep both pins aligned with future upstream integrations, not the moving mirror heads.
-        internal const string MissionPlannerSource = "82dd96dfb44bccc51a6e77fcc7c309553b794f39";
-        internal const string TitanPlannerSource = "399939a98eaf9f31ee2ae1d003f918419838025b";
+        // The Mission Planner parent of Titan merge a4a9338c and the exact Titan source integrated here.
+        // Update these pins with future source merges, not when a mirror advances.
+        internal const string MissionPlannerSource = "261271928a78a9e91395ee9e380151dce4c34e73";
+        internal const string TitanPlannerSource = "77adcfd54ff309d42f6acf8c66ccc6d20751811f";
 
         private void InitializeAppearance(string buildVersion)
         {

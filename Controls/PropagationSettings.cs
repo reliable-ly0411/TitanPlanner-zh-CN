@@ -1,595 +1,246 @@
-﻿using MissionPlanner.Utilities;
+﻿using MissionPlanner.Maps;
+using MissionPlanner.Utilities;
 using System;
-using System.Linq;
+using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace MissionPlanner.Controls
 {
+    /// <summary>
+    /// What the DATA map's propagation layers draw (Ctrl+W, or the 2D map's settings): the terrain colored around the
+    /// vehicle (its height above the ground, or the ground's own), the RF coverage from home, and rings for the range
+    /// the battery has left. Every change applies at once.
+    /// </summary>
     public class PropagationSettings : Form
     {
-        private CheckBox chk_terrain;
-        private CheckBox chk_rf;
-        private CheckBox chk_dronedist;
-        private CheckBox chk_homedist;
-        private GroupBox groupBox1;
-        private Label label91;
-        private Label label89;
-        private NumericUpDown Clearance;
-        private Label label100;
-        private Label label113;
-        private Label label109;
-        private ComboBox CMB_Rotational;
-        private Label label90;
-        private ComboBox CMB_Resolution;
-        private Label label111;
-        private NumericUpDown NUM_range;
-        private Label label112;
-        private NumericUpDown NUM_height;
-        private Label label114;
-        private NumericUpDown Tolerance;
-        private NumericUpDown NUM_max;
-        private Label label2;
-        private NumericUpDown NUM_min;
-        private Label label1;
-        private CheckBox chk_setalt;
-        private Label label3;
-        private CheckBox chk_showscale;
-        private CheckBox chk_ele;
+        private const int InputWidth = 90;
+
+        private static PropagationSettings _open;
+
+        /// <summary>Opens the window, or brings it forward if it is open.</summary>
+        public static void ShowWindow()
+        {
+            if (_open == null || _open.IsDisposed)
+            {
+                _open = new PropagationSettings();
+                _open.Show();
+                return;
+            }
+
+            if (_open.WindowState == FormWindowState.Minimized)
+                _open.WindowState = FormWindowState.Normal;
+            _open.Activate();
+        }
+
+        private readonly TableLayoutPanel _layout;
 
         public PropagationSettings()
         {
-            InitializeComponent();
+            Text = MapGpsPresentation.Enhanced ? "地图叠加层设置" : "Propagation";
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            Padding = new Padding(10);
+            Icon = MainV2.instance?.Icon;
 
-            Utilities.ThemeManager.ApplyThemeTo(this);
-
-            Clearance.Value = (decimal)Settings.Instance.GetFloat("Propagation_Clearance", 5);
-            CMB_Resolution.Text = Settings.Instance.GetInt32("Propagation_Resolution", 4).ToString();
-            CMB_Rotational.Text = SightGen.AzimuthStep.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            NUM_range.Value = (decimal)Settings.Instance.GetFloat("Propagation_Range", 2.0f);
-            NUM_height.Value = (decimal)Settings.Instance.GetFloat("Propagation_Height", 2.0f);
-            Tolerance.Value = (decimal)Settings.Instance.GetFloat("Propagation_Tolerance", 0.8f);
-            NUM_min.Value = (decimal)Settings.Instance.GetFloat("Propagation_Minalt", 100.0f);
-            NUM_max.Value = (decimal)Settings.Instance.GetFloat("Propagation_Maxalt", 400.0f);
-
-            chk_showscale.Checked = Maps.Propagation.showScale;
-
-            chk_ele.Checked = Maps.Propagation.ele_run;
-            chk_terrain.Checked = Maps.Propagation.ter_run;
-            chk_rf.Checked = Maps.Propagation.rf_run;
-            chk_homedist.Checked = Maps.Propagation.home_kmleft;
-            chk_dronedist.Checked = Maps.Propagation.drone_kmleft;
-            chk_setalt.Checked = Maps.Propagation.set_alt_min_max;
-        }
-
-        protected override void OnShown(EventArgs e)
-        {
-            base.OnShown(e);
-            LayoutReadableSettings();
-        }
-
-        private void LayoutReadableSettings()
-        {
-            const int pad = 10, gap = 8;
-            var workArea = Screen.FromControl(this).WorkingArea;
-            var overlayRows = new[]
+            _layout = new TableLayoutPanel
             {
-                (Left: chk_ele, Right: chk_homedist),
-                (Left: chk_terrain, Right: chk_dronedist),
-                (Left: chk_rf, Right: chk_setalt)
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                ColumnCount = 2,
+                Dock = DockStyle.Fill,
+                Padding = new Padding(4)
             };
-            int rightColumn = Math.Max(chk_homedist.Left, pad + overlayRows.Max(row => row.Left.PreferredSize.Width) + gap);
-            int overlayWidth = rightColumn + overlayRows.Max(row => row.Right.PreferredSize.Width) + pad;
-            int width = Math.Min(Math.Max(ClientSize.Width, overlayWidth), Math.Max(240, workArea.Width - 36));
-            SuspendLayout();
-            groupBox1.SuspendLayout();
-            try
+            _layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            _layout.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+            AddTerrain();
+            AddRf();
+            AddRangeLeft();
+
+            var close = new MyButton {Text = UiText.Translate("Close"), Width = 90, Height = 26, Anchor = AnchorStyles.Right};
+            close.Click += (s, e) => Close();
+            close.Margin = new Padding(3, 14, 3, 3);
+            CancelButton = close;
+            AddSpanning(close);
+
+            Controls.Add(_layout);
+            ThemeManager.ApplyThemeTo(this);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            if (_open == this)
+                _open = null;
+            base.OnFormClosed(e);
+        }
+
+        #region Sections
+
+        private void AddTerrain()
+        {
+            AddHeading("Terrain Colors");
+            AddNote("Colors the ground around the vehicle.");
+
+            // one of them: the elevation map wins where both were on
+            var off = AddRadio("Off", !Propagation.ele_run && !Propagation.ter_run);
+            var elevation = AddRadio("Height above the ground (the vehicle's clearance)", Propagation.ele_run);
+            var terrain = AddRadio("Height of the ground (above sea level)",
+                Propagation.ter_run && !Propagation.ele_run);
+            EventHandler chosen = (s, e) =>
             {
-                int y = pad;
-                foreach (var row in overlayRows)
-                {
-                    var leftSize = row.Left.PreferredSize;
-                    var rightSize = row.Right.PreferredSize;
-                    row.Left.SetBounds(pad, y, leftSize.Width, leftSize.Height);
-                    row.Right.SetBounds(rightColumn, y, rightSize.Width, rightSize.Height);
-                    y += Math.Max(leftSize.Height, rightSize.Height) + gap;
-                }
-                y += pad;
-                int groupWidth = width - 2 * pad;
-                int groupHeight = PlaceSettingsRows(groupBox1, groupWidth, groupBox1.Font.Height + pad, new[]
-                {
-                    new[] { new Control[] { chk_showscale }, new Control[] { label89, Clearance } },
-                    new[] { new Control[] { label91 }, new Control[] { label90, CMB_Resolution } },
-                    new[] { new Control[] { label100 }, new Control[] { label109, CMB_Rotational },
-                        new Control[] { label111, NUM_range }, new Control[] { label112, NUM_height } },
-                    new[] { new Control[] { label113 }, new Control[] { label114, Tolerance } },
-                    new[] { new Control[] { label3 }, new Control[] { label1, NUM_min }, new Control[] { label2, NUM_max } }
-                }, pad, gap);
-                groupBox1.SetBounds(pad, y, groupWidth, groupHeight);
-                int contentHeight = y + groupHeight + pad;
-                int maxHeight = Math.Max(180, workArea.Height - 70);
-                if (contentHeight > maxHeight)
-                    AutoScrollMinSize = new System.Drawing.Size(width, contentHeight);
-                ClientSize = new System.Drawing.Size(width + (contentHeight > maxHeight ? SystemInformation.VerticalScrollBarWidth : 0),
-                    Math.Min(contentHeight, maxHeight));
-            }
-            finally
+                Propagation.ele_run = elevation.Checked;
+                Propagation.ter_run = terrain.Checked;
+            };
+            off.CheckedChanged += chosen;
+            elevation.CheckedChanged += chosen;
+            terrain.CheckedChanged += chosen;
+
+            var detail = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = InputWidth};
+            detail.Items.AddRange(new object[] {"2", "4", "6", "8", "10"});
+            detail.SelectedItem = Settings.Instance.GetInt32("Propagation_Resolution", 4).ToString(CultureInfo.InvariantCulture);
+            detail.SelectedIndexChanged += (s, e) => Settings.Instance["Propagation_Resolution"] = detail.Text;
+            AddRow("Cell size [px]", detail, "Smaller cells are finer and slower.");
+
+            var band = AddCheck("Color only between these altitudes", Propagation.set_alt_min_max);
+            band.CheckedChanged += (s, e) => Propagation.set_alt_min_max = band.Checked;
+            var min = AddNumber("Lowest [m]", "Propagation_Minalt", 100, 0, 2000, 1m);
+            var max = AddNumber("Highest [m]", "Propagation_Maxalt", 400, 0, 2000, 1m);
+            min.Enabled = max.Enabled = band.Checked;
+            band.CheckedChanged += (s, e) => min.Enabled = max.Enabled = band.Checked;
+
+            var scale = AddCheck("Show the color scale", Propagation.showScale);
+            scale.CheckedChanged += (s, e) => Propagation.showScale = scale.Checked;
+        }
+
+        private void AddRf()
+        {
+            AddHeading("RF Coverage");
+            AddNote("Where the vehicle can see the ground antenna at home, by line of sight.");
+
+            var rf = AddCheck("Show the RF coverage", Propagation.rf_run);
+            rf.CheckedChanged += (s, e) => Propagation.rf_run = rf.Checked;
+
+            AddNumber("Antenna height [m]", "Propagation_Height", 2, 0, 2000, 0.1m);
+            AddNumber("Range [km]", "Propagation_Range", 2, 0, 2000, 0.1m);
+            AddNumber("Clearance [m]", "Propagation_Clearance", 5, 0, 2000, 0.1m,
+                "Height the line of sight must clear the ground by. Also the top of the clearance colors.");
+
+            var step = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = InputWidth};
+            step.Items.AddRange(new object[] {"0.5", "1", "2", "5", "10"});
+            step.SelectedItem = SightGen.AzimuthStep.ToString(CultureInfo.InvariantCulture);
+            step.SelectedIndexChanged += (s, e) => Settings.Instance["Propagation_Rotational"] = step.Text;
+            AddRow("Azimuth step [°]", step, "Smaller steps are finer and slower.");
+        }
+
+        private void AddRangeLeft()
+        {
+            AddHeading("Range Left");
+            AddNote("Rings at the distance the battery has left.");
+
+            var home = AddCheck("Around home", Propagation.home_kmleft);
+            home.CheckedChanged += (s, e) => Propagation.home_kmleft = home.Checked;
+            var vehicle = AddCheck("Around the vehicle", Propagation.drone_kmleft);
+            vehicle.CheckedChanged += (s, e) => Propagation.drone_kmleft = vehicle.Checked;
+
+            AddNumber("Margin ring (0 to 1)", "Propagation_Tolerance", 0.8f, 0, 1, 0.1m,
+                "A second ring, this share of the range in. 0 for none.");
+        }
+
+        #endregion
+
+        #region Building
+
+        private void AddSpanning(Control control)
+        {
+            int row = _layout.RowCount++;
+            _layout.Controls.Add(control, 0, row);
+            _layout.SetColumnSpan(control, 2);
+        }
+
+        private void AddHeading(string text)
+        {
+            AddSpanning(new Label
             {
-                groupBox1.ResumeLayout();
-                ResumeLayout();
-            }
+                Text = UiText.Translate(text),
+                AutoSize = true,
+                Font = new Font("Segoe UI", 10f, FontStyle.Bold),
+                Margin = new Padding(0, _layout.Controls.Count == 0 ? 0 : 14, 3, 2)
+            });
         }
 
-        private static int PlaceSettingsRows(Control parent, int width, int y, Control[][][] rows, int pad, int gap)
+        private void AddNote(string text)
         {
-            foreach (var row in rows)
+            AddSpanning(new Label
             {
-                int x = pad, height = 0;
-                foreach (var unit in row)
-                {
-                    var sizes = Array.ConvertAll(unit, c =>
-                    {
-                        var preferred = c.GetPreferredSize(System.Drawing.Size.Empty);
-                        if (c is NumericUpDown || c is ComboBox)
-                        {
-                            using (var dc = c.CreateGraphics())
-                            {
-                                int editWidth = TextRenderer.MeasureText(dc, "0000.00", c.Font,
-                                    System.Drawing.Size.Empty, TextFormatFlags.SingleLine | TextFormatFlags.NoPadding).Width;
-                                preferred.Width = Math.Max(preferred.Width, editWidth + SystemInformation.VerticalScrollBarWidth + 6);
-                            }
-                        }
-                        return preferred;
-                    });
-                    int unitWidth = 0;
-                    foreach (var size in sizes) unitWidth += size.Width;
-                    unitWidth += (sizes.Length - 1) * gap;
-                    if (x > pad && x + unitWidth > width - pad)
-                    {
-                        y += height + gap;
-                        x = pad;
-                        height = 0;
-                    }
-                    for (int i = 0; i < unit.Length; i++)
-                    {
-                        var c = unit[i];
-                        var size = sizes[i];
-                        if (c is Label)
-                        {
-                            c.AutoSize = false;
-                            int remaining = sizes.Length == 1 ? 0 : gap + sizes[1].Width;
-                            int available = Math.Max(24, width - pad - x - remaining);
-                            if (size.Width > available)
-                                size = c.GetPreferredSize(new System.Drawing.Size(available, 0));
-                        }
-                        c.SetBounds(x, y, size.Width, size.Height);
-                        x += size.Width + gap;
-                        height = Math.Max(height, size.Height);
-                    }
-                }
-                y += height + gap;
+                Text = UiText.Translate(text),
+                AutoSize = true,
+                MaximumSize = new Size(360, 0),
+                ForeColor = Color.Gray,
+                Tag = "custom",
+                Margin = new Padding(3, 0, 3, 6)
+            });
+        }
+
+        private CheckBox AddCheck(string text, bool value)
+        {
+            var check = new CheckBox {Text = UiText.Translate(text), Checked = value, AutoSize = true, Margin = new Padding(3)};
+            AddSpanning(check);
+            return check;
+        }
+
+        private RadioButton AddRadio(string text, bool value)
+        {
+            var radio = new RadioButton {Text = UiText.Translate(text), Checked = value, AutoSize = true, Margin = new Padding(3, 2, 3, 2)};
+            AddSpanning(radio);
+            return radio;
+        }
+
+        private void AddRow(string label, Control input, string tip = null)
+        {
+            int row = _layout.RowCount++;
+            var name = new Label
+            {
+                Text = UiText.Translate(label), AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(3, 6, 12, 3)
+            };
+            _layout.Controls.Add(name, 0, row);
+            input.Anchor = AnchorStyles.Left;
+            _layout.Controls.Add(input, 1, row);
+
+            if (tip != null)
+            {
+                var tips = new ToolTip();
+                tip = UiText.Translate(tip);
+                tips.SetToolTip(name, tip);
+                tips.SetToolTip(input, tip);
+                Disposed += (s, e) => tips.Dispose();
             }
-            return y + pad;
         }
 
-        private void InitializeComponent()
+        // a number kept in a setting, saved as it changes
+        private NumericUpDown AddNumber(string label, string setting, float fallback, decimal minimum,
+            decimal maximum, decimal step, string tip = null)
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PropagationSettings));
-            this.chk_ele = new System.Windows.Forms.CheckBox();
-            this.chk_terrain = new System.Windows.Forms.CheckBox();
-            this.chk_rf = new System.Windows.Forms.CheckBox();
-            this.chk_dronedist = new System.Windows.Forms.CheckBox();
-            this.chk_homedist = new System.Windows.Forms.CheckBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.chk_showscale = new System.Windows.Forms.CheckBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.NUM_max = new System.Windows.Forms.NumericUpDown();
-            this.label91 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label89 = new System.Windows.Forms.Label();
-            this.Clearance = new System.Windows.Forms.NumericUpDown();
-            this.NUM_min = new System.Windows.Forms.NumericUpDown();
-            this.label100 = new System.Windows.Forms.Label();
-            this.label113 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label109 = new System.Windows.Forms.Label();
-            this.CMB_Rotational = new System.Windows.Forms.ComboBox();
-            this.label90 = new System.Windows.Forms.Label();
-            this.CMB_Resolution = new System.Windows.Forms.ComboBox();
-            this.label111 = new System.Windows.Forms.Label();
-            this.NUM_range = new System.Windows.Forms.NumericUpDown();
-            this.label112 = new System.Windows.Forms.Label();
-            this.NUM_height = new System.Windows.Forms.NumericUpDown();
-            this.label114 = new System.Windows.Forms.Label();
-            this.Tolerance = new System.Windows.Forms.NumericUpDown();
-            this.chk_setalt = new System.Windows.Forms.CheckBox();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_max)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Clearance)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_min)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_range)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_height)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Tolerance)).BeginInit();
-            this.SuspendLayout();
-            //
-            // chk_ele
-            //
-            resources.ApplyResources(this.chk_ele, "chk_ele");
-            this.chk_ele.Checked = true;
-            this.chk_ele.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_ele.Name = "chk_ele";
-            this.chk_ele.UseVisualStyleBackColor = true;
-            this.chk_ele.CheckedChanged += new System.EventHandler(this.chk_ele_CheckedChanged);
-            //
-            // chk_terrain
-            //
-            resources.ApplyResources(this.chk_terrain, "chk_terrain");
-            this.chk_terrain.Checked = true;
-            this.chk_terrain.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_terrain.Name = "chk_terrain";
-            this.chk_terrain.UseVisualStyleBackColor = true;
-            this.chk_terrain.CheckedChanged += new System.EventHandler(this.chk_terrain_CheckedChanged);
-            //
-            // chk_rf
-            //
-            resources.ApplyResources(this.chk_rf, "chk_rf");
-            this.chk_rf.Checked = true;
-            this.chk_rf.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_rf.Name = "chk_rf";
-            this.chk_rf.UseVisualStyleBackColor = true;
-            this.chk_rf.CheckedChanged += new System.EventHandler(this.chk_rf_CheckedChanged);
-            //
-            // chk_dronedist
-            //
-            resources.ApplyResources(this.chk_dronedist, "chk_dronedist");
-            this.chk_dronedist.Checked = true;
-            this.chk_dronedist.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_dronedist.Name = "chk_dronedist";
-            this.chk_dronedist.UseVisualStyleBackColor = true;
-            this.chk_dronedist.CheckedChanged += new System.EventHandler(this.chk_dronedist_CheckedChanged);
-            //
-            // chk_homedist
-            //
-            resources.ApplyResources(this.chk_homedist, "chk_homedist");
-            this.chk_homedist.Checked = true;
-            this.chk_homedist.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_homedist.Name = "chk_homedist";
-            this.chk_homedist.UseVisualStyleBackColor = true;
-            this.chk_homedist.CheckedChanged += new System.EventHandler(this.chk_homedist_CheckedChanged);
-            //
-            // groupBox1
-            //
-            this.groupBox1.Controls.Add(this.chk_showscale);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.NUM_max);
-            this.groupBox1.Controls.Add(this.label91);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.label89);
-            this.groupBox1.Controls.Add(this.Clearance);
-            this.groupBox1.Controls.Add(this.NUM_min);
-            this.groupBox1.Controls.Add(this.label100);
-            this.groupBox1.Controls.Add(this.label113);
-            this.groupBox1.Controls.Add(this.label1);
-            this.groupBox1.Controls.Add(this.label109);
-            this.groupBox1.Controls.Add(this.CMB_Rotational);
-            this.groupBox1.Controls.Add(this.label90);
-            this.groupBox1.Controls.Add(this.CMB_Resolution);
-            this.groupBox1.Controls.Add(this.label111);
-            this.groupBox1.Controls.Add(this.NUM_range);
-            this.groupBox1.Controls.Add(this.label112);
-            this.groupBox1.Controls.Add(this.NUM_height);
-            this.groupBox1.Controls.Add(this.label114);
-            this.groupBox1.Controls.Add(this.Tolerance);
-            resources.ApplyResources(this.groupBox1, "groupBox1");
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.TabStop = false;
-            //
-            // cb_showscale
-            //
-            resources.ApplyResources(this.chk_showscale, "cb_showscale");
-            this.chk_showscale.Checked = true;
-            this.chk_showscale.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_showscale.Name = "cb_showscale";
-            this.chk_showscale.UseVisualStyleBackColor = true;
-            this.chk_showscale.CheckedChanged += new System.EventHandler(this.chk_showscale_CheckedChanged);
-            //
-            // label3
-            //
-            resources.ApplyResources(this.label3, "label3");
-            this.label3.Name = "label3";
-            //
-            // NUM_max
-            //
-            this.NUM_max.DecimalPlaces = 1;
-            this.NUM_max.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.NUM_max, "NUM_max");
-            this.NUM_max.Maximum = new decimal(new int[] {
-            2000,
-            0,
-            0,
-            0});
-            this.NUM_max.Name = "NUM_max";
-            this.NUM_max.ValueChanged += new System.EventHandler(this.NUM_max_ValueChanged);
-            //
-            // label91
-            //
-            resources.ApplyResources(this.label91, "label91");
-            this.label91.Name = "label91";
-            //
-            // label2
-            //
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.Name = "label2";
-            //
-            // label89
-            //
-            resources.ApplyResources(this.label89, "label89");
-            this.label89.Name = "label89";
-            //
-            // Clearance
-            //
-            this.Clearance.DecimalPlaces = 1;
-            this.Clearance.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.Clearance, "Clearance");
-            this.Clearance.Maximum = new decimal(new int[] {
-            2000,
-            0,
-            0,
-            0});
-            this.Clearance.Name = "Clearance";
-            this.Clearance.ValueChanged += new System.EventHandler(this.Clearance_ValueChanged);
-            //
-            // NUM_min
-            //
-            this.NUM_min.DecimalPlaces = 1;
-            this.NUM_min.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.NUM_min, "NUM_min");
-            this.NUM_min.Maximum = new decimal(new int[] {
-            2000,
-            0,
-            0,
-            0});
-            this.NUM_min.Name = "NUM_min";
-            this.NUM_min.ValueChanged += new System.EventHandler(this.NUM_min_ValueChanged);
-            //
-            // label100
-            //
-            resources.ApplyResources(this.label100, "label100");
-            this.label100.Name = "label100";
-            //
-            // label113
-            //
-            resources.ApplyResources(this.label113, "label113");
-            this.label113.Name = "label113";
-            //
-            // label1
-            //
-            resources.ApplyResources(this.label1, "label1");
-            this.label1.Name = "label1";
-            //
-            // label109
-            //
-            resources.ApplyResources(this.label109, "label109");
-            this.label109.Name = "label109";
-            //
-            // CMB_Rotational
-            //
-            this.CMB_Rotational.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CMB_Rotational.FormattingEnabled = true;
-            this.CMB_Rotational.Items.AddRange(new object[] {
-            resources.GetString("CMB_Rotational.Items"),
-            resources.GetString("CMB_Rotational.Items1"),
-            resources.GetString("CMB_Rotational.Items2"),
-            resources.GetString("CMB_Rotational.Items3"),
-            resources.GetString("CMB_Rotational.Items4")});
-            resources.ApplyResources(this.CMB_Rotational, "CMB_Rotational");
-            this.CMB_Rotational.Name = "CMB_Rotational";
-            this.CMB_Rotational.SelectedIndexChanged += new System.EventHandler(this.CMB_Rotational_SelectedIndexChanged);
-            //
-            // label90
-            //
-            resources.ApplyResources(this.label90, "label90");
-            this.label90.Name = "label90";
-            //
-            // CMB_Resolution
-            //
-            this.CMB_Resolution.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CMB_Resolution.FormattingEnabled = true;
-            this.CMB_Resolution.Items.AddRange(new object[] {
-            resources.GetString("CMB_Resolution.Items"),
-            resources.GetString("CMB_Resolution.Items1"),
-            resources.GetString("CMB_Resolution.Items2"),
-            resources.GetString("CMB_Resolution.Items3"),
-            resources.GetString("CMB_Resolution.Items4")});
-            resources.ApplyResources(this.CMB_Resolution, "CMB_Resolution");
-            this.CMB_Resolution.Name = "CMB_Resolution";
-            this.CMB_Resolution.SelectedIndexChanged += new System.EventHandler(this.CMB_Resolution_SelectedIndexChanged);
-            //
-            // label111
-            //
-            resources.ApplyResources(this.label111, "label111");
-            this.label111.Name = "label111";
-            //
-            // NUM_range
-            //
-            this.NUM_range.DecimalPlaces = 1;
-            this.NUM_range.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.NUM_range, "NUM_range");
-            this.NUM_range.Maximum = new decimal(new int[] {
-            2000,
-            0,
-            0,
-            0});
-            this.NUM_range.Name = "NUM_range";
-            this.NUM_range.ValueChanged += new System.EventHandler(this.NUM_range_ValueChanged);
-            //
-            // label112
-            //
-            resources.ApplyResources(this.label112, "label112");
-            this.label112.Name = "label112";
-            //
-            // NUM_height
-            //
-            this.NUM_height.DecimalPlaces = 1;
-            this.NUM_height.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.NUM_height, "NUM_height");
-            this.NUM_height.Maximum = new decimal(new int[] {
-            2000,
-            0,
-            0,
-            0});
-            this.NUM_height.Name = "NUM_height";
-            this.NUM_height.ValueChanged += new System.EventHandler(this.NUM_height_ValueChanged);
-            //
-            // label114
-            //
-            resources.ApplyResources(this.label114, "label114");
-            this.label114.Name = "label114";
-            //
-            // Tolerance
-            //
-            this.Tolerance.DecimalPlaces = 1;
-            this.Tolerance.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            resources.ApplyResources(this.Tolerance, "Tolerance");
-            this.Tolerance.Maximum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.Tolerance.Name = "Tolerance";
-            this.Tolerance.ValueChanged += new System.EventHandler(this.Tolerance_ValueChanged);
-            //
-            // chk_setalt
-            //
-            resources.ApplyResources(this.chk_setalt, "chk_setalt");
-            this.chk_setalt.Checked = true;
-            this.chk_setalt.CheckState = System.Windows.Forms.CheckState.Indeterminate;
-            this.chk_setalt.Name = "chk_setalt";
-            this.chk_setalt.UseVisualStyleBackColor = true;
-            this.chk_setalt.CheckedChanged += new System.EventHandler(this.chk_setalt_CheckedChanged);
-            //
-            // PropagationSettings
-            //
-            resources.ApplyResources(this, "$this");
-            this.Controls.Add(this.chk_setalt);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.chk_homedist);
-            this.Controls.Add(this.chk_dronedist);
-            this.Controls.Add(this.chk_rf);
-            this.Controls.Add(this.chk_terrain);
-            this.Controls.Add(this.chk_ele);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
-            this.Name = "PropagationSettings";
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_max)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Clearance)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_min)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_range)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.NUM_height)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Tolerance)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            var value = (decimal) Settings.Instance.GetFloat(setting, fallback);
+            var number = new NumericUpDown
+            {
+                Minimum = minimum,
+                Maximum = maximum,
+                Increment = step,
+                DecimalPlaces = step < 1 ? 1 : 0,
+                Width = InputWidth,
+                Value = Math.Max(minimum, Math.Min(maximum, value))
+            };
+            // in the current culture, as Settings.GetFloat reads it
+            number.ValueChanged += (s, e) => Settings.Instance[setting] = number.Value.ToString();
+            AddRow(label, number, tip);
+            return number;
         }
 
-        private void chk_showscale_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.showScale = chk_showscale.Checked;
-            Console.WriteLine("showScale: " + chk_showscale.Checked);
-        }
-
-        private void chk_ele_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.ele_run = chk_ele.Checked;
-        }
-
-        private void chk_terrain_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.ter_run = chk_terrain.Checked;
-        }
-
-        private void chk_rf_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.rf_run = chk_rf.Checked;
-        }
-
-        private void chk_homedist_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.home_kmleft = chk_homedist.Checked;
-        }
-
-        private void chk_dronedist_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.drone_kmleft = chk_dronedist.Checked;
-        }
-
-        private void Clearance_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Clearance"] = Clearance.Value.ToString();
-        }
-
-        private void CMB_Resolution_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Resolution"] = CMB_Resolution.Text;
-        }
-
-        private void CMB_Rotational_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Rotational"] = CMB_Rotational.Text;
-        }
-
-        private void NUM_range_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Range"] = NUM_range.Value.ToString();
-        }
-
-        private void NUM_height_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Height"] = NUM_height.Value.ToString();
-        }
-
-        private void Tolerance_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Tolerance"] = Tolerance.Value.ToString();
-        }
-
-        private void NUM_min_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Minalt"] = NUM_min.Value.ToString();
-        }
-
-        private void NUM_max_ValueChanged(object sender, EventArgs e)
-        {
-            Settings.Instance["Propagation_Maxalt"] = NUM_max.Value.ToString();
-        }
-
-        private void chk_setalt_CheckedChanged(object sender, EventArgs e)
-        {
-            Maps.Propagation.set_alt_min_max = chk_setalt.Checked;
-        }
+        #endregion
     }
 }

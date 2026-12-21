@@ -169,6 +169,64 @@ namespace MissionPlannerTests.Utilities
 
         [TestMethod]
         [DoNotParallelize]
+        public void ActiveTerminationCheckIsListOnlyWithExactModernCatalogAndCriticalText()
+        {
+            const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+            var assembly = typeof(MAVLinkInterface).Assembly;
+            var catalogType = assembly.GetType("MissionPlanner.Px4EventCatalog", true);
+            var constructor = catalogType.GetConstructor(members, null, new[] { typeof(uint), typeof(uint) }, null);
+            var entries = catalogType.GetField("events", members);
+            var describe = assembly.GetType("MissionPlanner.Px4EventPlayback", true).GetMethod("Describe", members);
+            var translate = assembly.GetType("MissionPlanner.Px4EventSpeech", true).GetMethod("Translate", members);
+            const uint id = 0x01c2a00au;
+            const string name = "check_system_flight_term_active";
+            const string text = "Flight termination active";
+            var item = new mavlink_event_t { id = id, log_levels = 0x32, arguments = new byte[40] };
+            var frame = new MavlinkParse().GenerateMAVLinkPacket20(MAVLINK_MSG_ID.EVENT, item, sysid: 1, compid: 1);
+            var packet = new MAVLinkMessage(frame, DateTime.UtcNow);
+            var originalCulture = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                var catalog = MakeCatalog(0x6b2c37c2u, 0xe43faa0bu);
+                var row = Describe(catalog, item);
+                Assert.AreEqual("[PX4 1/1 arming check] " + text, row.message);
+                Assert.AreEqual((byte)MAV_SEVERITY.CRITICAL, row.severity);
+                Assert.IsNull(row.speechKey);
+                Assert.AreEqual("飞行终止功能已激活", row.suffix?.Invoke());
+                Assert.IsNull(translate.Invoke(null, new object[] { (0x011100ffu, "00-00-00-C4-D1-2A-F1-D6"), catalog, item }));
+                Assert.AreEqual("飞行终止功能已激活", Describe(MakeCatalog(0x21903a56u, 0x463de98bu), item).suffix?.Invoke());
+                Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0x463de98bu), item).suffix);
+                Assert.AreEqual("飞行终止功能已激活", Describe(MakeCatalog(0xea2ce734u, 0x06740718u), item).suffix?.Invoke());
+                Assert.IsNull(Describe(MakeCatalog(0xea2ce734u, 0x463de98bu), item).suffix);
+                Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, group: "health"), item).suffix);
+                Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, key: name + "_other"), item).suffix);
+                Assert.IsNull(Describe(MakeCatalog(0x6b2c37c2u, 0xe43faa0bu, body: text + "!"), item).suffix);
+                var wrongLevel = item;
+                wrongLevel.log_levels = (byte)MAV_SEVERITY.ERROR;
+                Assert.IsNull(Describe(catalog, wrongLevel).suffix);
+                foreach (var language in new[] { "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                    Assert.IsNull(row.suffix());
+                }
+            }
+            finally { CultureInfo.CurrentUICulture = originalCulture; }
+
+            object MakeCatalog(uint general, uint type4, string group = "arming_check", string key = name, string body = text)
+            {
+                var catalog = constructor.Invoke(new object[] { general, type4 });
+                ((System.Collections.IDictionary)entries.GetValue(catalog))[id] =
+                    (group, key, body, (Newtonsoft.Json.Linq.JArray)null, "px4");
+                return catalog;
+            }
+
+            (string message, byte severity, string speechKey, Func<string> suffix) Describe(object catalog, mavlink_event_t value) =>
+                ((string, byte, string, Func<string>))describe.Invoke(null, new object[] { packet, value, 255u, true, catalog });
+        }
+
+        [TestMethod]
+        [DoNotParallelize]
         public void ElectricalLiveEventSpeechHasItsOwnExactCatalogAdmission()
         {
             const BindingFlags members = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;

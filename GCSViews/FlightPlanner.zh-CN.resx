@@ -892,4 +892,10 @@
   <data name="zoomToMissionToolStripMenuItem.Text" xml:space="preserve"><value>缩放到任务</value></data>
   <data name="zoomToHomeToolStripMenuItem.Text" xml:space="preserve"><value>缩放到起飞点</value></data>
   <data name="BUT_offlinemaps.Text" xml:space="preserve"><value>离线地图</value></data>
+  <data name="Check.HeaderText" xml:space="preserve"><value>全选</value></data>
+  <data name="Check.ToolTipText" xml:space="preserve"><value>勾选需由“核查航点高度”调整的行。点击列标题中的复选框可全选或全部取消。</value></data>
+  <data name="BUT_verifyheight.Text" xml:space="preserve"><value>核查航点高度</value></data>
+  <data name="BUT_verifyheight.ToolTip" xml:space="preserve"><value>根据地形数据重新计算勾选行的高度。计算方法与启用“核查高度”后新增航点时相同，按默认离地高度换算到各行的高度基准。勾选列标题中的复选框可对所有行执行此操作。</value></data>
+  <data name="fenceHomeCircleToolStripMenuItem.Text" xml:space="preserve"><value>以起飞点为圆心设置圆形围栏</value></data>
+  <data name="fixedWingAutolandToolStripMenuItem.Text" xml:space="preserve"><value>固定翼自动着陆</value></data>
 </root>

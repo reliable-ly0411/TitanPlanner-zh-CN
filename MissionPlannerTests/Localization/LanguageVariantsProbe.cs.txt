@@ -12,6 +12,11 @@ class SettingsUiProbe {
  static int assertions;
  static void Check(bool ok, string message) { assertions++; if(!ok) throw new Exception(message); }
  static Control Find(Control c,string name) { if(c.Name==name)return c; foreach(Control child in c.Controls){Control found=Find(child,name);if(found!=null)return found;}return null; }
+ static int MatchingButtons(Control root, string caption) {
+  int count = root is Button && root.Visible && root.Enabled && root.Text==caption ? 1 : 0;
+  foreach(Control child in root.Controls) count += MatchingButtons(child, caption);
+  return count;
+ }
  static void CheckOsdColors(Control view, Type type, object settings, PropertyInfo setting) {
   var colors=(ComboBox)Find(view,"CMB_osdcolor");
   Check(colors.DrawMode==DrawMode.OwnerDrawFixed,"OSD color control must keep drawing swatches");
@@ -115,10 +120,13 @@ class SettingsUiProbe {
     } else {
      Check(voice==null && preview==null,"ordinary Simplified Chinese settings must hide enhanced Windows voices");
     }
-    string[] titles=enhanced ? new[]{"连接与数据","地图与显示","单位与测量","更新","配置"} : new[]{"Connection && Data","Map & Display","Units & Measurement","Updates","Configuration"};
+    string[] titles=enhanced ? new[]{"连接与数据","单位","更新","配置"} : new[]{"Connection && Data","Units","Updates","Configuration"};
     foreach(string title in titles) Check(layout.Controls.Cast<Control>().Any(c=>c.Text==title),"untranslated group "+title);
+    // The map dialogs now have separate entry points in the layout group.
+    foreach(string caption in enhanced ? new[]{"2D 地图设置","3D 地图设置"} : new[]{"2D Map Settings","3D Map Settings"})
+     Check(MatchingButtons(layout,caption)==1,"missing or duplicated map settings button "+caption);
     Check(Find(view,"label102").Text==(enhanced?"姿态":"高度"),"Attitude must not mean altitude");
-    Check(Find(view,"chk_norcreceiver").Text==(enhanced?"无遥控接收机":"No RC Receiver"),"receiver option must not claim detection failure");
+    Check(Find(view,"chk_norcreceiver").Text==(enhanced?"无遥控接收机":"No RC receiver"),"receiver option must not claim detection failure");
     ComboBox modes=(ComboBox)Find(view,"CMB_Layout");
     Check(modes.GetItemText(modes.Items[0])==(enhanced?"基础":"Basic"),"layout mode display");
     Check(modes.Items[0].GetType().Name=="DisplayNames","layout enum value changed");

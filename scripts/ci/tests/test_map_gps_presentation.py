@@ -40,8 +40,9 @@ class MapGpsPresentationTest(unittest.TestCase):
         self.assertIn('_gpsSatsLabel.AutoEllipsis = true;', s)
         self.assertIn('GetFixColor(bestFix)', s)
         self.assertIn('Math.Max((int)gpsStatus, (int)gpsStatus2)', s)
-        self.assertIn('public void UpdateValues(int satCount, int gpsFix, int satCount2, int gpsFix2', s)
-        self.assertIn('satCount2 > 0 || gpsFix2 != 0', s)
+        self.assertIn('private void FillGpsMenu(ContextMenuStrip menu)', s)
+        self.assertIn('MapGpsPresentation.FixLabel((int)cs.gpsstatus2)', s)
+        self.assertIn('gps2.Available = cs.satcount2 > 0 || (int)cs.gpsstatus2 != 0', s)
 
     def test_coordinate_binding_and_scale_arithmetic_stay_on_original_path(self):
         s = source("ExtLibs/Controls/Coords.cs")
@@ -72,7 +73,8 @@ class MapGpsPresentationTest(unittest.TestCase):
             ET.parse(ROOT / ("ExtLibs/Utilities/Resources/UiText" + language + ".resx")).findall("data")
         } for language in ("", ".zh-Hans", ".zh-CN")}
         expected = [k for k in catalogs[".zh-CN"] if k.startswith(("Map legend: ", "Map coordinates: ", "Map altitude scale: ", "GPS fix: ", "GPS compact: "))]
-        self.assertEqual(27, len(expected))
+        self.assertEqual(28, len(expected))
+        self.assertIn("Map legend: Turn Radius", expected)
         self.assertTrue(all(k not in catalogs[""] and k not in catalogs[".zh-Hans"] for k in expected))
 
 if __name__ == "__main__":

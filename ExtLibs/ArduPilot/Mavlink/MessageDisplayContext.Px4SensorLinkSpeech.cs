@@ -48,7 +48,7 @@ namespace MissionPlanner
         // and the historical rotary-wing navigation check have narrower ownership.
         private static bool IsPx4SharedHealthSpeechVehicle(MAVLink.MAV_TYPE vehicle) =>
             IsPx4RotarySpeechVehicle(vehicle) || IsPx4AirspeedSpeechVehicle(vehicle) ||
-            vehicle == MAVLink.MAV_TYPE.VTOL_QUADROTOR;
+            vehicle == MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR;
 
         private static bool IsPx4RotarySpeechVehicle(MAVLink.MAV_TYPE vehicle)
         {
@@ -70,9 +70,9 @@ namespace MissionPlanner
             switch (vehicle)
             {
                 case MAVLink.MAV_TYPE.FIXED_WING:
-                case MAVLink.MAV_TYPE.VTOL_DUOROTOR:
+                case MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR:
                 case MAVLink.MAV_TYPE.VTOL_TILTROTOR:
-                case MAVLink.MAV_TYPE.VTOL_RESERVED2:
+                case MAVLink.MAV_TYPE.VTOL_FIXEDROTOR:
                     return true;
                 default:
                     return false;

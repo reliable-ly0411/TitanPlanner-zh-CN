@@ -44,7 +44,8 @@ namespace MissionPlanner
         private NMEA_Viewer _nmeaViewer;
 
         System.Threading.Thread _thread;
-        static bool threadrun = false;
+        // one per started thread, so a thread that is still finishing cannot see a later start as its own
+        System.Threading.CancellationTokenSource _stop;
         DateTime _last_time_1 = DateTime.Now;
         DateTime _last_time_2 = DateTime.Now;
         DateTime _startup_time = DateTime.Now;
@@ -83,8 +84,10 @@ namespace MissionPlanner
             }
             catch { }*/
 
-            threadrun = true;
-            _thread = new System.Threading.Thread(new System.Threading.ThreadStart(mainloop))
+            _stop?.Cancel();
+            _stop = new System.Threading.CancellationTokenSource();
+            var stop = _stop.Token;
+            _thread = new System.Threading.Thread(() => mainloop(stop))
             {
                 IsBackground = true,
                 Name = "NMEA_Thread"
@@ -171,18 +174,21 @@ namespace MissionPlanner
 
         private void doGPSConnect()
         {
-            if (comPort != null && comPort.IsOpen)
+            // TCP Host waiting for its client is not open yet, but still has to be stoppable
+            if ((comPort != null && comPort.IsOpen) || listener != null)
             {
                 comPort.Close();
+                listener?.Stop();
+                listener = null;
+
                 BUT_connect.Text = Strings.Connect;
-                threadrun = false;
-                LBL_gpsStatus.Text = "Disconnected";
+                _stop?.Cancel();
+                LBL_gpsStatus.Text = UiText.Translate("Disconnected");
                 _thisData = new PointNMEA();
-                _thread.Abort();
             }
             else
             {
-                LBL_gpsStatus.Text = "Connecting to " + CMB_serialport.Text;
+                LBL_gpsStatus.Text = UiText.Format($"Connecting to {CMB_serialport.Text}");
                 try
                 {
                     switch (CMB_serialport.Text)
@@ -236,14 +242,20 @@ namespace MissionPlanner
                 catch (Exception ex)
                 {
                     //CustomMessageBox.Show(Strings.ErrorConnecting + "\n" + ex.ToString(), Strings.ERROR);
-                    LBL_gpsStatus.Text = "Error Connecting to " + CMB_serialport.Text + ". Try again.";
+                    LBL_gpsStatus.Text = UiText.Format($"Error Connecting to {CMB_serialport.Text}. Try again.");
                     return;
                 }
 
-                if (comPort != null && comPort.IsOpen)
+                if (listener != null)
+                {
+                    LBL_gpsStatus.Text = UiText.Translate("Waiting for a client on TCP port 14551");
+
+                    start();
+                }
+                else if (comPort != null && comPort.IsOpen)
                 {
                     Console.WriteLine("Moving Base COM Port Opened at port " + comPort.PortName);
-                    LBL_gpsStatus.Text = "Connected to " + comPort.PortName + ". Waiting for fix";
+                    LBL_gpsStatus.Text = UiText.Format($"Connected to {comPort.PortName}. Waiting for fix");
 
                     start();
 
@@ -303,7 +315,7 @@ namespace MissionPlanner
 
                             if (items[6] == "0")
                             {
-                                LBL_gpsStatus.Text = "Connected, No Fix";
+                                LBL_gpsStatus.Text = UiText.Translate("Connected, No Fix");
                                 continue;
                             }
 
@@ -336,7 +348,7 @@ namespace MissionPlanner
                             _thisData.fix_type = (int.Parse(items[6]));
 
                             _thisData.sats = (int.Parse(items[7]));
-                            _thisData.hdop = (float.Parse(items[8]));
+                            _thisData.hdop = (float.Parse(items[8], CultureInfo.InvariantCulture));
 
                             last_gps_msg.Restart();
                             udpate_gps_text();
@@ -383,7 +395,8 @@ namespace MissionPlanner
                             {
                                 Instance.LBL_gpsStatus.Text = String.Format("{0:0.00000}", _thisData.Lat) + " " + String.Format("{0:0.00000}", _thisData.Lng) + " " +
                                                              String.Format("{0:0.002} m", _thisData.Alt) + Environment.NewLine + "WGS84: " + String.Format("{0:0.002} m", _thisData.Alt_WGS84) + 
-                                                             " Sats: " + _thisData.sats + " HDOP: " + String.Format("{0:0.02}", _thisData.hdop) + " DGPS: " + ((_thisData.fix_type > 1) ? "Yes":"No");
+                                                             UiText.Translate(" Sats: ") + _thisData.sats + " HDOP: " + String.Format("{0:0.02}", _thisData.hdop) +
+                                                             " DGPS: " + ((_thisData.fix_type > 1) ? UiText.Translate("Yes") : UiText.Translate("No"));
                             }
                         );
                 }
@@ -395,7 +408,7 @@ namespace MissionPlanner
         {
             _nmeaViewer = new NMEA_Viewer(); 
             _nmeaViewer.Show();
-            _nmeaViewer.setLabel("Showing Feed from: " + comPort.PortName);
+            _nmeaViewer.setLabel(UiText.Format($"Showing Feed from: {comPort.PortName}"));
         }
 
         // Calculates the checksum for a sentence
@@ -438,10 +451,9 @@ namespace MissionPlanner
 
         }
 
-        private void mainloop()
+        private void mainloop(System.Threading.CancellationToken stop)
         {
-            threadrun = true;
-            while (threadrun)
+            while (!stop.IsCancellationRequested)
             {
                 DateTime _now = DateTime.Now;
                 if ((comPort != null && comPort.IsOpen))
@@ -464,7 +476,7 @@ namespace MissionPlanner
                 {
                     try
                     {
-                        if (_now.AddSeconds(-300) < _startup_time && _now > _last_time_2.AddSeconds(1.0 / _update_rate_hz_2))
+                        if (listener == null && _now.AddSeconds(-300) < _startup_time && _now > _last_time_2.AddSeconds(1.0 / _update_rate_hz_2))
                         {
                             // Check GPS
                             autoConnectGPS();

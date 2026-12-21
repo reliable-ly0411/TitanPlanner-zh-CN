@@ -8,6 +8,7 @@
     <ProductRoot Condition="'$(ProductRoot)' == ''">$(MSBuildThisFileDirectory)../../..</ProductRoot>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
@@ -21,8 +22,6 @@
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.official.xml" WithCulture="false" />
     <EmbeddedResource Include="$(ProductRoot)/localization/parameters/zh-CN.xml"
                       LogicalName="MissionPlanner.Utilities.ParameterDescriptions.zh-CN.xml" WithCulture="false" />
-    <_ParameterDescriptionXml Include="$(ProductRoot)/localization/parameters/simulator-first-batch.xml"
-                              LogicalName="MissionPlanner.Utilities.ParameterDescriptions.simulator.xml" WithCulture="false" />
   </ItemGroup>
   <Import Project="$(ProductRoot)/ExtLibs/Utilities/ParameterDescriptionResources.targets" />
 </Project>

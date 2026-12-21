@@ -4,6 +4,7 @@ using MissionPlanner.Utilities;
 using netDxf.Entities;
 using netDxf.Tables;
 using System;
+using System.Globalization;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -28,29 +29,29 @@ namespace MissionPlanner
         {
             // yaw doesnt matter with these 2
             if (pitch == 0)
-                return "DarkBlue";
+                return UiText.Translate("DarkBlue");
 
             if (pitch == 180)
-                return "Yellow";
+                return UiText.Translate("Yellow");
 
             // select hemisphere
             if (pitch < 90)
             {
                 if (yaw < 90 || yaw > 270)
-                    return "DarkBlue-Red";
+                    return UiText.Translate("DarkBlue-Red");
                 if (yaw < 180)
-                    return "DarkBlue-Blue";
+                    return UiText.Translate("DarkBlue-Blue");
                 if (yaw < 270)
-                    return "DarkBlue-Pink";
+                    return UiText.Translate("DarkBlue-Pink");
             }
             else
             {
                 if (yaw < 90 || yaw > 270)
-                    return "Yellow-Green";
+                    return UiText.Translate("Yellow-Green");
                 if (yaw < 180)
-                    return "Yellow-Blue";
+                    return UiText.Translate("Yellow-Blue");
                 if (yaw < 270)
-                    return "Yellow-Pink";
+                    return UiText.Translate("Yellow-Pink");
             }
 
             return "";
@@ -94,7 +95,7 @@ namespace MissionPlanner
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "Log Files|*.tlog;*.log;*.bin";
+                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.tlog;*.log;*.bin";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -473,12 +474,11 @@ namespace MissionPlanner
                 // slow down execution
                 System.Threading.Thread.Sleep(10);
 
-                string str = "Got + " + datacompass1.Count + " samples\n" +
-                             "Compass 1 error: " + error;
+                string str = UiText.Format($"Got + {datacompass1.Count} samples\nCompass 1 error: {error}");
                 if (havecompass2)
-                    str += "\nCompass 2 error: " + error2;
+                    str += UiText.Format($"\nCompass 2 error: {error2}");
                 if (havecompass3)
-                    str += "\nCompass 3 error: " + error3;
+                    str += UiText.Format($"\nCompass 3 error: {error3}");
                 str += "\n" + extramsg;
 
                 prsphere.UpdateProgressAndStatus(-1, str);
@@ -670,7 +670,7 @@ namespace MissionPlanner
                         //((ProgressReporterSphere)sender).sphere1.AimFor(new OpenTK.Vector3((float)point_sphere.x, (float)point_sphere.y, (float)point_sphere.z));
                         if (!found)
                         {
-                            displayresult = "more data needed Aim For " +
+                            displayresult = UiText.Translate("more data needed Aim For ") +
                                             GetColour((int) (theta * MathHelper.rad2deg),
                                                 (int) (phi * MathHelper.rad2deg));
                             prsphere.sphere1.AimFor(new Vector3((float) point_sphere.x,
@@ -844,13 +844,13 @@ namespace MissionPlanner
 
                     if (indexmagx != -1 && indexoffsetx != -1)
                     {
-                        float magx = float.Parse(line.items[indexmagx]);
-                        float magy = float.Parse(line.items[indexmagy]);
-                        float magz = float.Parse(line.items[indexmagz]);
+                        float magx = float.Parse(line.items[indexmagx], CultureInfo.InvariantCulture);
+                        float magy = float.Parse(line.items[indexmagy], CultureInfo.InvariantCulture);
+                        float magz = float.Parse(line.items[indexmagz], CultureInfo.InvariantCulture);
 
-                        float offsetx = float.Parse(line.items[indexoffsetx]);
-                        float offsety = float.Parse(line.items[indexoffsety]);
-                        float offsetz = float.Parse(line.items[indexoffsetz]);
+                        float offsetx = float.Parse(line.items[indexoffsetx], CultureInfo.InvariantCulture);
+                        float offsety = float.Parse(line.items[indexoffsety], CultureInfo.InvariantCulture);
+                        float offsetz = float.Parse(line.items[indexoffsetz], CultureInfo.InvariantCulture);
 
                         //offsetx = offsety = offsetz = 0;
 

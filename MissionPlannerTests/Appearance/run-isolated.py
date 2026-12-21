@@ -32,8 +32,9 @@ def main():
         run(helper, ROOT / source, output / (name + '.resources'))
     theme = (ROOT / 'Utilities/ThemeManager.cs').read_text(encoding='utf-8-sig')
     fragment = theme[theme.index('        [DllImport("user32.dll")]\n        private static extern bool DestroyIcon'):theme.index('        #region Windows Dark Mode Title Bar Support')]
+    attribute = next(line for line in theme.splitlines() if 'class PreventThemingAttribute :' in line)
     shim = output / 'ThemeManagerFragment.cs'
-    shim.write_text('using System; using System.Drawing; using System.Runtime.InteropServices; using MissionPlanner; namespace MissionPlanner.Utilities { public static class ThemeManager { public static Color BannerColor2=Color.Green;\n' + fragment + '\n} }\n')
+    shim.write_text('using System; using System.Drawing; using System.Runtime.InteropServices; using MissionPlanner; namespace MissionPlanner.Utilities { ' + attribute + '\n public static class ThemeManager { public static Color BannerColor2=Color.Green;\n' + fragment + '\n} }\n')
     neutral = '-resource:' + str(output / 'UiText.resources') + ',MissionPlanner.Utilities.Resources.UiText.resources'
     for culture in ['zh-CN', 'zh-Hans']:
         directory = output / culture

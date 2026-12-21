@@ -13,7 +13,7 @@ namespace MissionPlanner
     {
         private readonly ConditionalWeakTable<List<(DateTime time, string message, byte severity)>, State> states =
             new ConditionalWeakTable<List<(DateTime time, string message, byte severity)>, State>();
-        private enum Family { Unknown, Plane, Px4, Rover, Tracker, Copter }
+        private enum Family { Unknown, Plane, Px4, Rover, Tracker, Copter, RotorcraftStartup }
 
         private sealed class State
         {
@@ -221,6 +221,8 @@ namespace MissionPlanner
                                                                IsPx4SourcePinnedRelease(version);
         private static bool MatchesFirmwareFamily(Family family, int version)
         {
+            // Recorded DEV/RC identities are accepted only by Mark's replay branch.
+            if (IsRecordedPx4(version)) return false;
             switch (version)
             {
                 case 0: return false;
@@ -237,13 +239,18 @@ namespace MissionPlanner
             switch ((MAVLink.MAV_TYPE)heartbeat.type)
             {
                 case MAVLink.MAV_TYPE.FIXED_WING: return Family.Plane;
+                // Queue early replay rows for the aircraft-specific catalog without
+                // inheriting the general multicopter list rules.
+                case MAVLink.MAV_TYPE.COAXIAL:
+                case MAVLink.MAV_TYPE.HELICOPTER:
+                    return Family.RotorcraftStartup;
                 case MAVLink.MAV_TYPE.QUADROTOR:
                 case MAVLink.MAV_TYPE.TRICOPTER:
                 case MAVLink.MAV_TYPE.HEXAROTOR:
                 case MAVLink.MAV_TYPE.OCTOROTOR:
                     return Family.Copter;
-                case MAVLink.MAV_TYPE.VTOL_DUOROTOR:
-                case MAVLink.MAV_TYPE.VTOL_QUADROTOR:
+                case MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR:
+                case MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR:
                 case MAVLink.MAV_TYPE.VTOL_TILTROTOR:
                     return Family.Plane;
                 case MAVLink.MAV_TYPE.GROUND_ROVER: return Family.Rover;
@@ -265,7 +272,8 @@ namespace MissionPlanner
                     var family = HeartbeatFamily(hb);
                     if (s.Heartbeat == Family.Px4 && family == Family.Px4 && s.HeartbeatType != hb.type)
                         s.Px4VehicleConflict = true;
-                    bool reviewedOnly = (family == Family.Copter && hb.type != (byte)MAVLink.MAV_TYPE.QUADROTOR) ||
+                    bool reviewedOnly = family == Family.RotorcraftStartup ||
+                                        (family == Family.Copter && hb.type != (byte)MAVLink.MAV_TYPE.QUADROTOR) ||
                                         (family == Family.Plane && hb.type != (byte)MAVLink.MAV_TYPE.FIXED_WING);
                     if (family == Family.Unknown || (s.Heartbeat != Family.Unknown &&
                         (s.Heartbeat != family || ((s.ReviewedArduPilotOnly || reviewedOnly) && s.HeartbeatType != hb.type))))
@@ -347,6 +355,8 @@ namespace MissionPlanner
                         else if (ver.flight_sw_version == 0x010802ff &&
                                  FullBinaryFingerprint(hash, 0x3d, 0x12, 0x77, 0x52, 0xcd, 0xba, 0x3b, 0xf1)) version = Px4Release182;
                         else version = FindPx4SourcePinnedRelease(ver.flight_sw_version, hash);
+                        if (version == 0 && packet.sysid != 0 && packet.compid == 1)
+                            version = RecordedPx4Build(ver);
                     }
                     // These pins already check all eight bytes in the layout of the fixed sender.
                     if (IsPx4DisplayRelease(version) && !IsPx4FullFingerprintRelease(version) &&
@@ -576,8 +586,15 @@ namespace MissionPlanner
                 (packet.header == 254 && packet.payloadlength != 51) ||
                 !states.TryGetValue(list, out var s) || s.Conflict)
                 return;
-            var reviewedList = ReviewedStatusTextTranslation(s, row.message, row.severity) ??
-                (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
+            bool recorded = IsRecordedPx4(s.Version);
+            if (recorded && (!fromLogPlayback || packet.sysid == 0 || packet.compid != 1)) return;
+            bool heartbeatOnly = fromLogPlayback && IsPx4HeartbeatOnly(s);
+            var reviewedList = recorded
+                ? RecordedPx4Translation(s, row.message, row.severity)
+                : heartbeatOnly
+                ? Px4HeartbeatOnlyReplayTranslation(s, row.message, row.severity)
+                : ReviewedStatusTextTranslation(s, row.message, row.severity) ??
+                  (fromLogPlayback ? Px4StockReplayListTranslation(s, row.message, row.severity) : null);
             if (reviewedList == null && (s.ReviewedArduPilotOnly || !MatchesFirmwareFamily(s.Heartbeat, s.Version))) return;
 
             bool diagnostic = IsPinnedDiagnostic(s, row.message, row.severity);
@@ -590,7 +607,7 @@ namespace MissionPlanner
                                   UbloxProbeTranslation(s, row.message, row.severity);
             bool px4EstimatorNotice = IsPx4EstimatorNotice(s, row.message, row.severity);
             // PX4 assigns an ID even to a single, NUL-terminated first chunk.
-            bool px4FirstChunk = IsPx4DisplayRelease(s.Version) && packet.header == 253 &&
+            bool px4FirstChunk = (IsPx4DisplayRelease(s.Version) || heartbeatOnly || recorded) && packet.header == 253 &&
                                  (diagnostic || px4EstimatorNotice || reviewedList != null);
             if (text.id != 0 && !px4FirstChunk) return;
             var length = Math.Min(50, packet.payloadlength - 1);
@@ -621,7 +638,10 @@ namespace MissionPlanner
                    IsPlaneReleaseBanner(s.Version, row.message, row.severity));
             if (!known && !diagnostic && !gps2Detection && !pinnedPlaneInfo && !px4EstimatorNotice && listTranslation == null)
                 return;
-            RememberRow(s, row, listTranslation);
+            if (heartbeatOnly)
+                RememberRow(s, row, () => IsPx4HeartbeatOnly(s) ? listTranslation() : null);
+            else
+                RememberRow(s, row, listTranslation);
         }
 
         private bool TryGetVerifiedState(List<(DateTime time, string message, byte severity)> list, out State state)
@@ -642,7 +662,8 @@ namespace MissionPlanner
         {
             lock (list)
                 return states.TryGetValue(list, out var state) && !state.Conflict && state.Version == 0 &&
-                    (state.Heartbeat == Family.Copter || state.Heartbeat == Family.Plane || state.Heartbeat == Family.Rover);
+                    (state.Heartbeat == Family.Copter || state.Heartbeat == Family.RotorcraftStartup ||
+                     state.Heartbeat == Family.Plane || state.Heartbeat == Family.Rover);
         }
 
         internal void RememberReviewed(List<(DateTime time, string message, byte severity)> list,
@@ -676,7 +697,8 @@ namespace MissionPlanner
             lock (list)
             {
                 if (!states.TryGetValue(list, out var state)) return null;
-                if (PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
+                if (IsRecordedPx4(state.Version) || IsPx4HeartbeatOnly(state) ||
+                    PlaneRcFailsafeTranslation(state, row.message, row.severity) != null)
                     return GetSuffix(list, row, includePx4EstimatorNotices: false, includeListTranslation: true);
 
                 bool battery = IsPx4(state.Version) && !state.UnconfirmedVoiceVendor &&

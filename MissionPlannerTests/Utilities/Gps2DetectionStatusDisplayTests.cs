@@ -424,7 +424,7 @@ namespace MissionPlannerTests.Utilities
             Assert.IsNull(px.Translate("Arming denied: calibrating", severity: 2, listOnly: true));
             var fixedWing = Px4(vehicle: (byte)MAVLink.MAV_TYPE.FIXED_WING);
             Assert.AreEqual(expectedShort, fixedWing.Translate(rawShort, severity: 2, listOnly: true));
-            var duoRotor = Px4(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_DUOROTOR);
+            var duoRotor = Px4(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR);
             Assert.AreEqual(expectedShort, duoRotor.Translate(rawShort, severity: 2, listOnly: true),
                 "Stock duorotor VTOL shares this Commander health check");
 
@@ -1122,7 +1122,7 @@ namespace MissionPlannerTests.Utilities
                 Assert.IsNull(fixture.Translate(plane, listOnly: true));
             }
 
-            foreach (var type in new[] { MAVLink.MAV_TYPE.VTOL_DUOROTOR, MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+            foreach (var type in new[] { MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR, MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR,
                 MAVLink.MAV_TYPE.VTOL_TILTROTOR })
             {
                 var fixture = new Fixture(vehicle: (byte)type, hash: "fb773567", version: 0x040702ff);
@@ -1136,7 +1136,8 @@ namespace MissionPlannerTests.Utilities
             Assert.IsNull(conflicting.Translate(copter, severity: 2, listOnly: true));
             Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR, hash: "dbe79216", version: 0x040701ff)
                 .Translate(copter, severity: 2, listOnly: true));
-            Assert.IsNull(new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.HELICOPTER).Translate(copter, severity: 2, listOnly: true));
+            foreach (var type in new[] { MAVLink.MAV_TYPE.HELICOPTER, MAVLink.MAV_TYPE.COAXIAL })
+                Assert.IsNull(new Fixture(vehicle: (byte)type).Translate(copter, severity: 2, listOnly: true), type.ToString());
             Assert.IsNull(new Fixture(autopilot: 12, vehicle: (byte)MAVLink.MAV_TYPE.HEXAROTOR)
                 .Translate(copter, severity: 2, listOnly: true));
         });
@@ -1149,7 +1150,7 @@ namespace MissionPlannerTests.Utilities
             const string proximity = "PreArm: Proximity 17 deg, 0.42m (want > 0.6m)";
             const string airspeed = "Arm: AIRSPEED_MIN too low (1 < 5)";
             const string oldShared = "Calibrating barometer";
-            var identity = MAVLink.MAV_TYPE.VTOL_QUADROTOR;
+            var identity = MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR;
             var planeCases = new[]
             {
                 (plane, (byte)2, (byte)1, "解锁前：已启用 QuadPlane，但其功能未运行"),
@@ -1846,7 +1847,7 @@ namespace MissionPlannerTests.Utilities
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "7881f752", cases);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.ANTENNA_TRACKER, 0x040703ff, "fb773567", english);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.HELICOPTER, 0x040703ff, "d9c5097c", cases);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", english);
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", english);
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040703ff, "7881f752", cases);
             });
         }
@@ -1862,7 +1863,7 @@ namespace MissionPlannerTests.Utilities
                 ("TFS20L: No response from sensor", (byte)4, (byte)1, (string)null),
                 ("Failed", (byte)5, (byte)1, (string)null),
             });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_DUOROTOR, 0x040702ff, "fb773567", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR, 0x040702ff, "fb773567", new[]
             {
                 ("Starting ESC calibration", (byte)6, (byte)1, "正在开始电调校准"),
                 ("PreArm: VTOL Fwd Throttle is not zero", (byte)2, (byte)1, "解锁前：VTOL 前向油门未归零"),
@@ -2077,7 +2078,7 @@ namespace MissionPlannerTests.Utilities
         [TestMethod]
         public void DisplayCatalogAcceptsCompleteQuadPlaneChunksAndKeepsFullSingleFieldRaw() => InCulture("zh-CN", () =>
         {
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("VTOL position1 v=24.5 d=1200000.5 h=45000.2 dc=22.1", (byte)6, (byte)1,
                     "VTOL 定位阶段 1：地速 24.5，距离 1200000.5，对地高度 45000.2，目标接近速度 22.1"),
@@ -2313,7 +2314,7 @@ namespace MissionPlannerTests.Utilities
             Assert.IsNull(fixedWing.TranslateAssembled(switchSource.Replace("3)", "5)"), severity: 2));
             Assert.IsNull(fixedWing.Translate(preflight, severity: 4, listOnly: true));
 
-            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.VTOL_DUOROTOR, MAVLink.MAV_TYPE.VTOL_TILTROTOR, MAVLink.MAV_TYPE.VTOL_RESERVED2 })
+            foreach (var vehicle in new[] { MAVLink.MAV_TYPE.VTOL_TAILSITTER_DUOROTOR, MAVLink.MAV_TYPE.VTOL_TILTROTOR, MAVLink.MAV_TYPE.VTOL_FIXEDROTOR })
                 Assert.AreEqual("预检失败：空速过高", Px4(vehicle: (byte)vehicle).Translate(preflight, severity: 2, listOnly: true));
 
             Assert.IsNull(Px4().Translate(preflight, severity: 2, listOnly: true));
@@ -3200,7 +3201,7 @@ namespace MissionPlannerTests.Utilities
         [TestMethod]
         public void StatusTextCatalogMatchesBoundedPrimaryIoPreArmDiagnostics() => InCulture("zh-CN", () =>
         {
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: RELAY2_PIN=-32768 invalid", (byte)2, (byte)1, "解锁前：RELAY2_PIN=-32768 无效"),
                 ("Arm: RELAY4_PIN=53, set SERVO12_FUNCTION=-1", (byte)2, (byte)1,
@@ -3289,7 +3290,7 @@ namespace MissionPlannerTests.Utilities
                 ("IOMCU: 410 2003 411fc231", (byte)6),
                 ("IOMCU: fff ffff ffffffff", (byte)6),
             });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040603ff, "3fc7011a", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040603ff, "3fc7011a", new[]
             {
                 ("IOMCU: 0 0 0", (byte)6, (byte)1, "IOMCU：设备 ID 0，修订号 0，CPU ID 0"),
                 ("IOMCU: 410 2003 411FC231", (byte)6, (byte)1, null),
@@ -3540,7 +3541,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_ARM 大于 Q_M_SPIN_MIN"),
                 ("PreArm: Motors: Servo Test is still running", (byte)2, (byte)1, null),
             }, expectedSpeechNotices: new[] { ("Arm: Motors: Q_M_SPIN_ARM > Q_M_SPIN_MIN", (byte)2) });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Motors: no SERVOx_FUNCTION set to Motor7 for tail servo", (byte)2, (byte)1,
                     "解锁：电机：未将任何 SERVOx_FUNCTION 设为尾舵机 Motor7"),
@@ -3676,7 +3677,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: Motors: SPIN_MIN too high 0.30, max 0.3", (byte)2, (byte)1, "解锁前：电机：SPIN_MIN 0.30 过高（上限 0.3）"),
                 ("PreArm: Motors: SPIN_MIN too high 0.29, max 0.3", (byte)2, (byte)1, null),
             });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("Arm: Motors: Q_M_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, "解锁：电机：Q_M_SPIN_MIN 0.35 过高（> 0.3）"),
                 ("Arm: Motors: MOT_SPIN_MIN too high 0.35 > 0.3", (byte)2, (byte)1, null),
@@ -3722,7 +3723,7 @@ namespace MissionPlannerTests.Utilities
                 ("PreArm: AROT: RPM128 not enabled", (byte)2, (byte)1, "解锁前：自转降落：RPM 128 未启用"),
                 ("PreArm: AROT: RPM129 not enabled", (byte)2, (byte)1, null),
             });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Bad parameter: Q_P_NE_POS_P must be > 0", (byte)2, (byte)1, "解锁前：参数无效：Q_P_NE_POS_P 必须大于 0"),
                 ("PreArm: Bad parameter: PSC_NE_POS_P must be > 0", (byte)2, (byte)1, null),
@@ -3757,7 +3758,7 @@ namespace MissionPlannerTests.Utilities
                 ("Arm: GUIDED mode not armable", (byte)2, (byte)1, null),
                 ("Arm: AUTO missing takeoff waypoint", (byte)4, (byte)1, null),
             }, expectedSpeechNotices: new[] { ("Arm: AUTO missing takeoff waypoint", (byte)2) });
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097c", new[]
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097c", new[]
             {
                 ("PreArm: Auto not in VTOL takeoff", (byte)2, (byte)1, "解锁前：Auto：当前并非垂直起飞"),
                 ("Arm: QRTL mode not armable", (byte)2, (byte)1, "解锁：QRTL：当前模式无法解锁"),
@@ -4277,7 +4278,7 @@ namespace MissionPlannerTests.Utilities
                 MAVLink.MAV_TYPE.QUADROTOR,
                 MAVLink.MAV_TYPE.HELICOPTER,
                 MAVLink.MAV_TYPE.FIXED_WING,
-                MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR,
                 MAVLink.MAV_TYPE.GROUND_ROVER,
             })
                 CheckDisplayPlayback(vehicle, stable, simulatorHash, simulatorCases);
@@ -4305,7 +4306,7 @@ namespace MissionPlannerTests.Utilities
                 MAVLink.MAV_TYPE.QUADROTOR,
                 MAVLink.MAV_TYPE.HELICOPTER,
                 MAVLink.MAV_TYPE.FIXED_WING,
-                MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR,
                 MAVLink.MAV_TYPE.GROUND_ROVER,
             })
                 CheckDisplayPlayback(vehicle, stable, origin, cases);
@@ -4334,7 +4335,7 @@ namespace MissionPlannerTests.Utilities
                     MAVLink.MAV_TYPE.QUADROTOR,
                     MAVLink.MAV_TYPE.HELICOPTER,
                     MAVLink.MAV_TYPE.FIXED_WING,
-                    MAVLink.MAV_TYPE.VTOL_QUADROTOR,
+                    MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR,
                     MAVLink.MAV_TYPE.GROUND_ROVER,
                 })
                     CheckDisplayPlayback(vehicle, dev, hash, cases);
@@ -4498,13 +4499,13 @@ namespace MissionPlannerTests.Utilities
             {
                 CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, build.Version, build.Hash, cases,
                     expectedSpeechNotices: expectedSpeech);
-                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, build.Version, build.Hash, cases,
+                CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, build.Version, build.Hash, cases,
                     expectedSpeechNotices: expectedSpeech);
             }
 
             var english = positives.Select(row => (row.Item1, row.Item2, row.Item3, (string)null)).ToArray();
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x040602ff, "1ebd4d99", english);
-            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_QUADROTOR, 0x040703ff, "d9c5097d", english);
+            CheckDisplayPlayback(MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR, 0x040703ff, "d9c5097d", english);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.QUADROTOR, 0x04070380, "d9c5097c", english);
             CheckDisplayPlayback(MAVLink.MAV_TYPE.GROUND_ROVER, 0x040703ff, "d9c5097c", english);
         });
@@ -4720,7 +4721,7 @@ namespace MissionPlannerTests.Utilities
             foreach (var other in new[]
             {
                 new Fixture(vehicle: 10, hash: "fb773567", version: 0x040702ff),
-                new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_QUADROTOR),
+                new Fixture(vehicle: (byte)MAVLink.MAV_TYPE.VTOL_TAILSITTER_QUADROTOR),
                 new Fixture(vehicle: 5, hash: "dbe79216", version: 0x040701ff),
                 new Fixture(hash: "3fc7011a", version: 0x040603ff),
                 new Fixture(hash: "4197cedf"),

@@ -16,8 +16,8 @@
 <details>
 <summary>本分支更新</summary>
 
-- 改进离线参数表首次加载和日志表格滚动。
-- 补充旧版固件的参数说明，并在回放时按原触发条件播报中文。
+- 增强简中的键盘快捷键帮助同时显示中文和英文。Windows 中文音色标出语言区域，切换音色会停止当前试听。
+- 离线参数说明改用紧凑目录，按需建立查找索引，保留原始参数键和说明来源。
 
 [查看提交](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/commits/zh-CN-dev/) · [分支说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
 
@@ -35,7 +35,7 @@
 
 本仓基于 [Titan Dynamics 的 TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner)，其上游为 [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner)。
 
-[软件许可（GNU GPL v3）](COPYING.txt) · [TitanPlanner 原始说明](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md)
+[软件许可（GNU GPL v3）](COPYING.txt) · [TitanPlanner 原始说明](https://github.com/Titan-Dynamics/TitanPlanner/blob/77adcfd54ff309d42f6acf8c66ccc6d20751811f/README.md)
 
 </details>
 
@@ -59,7 +59,7 @@
 
 ## Enhancements
 
-This fork implements every feature we've always yearned for with considerable UI/UX upgrades, a reworked HUD, a real-time 3D map with vehicle rendering (and ADSB), an overhauled parameter editor and tab layout, a Betaflight-style motor setup, USB auto-connect, offline map packs for air-gapped planning, and dozens of large improvements throughout the app.
+This fork implements every feature we've always yearned for with considerable UI/UX upgrades, a reworked HUD, a real-time 3D map with vehicle rendering (and ADSB), an overhauled parameter editor and tab layout, a Betaflight-style motor setup, USB auto-connect, offline map packs for air-gapped planning, a one-click fixed wing autoland sequence, several aircraft flown from one ground station with a stacked orbit command, and dozens of large improvements throughout the app.
 
 **See [CHANGES.md](CHANGES.md) for the full list of features and fixes added in this fork.**
 

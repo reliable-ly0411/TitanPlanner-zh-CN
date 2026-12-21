@@ -125,7 +125,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             mavlinkCheckBoxUseCompass2.setup(1, 0, new[] { "COMPASS_USE2", "COMPASS2_USE"}, MainV2.comPort.MAV.param);
             mavlinkCheckBoxUseCompass3.setup(1, 0, new[] { "COMPASS_USE3", "COMPASS3_USE"}, MainV2.comPort.MAV.param);
 
-            CHK_compass_learn.setup(1, 0, "COMPASS_LEARN", MainV2.comPort.MAV.param);
+            CHK_compass_learn.setup(3, 0, "COMPASS_LEARN", MainV2.comPort.MAV.param);
 
             {
                 // set the default items
@@ -414,7 +414,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                     lbl_obmagresult.AppendText("id:" + obj.compass_id + " x:" + obj.ofs_x.ToString("0.0") + " y:" +
                                                obj.ofs_y.ToString("0.0") + " z:" +
-                                               obj.ofs_z.ToString("0.0") + " fit:" + obj.fitness.ToString("0.0") + " " +
+                                               obj.ofs_z.ToString("0.0") + UiText.Translate(" fit:") + obj.fitness.ToString("0.0") + " " +
                                                (MAVLink.MAG_CAL_STATUS)obj.cal_status + "\n");
 
                     try

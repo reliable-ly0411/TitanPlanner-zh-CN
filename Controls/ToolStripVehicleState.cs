@@ -26,7 +26,7 @@ namespace MissionPlanner.Controls
         private readonly ToolTip _gpsSatsTip = new ToolTip();
         private string _gpsLayoutText;
         private Label _gpsDopLabel;
-        private GpsStatusPopup _gpsPopup;
+        private ToolbarIconMenu _gpsMenu;
         private string _lastMode = "";
         private string _lastModeDisplayText = "";
         private bool _lastArmedState = false;
@@ -143,6 +143,17 @@ namespace MissionPlanner.Controls
         }
 
         /// <summary>
+        /// Fits the controls in the bar's space again, as another item on it appears or goes.
+        /// </summary>
+        public void Refit()
+        {
+            if (!this.Visible || _parentMenuStrip == null)
+                return;
+
+            AdjustWidthToAvailableSpace();
+        }
+
+        /// <summary>
         /// Calculates available space and adjusts the control width accordingly.
         /// Progressively hides pinned buttons and GPS panel when space is limited.
         /// Logo and connection controls take priority.
@@ -219,13 +230,15 @@ namespace MissionPlanner.Controls
             {
                 showGps = true;
 
-                // Now try to fit pinned buttons
+                // Now try to fit pinned buttons, and the divider before the first of the user's own
+                int fltCount = PinnedFltModeCount();
                 for (int i = 0; i < pinnedButtonWidths.Count; i++)
                 {
-                    int testWidth = minRequired + pinnedWidth + pinnedButtonWidths[i] + gpsWidth;
+                    int width = pinnedButtonWidths[i] + (fltCount > 0 && i == fltCount ? DividerWidth : 0);
+                    int testWidth = minRequired + pinnedWidth + width + gpsWidth;
                     if (testWidth <= availableWidth)
                     {
-                        pinnedWidth += pinnedButtonWidths[i];
+                        pinnedWidth += width;
                         visiblePinned++;
                     }
                     else
@@ -396,15 +409,8 @@ namespace MissionPlanner.Controls
             _gpsPanel.Controls.Add(_gpsSatsLabel);
             _gpsPanel.Controls.Add(_gpsDopLabel);
 
-            // Add click handlers for GPS popup
-            _gpsPanel.Click += GpsPanel_Click;
-            _gpsIcon.Click += GpsPanel_Click;
-            _gpsSatsLabel.Click += GpsPanel_Click;
-            _gpsDopLabel.Click += GpsPanel_Click;
-            _gpsPanel.Cursor = Cursors.Hand;
-            _gpsIcon.Cursor = Cursors.Hand;
-            _gpsSatsLabel.Cursor = Cursors.Hand;
-            _gpsDopLabel.Cursor = Cursors.Hand;
+            // the GPS's details in a menu under its icon, opened from its readings too, as the joystick's is
+            _gpsMenu = new ToolbarIconMenu(_gpsIcon, FillGpsMenu, _gpsPanel, _gpsSatsLabel, _gpsDopLabel);
 
             // Set initial GPS panel width
             _gpsPanel.Width = 120;
@@ -424,13 +430,13 @@ namespace MissionPlanner.Controls
                     return;
 
                 bool isArmed = MainV2.comPort.MAV?.cs?.armed ?? false;
-                string action = isArmed ? "Disarm" : "Arm";
+                string action = isArmed ? UiText.Translate("Disarm") : UiText.Translate("Arm");
 
                 // Show confirmation dialog when arming (with "show me again" option)
                 if (!isArmed)
                 {
                     var confirmResult = Common.MessageShowAgain(
-                        "Arm Vehicle",
+                        UiText.Translate("Arm Vehicle"),
                         UiText.Translate("Please confirm you'd like to ARM the vehicle."),
                         true,
                         "ArmVehicleConfirmation");
@@ -455,7 +461,7 @@ namespace MissionPlanner.Controls
                             action + UiText.Translate(" failed.\n") + sb.ToString() + UiText.Translate("\nForce ") + action +
                             UiText.Translate(" can bypass safety checks,\nwhich can lead to the vehicle crashing\nand causing serious injuries.\n\nDo you wish to Force ") +
                             action + "?", Strings.ERROR, CustomMessageBox.MessageBoxButtons.YesNo,
-                            CustomMessageBox.MessageBoxIcon.Exclamation, "Force " + action, "Cancel") ==
+                            CustomMessageBox.MessageBoxIcon.Exclamation, UiText.Translate("Force ") + action, UiText.Translate("Cancel")) ==
                         CustomMessageBox.DialogResult.Yes)
                     {
                         result = MainV2.comPort.doARM(!isArmed, true);
@@ -472,61 +478,50 @@ namespace MissionPlanner.Controls
             }
         }
 
-        private void GpsPanel_Click(object sender, EventArgs e)
+        /// <summary>
+        /// The GPS menu: each GPS's satellites and fix, the HDOP and VDOP, and the course, kept up to date while it is open.
+        /// </summary>
+        private void FillGpsMenu(ContextMenuStrip menu)
         {
-            // Close existing popup if open
-            if (_gpsPopup != null && !_gpsPopup.IsDisposed)
+            var gps1 = ToolbarIconMenu.Line("GPS1: --");
+            var gps2 = ToolbarIconMenu.Line("GPS2: --");
+            var hdop = ToolbarIconMenu.Line("HDOP: --");
+            var vdop = ToolbarIconMenu.Line("VDOP: --");
+            var course = ToolbarIconMenu.Line(UiText.Translate("Course: --"));
+            menu.Items.AddRange(new ToolStripItem[] { gps1, gps2, hdop, vdop, course });
+
+            void ShowValues()
             {
-                _gpsPopup.Close();
-                _gpsPopup = null;
-                return;
+                var cs = MainV2.comPort?.MAV?.cs;
+                if (cs == null)
+                    return;
+
+                var lock2 = MapGpsPresentation.FixLabel((int)cs.gpsstatus2);
+                gps1.Text = UiText.Format($"GPS1: {(int)cs.satcount} sats, {MapGpsPresentation.FixLabel((int)cs.gpsstatus)}");
+                gps2.Text = UiText.Format($"GPS2: {(int)cs.satcount2} sats, {lock2}");
+                gps2.Available = cs.satcount2 > 0 || (int)cs.gpsstatus2 != 0;
+                hdop.Text = $"HDOP: {cs.gpshdop:0.00}";
+                vdop.Text = $"VDOP: {cs.gpsvdop:0.00}";
+                course.Text = UiText.Format($"Course: {cs.groundcourse:0.0}°");
             }
 
-            // Get current GPS data
-            var cs = MainV2.comPort?.MAV?.cs;
-            if (cs == null)
-                return;
+            ShowValues();
 
-            _gpsPopup = new GpsStatusPopup();
-            _gpsPopup.UpdateValues(
-                (int)cs.satcount,
-                (int)cs.gpsstatus,
-                (int)cs.satcount2,
-                (int)cs.gpsstatus2,
-                cs.gpshdop,
-                cs.gpsvdop,
-                cs.groundcourse
-            );
-
-            _gpsPopup.FormClosed += (s, args) => {
-                _gpsPopup = null;
+            var update = new Timer { Interval = 200 };
+            update.Tick += (s, e) =>
+            {
+                try
+                {
+                    ShowValues();
+                }
+                catch
+                {
+                    // the vehicle changing under it
+                }
             };
-
-            // Prefer below the GPS panel; on a narrow screen keep the translated popup visible.
-            var anchor = _gpsPanel.RectangleToScreen(_gpsPanel.ClientRectangle);
-            var popup = _gpsPopup;
-            popup.StartPosition = FormStartPosition.Manual;
-            if (MapGpsPresentation.Enhanced)
-            {
-                var area = Screen.FromControl(_gpsPanel).WorkingArea;
-                popup.Location = GetGpsPopupLocation(anchor, popup.GetPreferredSize(Size.Empty), area);
-                popup.SizeChanged += (s, args) => popup.Location = GetGpsPopupLocation(anchor, popup.Size, area);
-            }
-            else
-            {
-                popup.Location = _gpsPanel.PointToScreen(new Point(0, _gpsPanel.Height));
-            }
-            popup.Show(_gpsPanel.FindForm());
-        }
-
-        private static Point GetGpsPopupLocation(Rectangle anchor, Size popup, Rectangle area)
-        {
-            int left = Math.Max(area.Left, Math.Min(anchor.Left, area.Right - popup.Width));
-            int top = anchor.Bottom;
-            if (top + popup.Height > area.Bottom && anchor.Top - popup.Height >= area.Top)
-                top = anchor.Top - popup.Height;
-            top = Math.Max(area.Top, Math.Min(top, area.Bottom - popup.Height));
-            return new Point(left, top);
+            menu.Closed += (s, e) => update.Dispose();
+            menu.Disposed += (s, e) => update.Dispose();
+            update.Start();
         }
 
         private void UpdateArmButtonAppearance(bool isArmed)
@@ -601,6 +596,42 @@ namespace MissionPlanner.Controls
         }
 
         /// <summary>
+        /// How many of the toolbar's modes are the configured FLTMODEs Pin All puts first: the divider goes after them.
+        /// </summary>
+        private int PinnedFltModeCount()
+        {
+            return _pinAllFltModes ? _fltModes.Take(6).Distinct().Count() : 0;
+        }
+
+        /// <summary>The width of the line between the configured modes and the user's own pins.</summary>
+        private const int DividerWidth = 13;
+
+        /// <summary>
+        /// A short vertical line in the text colour, between the configured modes Pin All docks and the user's own
+        /// pins, as the dropdown has a line between its configured modes and the rest. A Label, so the theme sets only
+        /// its colour.
+        /// </summary>
+        private static Control CreateDivider()
+        {
+            var divider = new Label
+            {
+                AutoSize = false,
+                Text = "",
+                BackColor = Color.Transparent,
+                Dock = DockStyle.Fill,
+                Margin = new Padding(0)
+            };
+            divider.Paint += (s, e) =>
+            {
+                int x = divider.Width / 2;
+                int inset = divider.Height / 5;
+                using (var pen = new Pen(Color.FromArgb(110, divider.ForeColor)))
+                    e.Graphics.DrawLine(pen, x, inset, x, divider.Height - inset);
+            };
+            return divider;
+        }
+
+        /// <summary>
         /// Takes the modes the connected vehicle has (a plane's Q modes only on a quadplane), which decide the pins
         /// the toolbar shows.
         /// </summary>
@@ -670,6 +701,8 @@ namespace MissionPlanner.Controls
                 : toolbarModes.Count;
 
             var modesToShow = toolbarModes.Take(maxVisible).ToList();
+            int fltCount = PinnedFltModeCount();
+            bool divider = fltCount > 0 && modesToShow.Count > fltCount;
 
             Color textColor, darkBgColor, greenColor;
             try
@@ -696,7 +729,7 @@ namespace MissionPlanner.Controls
                 Dock = DockStyle.Fill,
                 AutoSize = true,
                 RowCount = 1,
-                ColumnCount = modesToShow.Count,
+                ColumnCount = modesToShow.Count + (divider ? 1 : 0),
                 BackColor = Color.Transparent,
                 Margin = new Padding(0),
                 Padding = new Padding(0)
@@ -704,8 +737,16 @@ namespace MissionPlanner.Controls
             newPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             int col = 0;
-            foreach (var mode in modesToShow)
+            for (int i = 0; i < modesToShow.Count; i++)
             {
+                var mode = modesToShow[i];
+                if (divider && i == fltCount)
+                {
+                    newPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, DividerWidth));
+                    newPanel.Controls.Add(CreateDivider(), col, 0);
+                    col++;
+                }
+
                 string displayName = mode;
                 int btnWidth = TextRenderer.MeasureText(displayName, new Font("Segoe UI", 9F)).Width + 16;
                 newPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, btnWidth + 4));
@@ -1266,6 +1307,7 @@ namespace MissionPlanner.Controls
             {
                 _updateTimer?.Stop();
                 _updateTimer?.Dispose();
+                _gpsMenu?.Dispose();
                 _gpsSatsTip.Dispose();
 
                 // Unsubscribe from parent resize
@@ -2209,185 +2251,6 @@ namespace MissionPlanner.Controls
             var textSize = TextRenderer.MeasureText(Text, Font);
             var textRect = new Rectangle(0, (Height - textSize.Height) / 2, Width, textSize.Height);
             TextRenderer.DrawText(e.Graphics, Text, Font, textRect, textColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-        }
-    }
-
-    /// <summary>
-    /// Popup form displaying detailed GPS status information.
-    /// Updates values in real-time while the popup is open.
-    /// </summary>
-    internal class GpsStatusPopup : Form
-    {
-        private Label _gps1Label;
-        private Label _gps2Label;
-        private Label _hdopLabel;
-        private Label _vdopLabel;
-        private Label _courseLabel;
-        private Timer _updateTimer;
-
-        public GpsStatusPopup()
-        {
-            FormBorderStyle = FormBorderStyle.None;
-            ShowInTaskbar = false;
-            TopMost = true;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            Padding = new Padding(1); // Leave room for border
-
-            Color bgColor, textColor;
-            try
-            {
-                bgColor = ThemeManager.BGColor;
-                textColor = ThemeManager.TextColor;
-            }
-            catch
-            {
-                bgColor = Color.FromArgb(45, 45, 48);
-                textColor = Color.White;
-            }
-
-            BackColor = bgColor;
-
-            var mainPanel = new TableLayoutPanel
-            {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 1,
-                RowCount = 5,
-                Margin = new Padding(0),
-                Padding = new Padding(12),
-                BackColor = bgColor,
-                Location = new Point(1, 1) // Offset for border
-            };
-
-            // GPS1
-            _gps1Label = new Label
-            {
-                Text = "GPS1: --",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = textColor,
-                AutoSize = true,
-                Margin = new Padding(0, 0, 0, 1)
-            };
-
-            // GPS2
-            _gps2Label = new Label
-            {
-                Text = "GPS2: --",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = textColor,
-                AutoSize = true,
-                Margin = new Padding(0, 1, 0, 1)
-            };
-
-            // HDOP
-            _hdopLabel = new Label
-            {
-                Text = "HDOP: --",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = textColor,
-                AutoSize = true,
-                Margin = new Padding(0, 1, 0, 1)
-            };
-
-            // VDOP
-            _vdopLabel = new Label
-            {
-                Text = "VDOP: --",
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = textColor,
-                AutoSize = true,
-                Margin = new Padding(0, 1, 0, 1)
-            };
-
-            // Course
-            _courseLabel = new Label
-            {
-                Text = UiText.Translate("Course: --"),
-                Font = new Font("Segoe UI", 9F),
-                ForeColor = textColor,
-                AutoSize = true,
-                Margin = new Padding(0, 1, 0, 0)
-            };
-
-            mainPanel.Controls.Add(_gps1Label, 0, 0);
-            mainPanel.Controls.Add(_gps2Label, 0, 1);
-            mainPanel.Controls.Add(_hdopLabel, 0, 2);
-            mainPanel.Controls.Add(_vdopLabel, 0, 3);
-            mainPanel.Controls.Add(_courseLabel, 0, 4);
-
-            Controls.Add(mainPanel);
-
-            // Close when clicking outside or losing focus
-            Deactivate += (s, e) => Close();
-
-            // Start real-time update timer
-            _updateTimer = new Timer();
-            _updateTimer.Interval = 200;
-            _updateTimer.Tick += UpdateTimer_Tick;
-            _updateTimer.Start();
-        }
-
-        private void UpdateTimer_Tick(object sender, EventArgs e)
-        {
-            try
-            {
-                var cs = MainV2.comPort?.MAV?.cs;
-                if (cs != null)
-                {
-                    UpdateValues(
-                        (int)cs.satcount,
-                        (int)cs.gpsstatus,
-                        (int)cs.satcount2,
-                        (int)cs.gpsstatus2,
-                        cs.gpshdop,
-                        cs.gpsvdop,
-                        cs.groundcourse
-                    );
-                }
-            }
-            catch
-            {
-                // Ignore errors during update
-            }
-        }
-
-        public void UpdateValues(int satCount, int gpsFix, int satCount2, int gpsFix2, float hdop, float vdop, float course)
-        {
-            _gps1Label.Text = UiText.Format($"GPS1: {satCount} sats, {MapGpsPresentation.FixLabel(gpsFix)}");
-            _gps2Label.Text = UiText.Format($"GPS2: {satCount2} sats, {MapGpsPresentation.FixLabel(gpsFix2)}");
-            _gps2Label.Visible = satCount2 > 0 || gpsFix2 != 0;
-            _hdopLabel.Text = $"HDOP: {hdop:0.00}";
-            _vdopLabel.Text = $"VDOP: {vdop:0.00}";
-            _courseLabel.Text = UiText.Format($"Course: {course:0.0}°");
-        }
-
-        protected override void OnFormClosing(FormClosingEventArgs e)
-        {
-            _updateTimer?.Stop();
-            _updateTimer?.Dispose();
-            base.OnFormClosing(e);
-        }
-
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            base.OnPaint(e);
-
-            // Draw border
-            Color borderColor;
-            try
-            {
-                borderColor = ThemeManager.ButBG;
-            }
-            catch
-            {
-                borderColor = Color.FromArgb(0x94, 0xC1, 0x1F);
-            }
-
-            using (var pen = new Pen(borderColor, 1))
-            {
-                e.Graphics.DrawRectangle(pen, 0, 0, Width - 1, Height - 1);
-            }
         }
     }
 }
