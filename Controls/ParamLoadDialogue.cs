@@ -75,7 +75,7 @@ namespace MissionPlanner.Controls
             ClientSize = new Size(Wide, tall ? TallHeight : ShortHeight);
             KeyPreview = true;
 
-            details = new LinkLabel {Text = "Details...", AutoSize = true, Visible = false};
+            details = new LinkLabel {Text = UiText.Translate("Details..."), AutoSize = true, Visible = false};
             details.LinkClicked += (s, e) => ShowDetails();
             Controls.Add(details);
 
@@ -151,7 +151,7 @@ namespace MissionPlanner.Controls
 
             // the body says what and for which vehicle; the given title ("Getting Params 1") carries only the sysid
             if (tall)
-                Text = "Parameters";
+                Text = UiText.Translate("Parameters");
 
             // the theme is on by now
             details.LinkColor = details.ActiveLinkColor = details.VisitedLinkColor = Accent;
@@ -220,7 +220,7 @@ namespace MissionPlanner.Controls
 
             if (doWorkArgs.CancelRequested)
             {
-                Post(() => Fail("Operation could not cancel", null));
+                Post(() => Fail(UiText.Translate("Operation could not cancel"), null));
                 return;
             }
 
@@ -258,7 +258,7 @@ namespace MissionPlanner.Controls
         private void Fail(string message, Exception exception)
         {
             error = string.IsNullOrEmpty(message)
-                ? "There was an unexpected error (" + exception?.Message + ")"
+                ? UiText.Format($"There was an unexpected error ({exception?.Message})")
                 : message;
             workerException = exception;
             stopped = load?.Elapsed;
@@ -315,7 +315,7 @@ namespace MissionPlanner.Controls
                 return;
             var message = workerException.Message + Environment.NewLine + Environment.NewLine +
                           workerException.StackTrace;
-            MsgBox.CustomMessageBox.ShowTextBox(message, "Exception Details", MessageBoxButtons.OK,
+            MsgBox.CustomMessageBox.ShowTextBox(message, UiText.Translate("Exception Details"), MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
 
@@ -351,7 +351,7 @@ namespace MissionPlanner.Controls
             if (tall)
                 return;
             tall = true;
-            Text = "Parameters";
+            Text = UiText.Translate("Parameters");
             var middle = new Point(Left + Width / 2, Top + Height / 2);
             ClientSize = new Size(Wide, TallHeight);
             Location = new Point(middle.X - Width / 2, middle.Y - Height / 2);
@@ -403,7 +403,7 @@ namespace MissionPlanner.Controls
             }
 
             Draw(g, Text, titleFont, ForeColor, new Rectangle(Pad, 14, width, 26));
-            Draw(g, doWorkArgs.CancelRequested ? "Canceling..." : text, bodyFont, Dim,
+            Draw(g, doWorkArgs.CancelRequested ? UiText.Translate("Canceling...") : text, bodyFont, Dim,
                 new Rectangle(Pad, 44, width, 36), TextFormatFlags.WordBreak);
             Bar(g, new Rectangle(Pad, 88, width, 6), finished ? 100 : percent, Accent);
         }
@@ -416,7 +416,7 @@ namespace MissionPlanner.Controls
             int percent = p.Percent();
 
             // what this is, and how far it has got
-            string title = failed ? "Parameter download failed" : done ? "Parameters loaded" : "Loading parameters";
+            string title = failed ? UiText.Translate("Parameter download failed") : done ? UiText.Translate("Parameters loaded") : UiText.Translate("Loading parameters");
             Draw(g, title, titleFont, ForeColor, new Rectangle(Pad, 14, width - 70, 26));
             if (percent >= 0)
                 Draw(g, percent + "%", titleFont, failed ? Bad : Accent, new Rectangle(Pad + width - 70, 14, 70, 26),
@@ -427,19 +427,19 @@ namespace MissionPlanner.Controls
                 Draw(g, error, bodyFont, Bad,
                     new Rectangle(Pad, 42, width - (details.Visible ? details.Width + 8 : 0), 18));
             else
-                Draw(g, doWorkArgs.CancelRequested ? "Canceling..." : Identity(p), bodyFont, Dim,
+                Draw(g, doWorkArgs.CancelRequested ? UiText.Translate("Canceling...") : Identity(p), bodyFont, Dim,
                     new Rectangle(Pad, 42, width, 18));
             Bar(g, new Rectangle(Pad, 68, width, 6), failed && percent < 0 ? 0 : percent, failed ? Bad : Accent);
 
             // the numbers
             int quality = LinkQuality(p.Vehicle);
-            Stat(g, 0, "Parameters",
+            Stat(g, 0, UiText.Translate("Parameters"),
                 p.Total > 0 ? string.Format("{0:N0} / {1:N0}", p.Received, p.Total) : "—", ForeColor);
-            Stat(g, 1, "Method",
-                p.Method == ParamLoadMethod.Ftp ? "MAVFTP" : p.Method == ParamLoadMethod.List ? "Streamed" : "—",
+            Stat(g, 1, UiText.Translate("Method"),
+                p.Method == ParamLoadMethod.Ftp ? "MAVFTP" : p.Method == ParamLoadMethod.List ? UiText.Translate("Streamed") : "—",
                 ForeColor);
-            Stat(g, 2, "Link", quality >= 0 ? quality + "%" : "—", quality >= 0 && quality < 80 ? Bad : ForeColor);
-            Stat(g, 3, "Time", ParamLoadProgress.Duration(stopped ?? p.Elapsed), ForeColor);
+            Stat(g, 2, UiText.Translate("Link"), quality >= 0 ? quality + "%" : "—", quality >= 0 && quality < 80 ? Bad : ForeColor);
+            Stat(g, 3, UiText.Translate("Time"), ParamLoadProgress.Duration(stopped ?? p.Elapsed), ForeColor);
         }
 
         /// <summary>The firmware, board and frame as the banner gives them, and the vehicle's id.</summary>
@@ -461,7 +461,7 @@ namespace MissionPlanner.Controls
                     parts.Add(frame.Replace("Frame:", "").Trim());
             }
 
-            parts.Add(p.Compid == 1 ? "Vehicle " + p.Sysid : "Vehicle " + p.Sysid + ", component " + p.Compid);
+            parts.Add(p.Compid == 1 ? UiText.Format($"Vehicle {p.Sysid}") : UiText.Format($"Vehicle {p.Sysid}, component {p.Compid}"));
             return string.Join("  ·  ", parts);
         }
 

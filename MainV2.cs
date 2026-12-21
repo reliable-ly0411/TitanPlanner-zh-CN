@@ -715,7 +715,7 @@ namespace MissionPlanner
                 var extra = toDisplay.Count - lines.Count;
 
                 var builder = new StringBuilder();
-                builder.AppendLine("Params written:");
+                builder.AppendLine(UiText.Translate("Params written:"));
                 foreach (var name in lines)
                 {
                     builder.AppendLine($"{name}");
@@ -723,7 +723,7 @@ namespace MissionPlanner
 
                 if (extra > 0)
                 {
-                    builder.AppendLine($"+{extra} more...");
+                    builder.AppendLine(UiText.Format($"+{extra} more..."));
                 }
 
                 var toast = new ParamWriteToast(builder.ToString().TrimEnd(), this);
