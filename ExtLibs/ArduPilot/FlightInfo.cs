@@ -1,4 +1,5 @@
 using System;
+using MissionPlanner.Utilities;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -374,23 +375,23 @@ namespace MissionPlanner.ArduPilot
             double value, other;
 
             if (Get(summary, "armed_time_s", out value))
-                lines.Add("Time armed: " + Duration(value));
+                lines.Add(UiText.Translate("Time armed: ") + Duration(value));
             if (Get(summary, aircraft ? "time_in_air_s" : "time_moving_s", out value))
-                lines.Add((aircraft ? "Time in the air: " : "Time under way: ") + Duration(value));
+                lines.Add((aircraft ? UiText.Translate("Time in the air: ") : UiText.Translate("Time under way: ")) + Duration(value));
             if (Get(summary, "distance_m", out value))
-                lines.Add("Distance: " + Length(value, units));
+                lines.Add(UiText.Translate("Distance: ") + Length(value, units));
             if (Get(summary, "max_distance_from_home_m", out value))
-                lines.Add("Farthest from home: " + Length(value, units));
+                lines.Add(UiText.Translate("Farthest from home: ") + Length(value, units));
             if (Get(summary, "max_altitude_m", out value))
-                lines.Add("Highest: " + Unit(value * units.Altitude, 0, units.AltitudeName) + " above home");
+                lines.Add(UiText.Format($"Highest: {Unit(value * units.Altitude, 0, units.AltitudeName)} above home"));
             if (Get(summary, "max_depth_m", out value))
-                lines.Add("Deepest: " + Unit(value * units.Altitude, 1, units.AltitudeName));
+                lines.Add(UiText.Translate("Deepest: ") + Unit(value * units.Altitude, 1, units.AltitudeName));
 
             if (Get(summary, "max_ground_speed_mps", out value))
             {
-                var line = "Top speed: " + Unit(value * units.Speed, 1, units.SpeedName);
+                var line = UiText.Translate("Top speed: ") + Unit(value * units.Speed, 1, units.SpeedName);
                 if (Get(summary, "avg_ground_speed_mps", out other))
-                    line += ", average " + Unit(other * units.Speed, 1, units.SpeedName);
+                    line += UiText.Translate(", average ") + Unit(other * units.Speed, 1, units.SpeedName);
                 lines.Add(line);
             }
 
@@ -402,39 +403,39 @@ namespace MissionPlanner.ArduPilot
             if (Get(summary, "energy_used_wh", out value))
                 used.Add(Number(value, 1) + " Wh");
             if (used.Count > 0)
-                lines.Add("Battery used: " + string.Join(", ", used));
+                lines.Add(UiText.Translate("Battery used: ") + string.Join(", ", used));
 
             if (Get(summary, "battery_start_v", out value) && Get(summary, "battery_end_v", out other))
             {
-                var line = "Battery: " + Number(value, 2) + " V to " + Number(other, 2) + " V";
+                var line = UiText.Translate("Battery: ") + Number(value, 2) + UiText.Translate(" V to ") + Number(other, 2) + " V";
                 if (Get(summary, "battery_min_v", out value))
-                    line += ", lowest " + Number(value, 2) + " V";
+                    line += UiText.Translate(", lowest ") + Number(value, 2) + " V";
                 lines.Add(line);
             }
 
             if (Get(summary, "mah_per_km", out value))
-                lines.Add("Efficiency: " + Number(value, 0) + " mAh/km");
+                lines.Add(UiText.Translate("Efficiency: ") + Number(value, 0) + " mAh/km");
             else if (Get(summary, "wh_per_km", out value))
-                lines.Add("Efficiency: " + Number(value, 1) + " Wh/km");
+                lines.Add(UiText.Translate("Efficiency: ") + Number(value, 1) + " Wh/km");
 
             object modes;
             if (summary.TryGetValue("flight_modes", out modes) && modes is IList<string> modeList && modeList.Count > 0)
-                lines.Add("Modes: " + string.Join(", ", modeList));
+                lines.Add(UiText.Translate("Modes: ") + string.Join(", ", modeList));
 
             object alerts;
             var alertNames = new List<string>();
             if (summary.TryGetValue("alerts", out alerts) && alerts is IList<string> alertList)
                 foreach (var alert in alertList)
-                    alertNames.Add(AlertName(alert));
+                    alertNames.Add(UiText.Translate(AlertName(alert)));
             object failsafe;
             if (alertNames.Count == 0 && summary.TryGetValue("failsafe", out failsafe) && failsafe is bool b && b)
-                alertNames.Add("failsafe");
+                alertNames.Add(UiText.Translate("failsafe"));
             if (alertNames.Count > 0)
-                lines.Add("Alerts: " + string.Join(", ", alertNames));
+                lines.Add(UiText.Translate("Alerts: ") + string.Join(", ", alertNames));
 
             object complete;
             if (summary.TryGetValue("mission_complete", out complete) && complete is bool done && done)
-                lines.Add("Mission completed");
+                lines.Add(UiText.Translate("Mission completed"));
 
             return string.Join("\n", lines);
         }

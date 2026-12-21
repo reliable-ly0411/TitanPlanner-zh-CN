@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -59,7 +60,9 @@ namespace MissionPlanner.Controls.PPS
         public bool Steady { get; private set; }
 
         /// <summary>What kept the last window from being steady; null when it was.</summary>
-        public string NotSteadyBecause { get; private set; } = "No readings yet";
+        private FormattableString steadyReason = $"No readings yet";
+        public string NotSteadyBecause => steadyReason?.ToString();
+        internal string SteadyReasonText => steadyReason == null ? null : UiText.Format(steadyReason);
 
         /// <summary>The window's mean airspeed, m/s; NaN when there is none.</summary>
         public double Airspeed { get; private set; } = double.NaN;
@@ -74,7 +77,7 @@ namespace MissionPlanner.Controls.PPS
             readings.Clear();
             Rows.Clear();
             Steady = false;
-            NotSteadyBecause = "No readings yet";
+            steadyReason = $"No readings yet";
             Airspeed = double.NaN;
         }
 
@@ -97,8 +100,8 @@ namespace MissionPlanner.Controls.PPS
             Rows.Clear();
             Steady = false;
             Airspeed = readings.Count > 0 ? readings.Average(r => r.Airspeed) : double.NaN;
-            NotSteadyBecause = WhyNotSteady(pps);
-            if (NotSteadyBecause != null)
+            steadyReason = WhyNotSteady(pps);
+            if (steadyReason != null)
                 return;
             Steady = true;
 
@@ -130,29 +133,28 @@ namespace MissionPlanner.Controls.PPS
                 Add("Prop RPM", "rpm", "0", at.PropRpm, rpm.Average());
         }
 
-        private string WhyNotSteady(PpsPerformance pps)
+        private FormattableString WhyNotSteady(PpsPerformance pps)
         {
             if (pps == null)
-                return "No PPS export loaded";
+                return $"No PPS export loaded";
             if (readings.Count < 4 || readings[readings.Count - 1].T - readings[0].T < Window * 0.8)
-                return "Collecting " + Window.ToString("0") + " s of flight";
+                return $"Collecting {Window:0} s of flight";
             if (readings.Any(r => !r.Armed))
-                return "Not armed";
+                return $"Not armed";
             if (readings.Any(r => double.IsNaN(r.Airspeed) || r.Airspeed <= 0))
-                return "No airspeed";
+                return $"No airspeed";
             if (readings.Any(r => Math.Abs(r.ClimbRate) > MaxClimbRate))
-                return "Climbing or descending (over " + MaxClimbRate.ToString("0.0") + " m/s)";
+                return $"Climbing or descending (over {MaxClimbRate:0.0} m/s)";
             if (readings.Any(r => Math.Abs(r.Roll) > MaxRoll))
-                return "Turning (bank over " + MaxRoll.ToString("0") + "°)";
+                return $"Turning (bank over {MaxRoll:0}°)";
             double mean = Airspeed;
             double spread = Math.Sqrt(readings.Average(r => (r.Airspeed - mean) * (r.Airspeed - mean)));
             if (spread > MaxAirspeedSpread)
-                return "Airspeed changing (σ " + spread.ToString("0.0") + " m/s)";
+                return $"Airspeed changing (σ {spread:0.0} m/s)";
             if (mean < pps.MinAirspeed || mean > pps.MaxAirspeed)
-                return "Airspeed " + mean.ToString("0.0") + " m/s is outside the PPS sweep (" +
-                       pps.MinAirspeed.ToString("0.0") + " to " + pps.MaxAirspeed.ToString("0.0") + " m/s)";
+                return $"Airspeed {mean:0.0} m/s is outside the PPS sweep ({pps.MinAirspeed:0.0} to {pps.MaxAirspeed:0.0} m/s)";
             if (readings.Any(r => !(r.Watts > 0)))
-                return "No battery power reading";
+                return $"No battery power reading";
             return null;
         }
     }

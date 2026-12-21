@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -38,7 +39,7 @@ namespace MissionPlanner.Controls.PPS
             };
             foreach (var (name, header) in new[]
                      {
-                         ("name", "Parameter"), ("pps", "PPS"), ("actual", "Actual"), ("delta", "Δ"), ("pct", "Δ %")
+                         ("name", UiText.Translate("Parameter")), ("pps", "PPS"), ("actual", UiText.Translate("Actual")), ("delta", "Δ"), ("pct", "Δ %")
                      })
             {
                 var column = grid.Columns[grid.Columns.Add(name, header)];
@@ -76,27 +77,27 @@ namespace MissionPlanner.Controls.PPS
         public void Show(PpsPerformance pps, PpsDelta delta, bool connected)
         {
             string N(double v, string format, string unit) => double.IsNaN(v) ? "–" : v.ToString(format) + unit;
-            airframe.Text = pps.Name + "   ·   AUW " + N(pps.Auw, "0.00", " kg") + "   ·   " +
-                            (pps.Prop.Length > 0 ? pps.Prop + " on " : "") + pps.Motor +
-                            "   ·   stall " + N(pps.StallSpeed, "0.0", "") + ", cruise " + N(pps.CruiseSpeed, "0.0", "") +
-                            ", best range " + N(pps.BestRangeSpeed, "0.0", " m/s") +
+            airframe.Text = pps.Name + UiText.Translate("   ·   AUW ") + N(pps.Auw, "0.00", " kg") + "   ·   " +
+                            (pps.Prop.Length > 0 ? UiText.Format($"{pps.Prop} on {pps.Motor}") : pps.Motor) +
+                            UiText.Translate("   ·   stall ") + N(pps.StallSpeed, "0.0", "") + UiText.Translate(", cruise ") + N(pps.CruiseSpeed, "0.0", "") +
+                            UiText.Translate(", best range ") + N(pps.BestRangeSpeed, "0.0", " m/s") +
                             "   ·   " + N(pps.UsableWh, "0", " Wh");
 
             var dim = TrendChart.Blend(BackColor, ForeColor, 0.6);
             if (!connected)
             {
-                state.Text = "Not connected";
+                state.Text = UiText.Translate("Not connected");
                 state.ForeColor = dim;
             }
             else if (delta.Steady)
             {
-                state.Text = "Steady at " + delta.Airspeed.ToString("0.0") + " m/s: comparing the last " +
-                             PpsDelta.Window.ToString("0") + " s with PPS";
+                state.Text = UiText.Translate("Steady at ") + delta.Airspeed.ToString("0.0") + UiText.Translate(" m/s: comparing the last ") +
+                             PpsDelta.Window.ToString("0") + UiText.Translate(" s with PPS");
                 state.ForeColor = BingoPanel.StatusColor(BingoStatus.Ok);
             }
             else
             {
-                state.Text = "Not steady: " + delta.NotSteadyBecause + ". The table holds until level, straight, steady flight.";
+                state.Text = UiText.Translate("Not steady: ") + delta.SteadyReasonText + UiText.Translate(". The table holds until level, straight, steady flight.");
                 state.ForeColor = dim;
             }
 
@@ -116,7 +117,7 @@ namespace MissionPlanner.Controls.PPS
                     var r = rows[i];
                     var cells = grid.Rows[i].Cells;
                     string unit = r.Unit == "°" ? "°" : " " + r.Unit;
-                    cells["name"].Value = r.Name;
+                    cells["name"].Value = UiText.Translate(r.Name);
                     cells["pps"].Value = r.Predicted.ToString(r.Format) + unit;
                     cells["actual"].Value = r.Actual.ToString(r.Format) + unit;
                     cells["delta"].Value = r.Delta.ToString("+" + r.Format + ";-" + r.Format) + unit;
@@ -166,9 +167,9 @@ namespace MissionPlanner.Controls.PPS
                     g.FillRectangle(brush, bounds);
                 using (var pen = new Pen(TrendChart.Blend(back, fore, 0.12)))
                     g.DrawRectangle(pen, bounds);
-                TextRenderer.DrawText(g, "Power vs Airspeed", TitleFont, new Point(10, 8), dim, TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(g, UiText.Translate("Power vs Airspeed"), TitleFont, new Point(10, 8), dim, TextFormatFlags.NoPrefix);
                 TextRenderer.DrawText(g, "— PPS", SmallFont, new Point(150, 9), curveColor, TextFormatFlags.NoPrefix);
-                TextRenderer.DrawText(g, "● steady flight", SmallFont, new Point(200, 9), pointColor, TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(g, UiText.Translate("● steady flight"), SmallFont, new Point(200, 9), pointColor, TextFormatFlags.NoPrefix);
 
                 var plot = new Rectangle(52, 34, Width - 52 - 16, Height - 34 - 34);
                 if (pps == null || plot.Width < 40 || plot.Height < 40)
@@ -203,7 +204,7 @@ namespace MissionPlanner.Controls.PPS
                     }
                 }
 
-                TextRenderer.DrawText(g, "airspeed, m/s", SmallFont, new Rectangle(plot.Left, plot.Bottom + 16, plot.Width, 14),
+                TextRenderer.DrawText(g, UiText.Translate("airspeed, m/s"), SmallFont, new Rectangle(plot.Left, plot.Bottom + 16, plot.Width, 14),
                     dim, TextFormatFlags.Right | TextFormatFlags.NoPrefix);
 
                 g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -218,8 +219,8 @@ namespace MissionPlanner.Controls.PPS
                     TextRenderer.DrawText(g, label, SmallFont, new Point((int) X(v) + 3, plot.Top), dim, TextFormatFlags.NoPrefix);
                 }
 
-                Marker(pps.CruiseSpeed, "cruise");
-                Marker(pps.BestRangeSpeed, "best range");
+                Marker(pps.CruiseSpeed, UiText.Translate("cruise"));
+                Marker(pps.BestRangeSpeed, UiText.Translate("best range"));
 
                 using (var brush = new SolidBrush(Color.FromArgb(150, pointColor)))
                     foreach (var (v, p) in points)

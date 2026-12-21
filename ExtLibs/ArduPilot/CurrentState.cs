@@ -1228,6 +1228,35 @@ namespace MissionPlanner
         [DisplayText("Mode")]
         public string mode { get; set; }
 
+        private string _reportedArduSubMode;
+        public string ModeDisplayText => _reportedArduSubMode ?? mode;
+
+        // Presentation only. Exact ArduPilot c69185e3: ArduSub/mode.h Number and name().
+        // Do not populate Common.getModesList: that list is also used to send mode changes.
+        private static string ArduSubHeartbeatModeName(MAVLink.mavlink_heartbeat_t heartbeat)
+        {
+            if (heartbeat.type != (byte)MAVLink.MAV_TYPE.SUBMARINE ||
+                heartbeat.autopilot != (byte)MAVLink.MAV_AUTOPILOT.ARDUPILOTMEGA ||
+                (heartbeat.base_mode & (byte)MAVLink.MAV_MODE_FLAG.CUSTOM_MODE_ENABLED) == 0)
+                return null;
+
+            switch (heartbeat.custom_mode)
+            {
+                case 0: return "Stabilize";
+                case 1: return "Acro";
+                case 2: return "Depth Hold";
+                case 3: return "Auto";
+                case 4: return "Guided";
+                case 7: return "Circle";
+                case 9: return "Surface";
+                case 16: return "Position Hold";
+                case 19: return "Manual";
+                case 20: return "Motor Detection";
+                case 21: return "Surftrak";
+                default: return null;
+            }
+        }
+
         [DisplayFieldName("climbrate.Field")]
         [DisplayText("ClimbRate (speed)")]
         [GroupText("Position")]
@@ -4769,6 +4798,7 @@ namespace MissionPlanner
                 lastekfstatusreport = null;
                 mode = "Unknown";
                 _mode = 99999;
+                _reportedArduSubMode = null;
                 messages = new List<(DateTime time, string message, byte severity)>();
                 useLocation = false;
                 rateattitude = rateattitudebackup;
@@ -4854,6 +4884,10 @@ namespace MissionPlanner
             //props
             foreach (var field in props)
             {
+                // This property feeds UI bindings, not the telemetry field inventory.
+                if (field.Name == nameof(ModeDisplayText))
+                    continue;
+
                 if (numbersonly)
                     if (!field.PropertyType.IsNumber())
                         continue;

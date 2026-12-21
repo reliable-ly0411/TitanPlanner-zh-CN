@@ -137,14 +137,14 @@ namespace MissionPlanner.Controls.PPS
             var profile = input.Profile;
             if (pps == null)
             {
-                result.Problem = "Load a PPS export to see the bingo levels.";
+                result.Problem = UiText.Translate("Load a PPS export to see the bingo levels.");
                 return result;
             }
 
             double usable = pps.UsableWh;
             if (!(usable > 0))
             {
-                result.Problem = "The PPS export doesn't give the battery energy (Range × Wh/km).";
+                result.Problem = UiText.Translate("The PPS export doesn't give the battery energy (Range × Wh/km).");
                 return result;
             }
 
@@ -152,14 +152,14 @@ namespace MissionPlanner.Controls.PPS
             if (!(cruise > 0))
                 cruise = pps.BestRangeSpeed;
             if (cruise < pps.MinAirspeed || cruise > pps.MaxAirspeed)
-                result.Notes.Add("Cruise airspeed " + cruise.ToString("0.0") + " m/s is outside the PPS sweep; its end is used.");
+                result.Notes.Add(UiText.Translate("Cruise airspeed ") + cruise.ToString("0.0") + UiText.Translate(" m/s is outside the PPS sweep; its end is used."));
 
             double leftWh = input.Live ? usable - Math.Max(0, input.UsedWh) : usable;
             double Percent(double wh) => wh / usable * 100.0;
 
             if (profile == null || profile.Waypoints.Count == 0 || profile.Waypoints[0].Label != "H")
             {
-                result.Problem = "No mission with a home position to work out the bingo levels for.";
+                result.Problem = UiText.Translate("No mission with a home position to work out the bingo levels for.");
                 if (input.Live)
                     result.Now = new BingoRow { Label = "Now", ArrivalPercent = Percent(leftWh) };
                 return result;
@@ -296,9 +296,9 @@ namespace MissionPlanner.Controls.PPS
             result.RangeHomeKm = Math.Max(0, spare) / whPerKm;
 
             if (input.WindSpeed > 0.5)
-                result.Notes.Add("Wind " + input.WindSpeed.ToString("0.0") + " m/s from " + input.WindFrom.ToString("0") +
-                                 "° is held steady along the whole route.");
-            result.Notes.Add("Descents give nothing back, and turns at the waypoints aren't counted.");
+                result.Notes.Add(UiText.Translate("Wind ") + input.WindSpeed.ToString("0.0") + UiText.Translate(" m/s from ") + input.WindFrom.ToString("0") +
+                                 UiText.Translate("° is held steady along the whole route."));
+            result.Notes.Add(UiText.Translate("Descents give nothing back, and turns at the waypoints aren't counted."));
             return result;
         }
 
@@ -426,7 +426,7 @@ namespace MissionPlanner.Controls.PPS
             }
         }
 
-        private const string UnlimitedLoiter = "An unlimited loiter is counted as no time at all.";
+        private static string UnlimitedLoiter => UiText.Translate("An unlimited loiter is counted as no time at all.");
 
         private static double Distance(double lat1, double lng1, double lat2, double lng2)
         {

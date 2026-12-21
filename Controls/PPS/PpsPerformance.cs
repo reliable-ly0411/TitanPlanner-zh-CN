@@ -1,3 +1,4 @@
+using UiText = MissionPlanner.Utilities.UiText;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -125,7 +126,7 @@ namespace MissionPlanner.Controls.PPS
             var lines = csv.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n')
                 .Where(l => l.Trim().Length > 0).ToList();
             if (lines.Count < 3)
-                throw new FormatException("A PPS export has a header and at least two rows of the airspeed sweep.");
+                throw new FormatException(UiText.Translate("A PPS export has a header and at least two rows of the airspeed sweep."));
 
             var header = SplitLine(lines[0]).Select(Normalise).ToList();
 
@@ -138,7 +139,7 @@ namespace MissionPlanner.Controls.PPS
                 .Select(c => (c.Set, Index: header.Take(sweepEnd).ToList().IndexOf(c.Header)))
                 .Where(c => c.Index >= 0).ToList();
             if (!sweepColumns.Any(c => header[c.Index] == "airspeed") || !sweepColumns.Any(c => header[c.Index] == "power"))
-                throw new FormatException("A PPS export needs Airspeed (m/s) and Power (W) columns.");
+                throw new FormatException(UiText.Translate("A PPS export needs Airspeed (m/s) and Power (W) columns."));
 
             var first = SplitLine(lines[1]);
             foreach (var line in lines.Skip(1))
@@ -153,7 +154,7 @@ namespace MissionPlanner.Controls.PPS
 
             pps.Sweep.Sort((a, b) => a.Airspeed.CompareTo(b.Airspeed));
             if (pps.Sweep.Count < 2)
-                throw new FormatException("A PPS export needs at least two airspeeds in its sweep.");
+                throw new FormatException(UiText.Translate("A PPS export needs at least two airspeeds in its sweep."));
 
             if (gap >= 0)
             {

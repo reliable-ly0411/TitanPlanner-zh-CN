@@ -1,3 +1,4 @@
+using MissionPlanner.Utilities;
 using System.Windows.Forms;
 
 namespace MissionPlanner.GCSViews
@@ -323,7 +324,7 @@ namespace MissionPlanner.GCSViews
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("linkqualitygcs", this.bindingSourceHud, "linkqualitygcs", true));
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("message", this.bindingSourceHud, "messageHigh", true));
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("messageSeverity", this.bindingSourceHud, "messageHighSeverity", true));
-            this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("mode", this.bindingSourceHud, "mode", true));
+            this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("mode", this.bindingSourceHud, "ModeDisplayText", true, System.Windows.Forms.DataSourceUpdateMode.Never));
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("navpitch", this.bindingSourceHud, "nav_pitch", true));
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("navroll", this.bindingSourceHud, "nav_roll", true));
             this.hud1.DataBindings.Add(new System.Windows.Forms.Binding("pitch", this.bindingSourceHud, "pitch", true));
@@ -529,7 +530,7 @@ namespace MissionPlanner.GCSViews
             // editQuickViewToolStripMenuItem
             //
             this.editQuickViewToolStripMenuItem.Name = "editQuickViewToolStripMenuItem";
-            this.editQuickViewToolStripMenuItem.Text = "Edit";
+            this.editQuickViewToolStripMenuItem.Text = UiText.Translate("Edit");
             this.editQuickViewToolStripMenuItem.Click += new System.EventHandler(this.editQuickViewToolStripMenuItem_Click);
             //
             // setViewCountToolStripMenuItem
@@ -552,28 +553,28 @@ namespace MissionPlanner.GCSViews
             // moveLeftToolStripMenuItem
             //
             this.moveLeftToolStripMenuItem.Name = "moveLeftToolStripMenuItem";
-            this.moveLeftToolStripMenuItem.Text = "Move Left";
+            this.moveLeftToolStripMenuItem.Text = UiText.Translate("Move Left");
             resources.ApplyResources(this.moveLeftToolStripMenuItem, "moveLeftToolStripMenuItem");
             this.moveLeftToolStripMenuItem.Click += new System.EventHandler(this.moveLeftToolStripMenuItem_Click);
             //
             // moveRightToolStripMenuItem
             //
             this.moveRightToolStripMenuItem.Name = "moveRightToolStripMenuItem";
-            this.moveRightToolStripMenuItem.Text = "Move Right";
+            this.moveRightToolStripMenuItem.Text = UiText.Translate("Move Right");
             resources.ApplyResources(this.moveRightToolStripMenuItem, "moveRightToolStripMenuItem");
             this.moveRightToolStripMenuItem.Click += new System.EventHandler(this.moveRightToolStripMenuItem_Click);
             //
             // moveUpToolStripMenuItem
             //
             this.moveUpToolStripMenuItem.Name = "moveUpToolStripMenuItem";
-            this.moveUpToolStripMenuItem.Text = "Move Up";
+            this.moveUpToolStripMenuItem.Text = UiText.Translate("Move Up");
             resources.ApplyResources(this.moveUpToolStripMenuItem, "moveUpToolStripMenuItem");
             this.moveUpToolStripMenuItem.Click += new System.EventHandler(this.moveUpToolStripMenuItem_Click);
             //
             // moveDownToolStripMenuItem
             //
             this.moveDownToolStripMenuItem.Name = "moveDownToolStripMenuItem";
-            this.moveDownToolStripMenuItem.Text = "Move Down";
+            this.moveDownToolStripMenuItem.Text = UiText.Translate("Move Down");
             resources.ApplyResources(this.moveDownToolStripMenuItem, "moveDownToolStripMenuItem");
             this.moveDownToolStripMenuItem.Click += new System.EventHandler(this.moveDownToolStripMenuItem_Click);
             //
@@ -585,13 +586,13 @@ namespace MissionPlanner.GCSViews
             // resetQuickViewToolStripMenuItem
             //
             this.resetToolStripMenuItem.Name = "resetQuickViewToolStripMenuItem";
-            this.resetToolStripMenuItem.Text = "Reset";
+            this.resetToolStripMenuItem.Text = UiText.Translate("Reset");
             this.resetToolStripMenuItem.Click += new System.EventHandler(this.resetQuickViewToolStripMenuItem_Click);
             //
             // resetAllQuickViewToolStripMenuItem
             //
             this.resetAllToolStripMenuItem.Name = "resetAllQuickViewToolStripMenuItem";
-            this.resetAllToolStripMenuItem.Text = "Reset All";
+            this.resetAllToolStripMenuItem.Text = UiText.Translate("Reset All");
             this.resetAllToolStripMenuItem.Click += new System.EventHandler(this.resetAllQuickViewToolStripMenuItem_Click);
             //
             // bindingSourceQuickTab
@@ -759,7 +760,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetLoiterRad, "modifyandSetLoiterRad");
             this.modifyandSetLoiterRad.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetLoiterRad.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetLoiterRad.ButtonText = "Set Loit Rad";
+            this.modifyandSetLoiterRad.ButtonText = UiText.Translate("Set Loit Rad");
             this.modifyandSetLoiterRad.DecimalPlaces = 0;
             this.modifyandSetLoiterRad.Increment = new decimal(new int[] {
             10,
@@ -832,7 +833,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetAlt, "modifyandSetAlt");
             this.modifyandSetAlt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetAlt.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetAlt.ButtonText = "Set Alt";
+            this.modifyandSetAlt.ButtonText = UiText.Translate("Set Alt");
             this.modifyandSetAlt.DecimalPlaces = 1;
             this.modifyandSetAlt.Increment = new decimal(new int[] {
             1,
@@ -862,7 +863,7 @@ namespace MissionPlanner.GCSViews
             resources.ApplyResources(this.modifyandSetSpeed, "modifyandSetSpeed");
             this.modifyandSetSpeed.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.modifyandSetSpeed.Margin = new System.Windows.Forms.Padding(4);
-            this.modifyandSetSpeed.ButtonText = "Set Speed";
+            this.modifyandSetSpeed.ButtonText = UiText.Translate("Set Speed");
             this.modifyandSetSpeed.DecimalPlaces = 1;
             this.modifyandSetSpeed.Increment = new decimal(new int[] {
             1,
@@ -1241,7 +1242,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Gvspeed.CapText = "VSI";
+            this.Gvspeed.CapText = UiText.Translate("VSI");
             this.Gvspeed.Center = new System.Drawing.Point(75, 75);
             this.Gvspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "verticalspeed", true));
             this.Gvspeed.MaxValue = 10F;
@@ -1397,7 +1398,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Galt.CapText = "Alt";
+            this.Galt.CapText = UiText.Translate("Alt");
             this.Galt.Center = new System.Drawing.Point(75, 75);
             this.Galt.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "altd100", true));
             this.Galt.DataBindings.Add(new System.Windows.Forms.Binding("Value1", this.bindingSourceGaugesTab, "altd1000", true));
@@ -1541,7 +1542,7 @@ namespace MissionPlanner.GCSViews
         "",
         "",
         ""};
-            this.Gspeed.CapText = "Speed";
+            this.Gspeed.CapText = UiText.Translate("Speed");
             this.Gspeed.Center = new System.Drawing.Point(75, 75);
             this.Gspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value0", this.bindingSourceGaugesTab, "airspeed", true));
             this.Gspeed.DataBindings.Add(new System.Windows.Forms.Binding("Value1", this.bindingSourceGaugesTab, "groundspeed", true));
