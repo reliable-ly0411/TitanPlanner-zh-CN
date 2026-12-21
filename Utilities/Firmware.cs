@@ -1,4 +1,5 @@
-﻿using log4net;
+﻿using MissionPlanner.Utilities;
+using log4net;
 using ManagedNativeWifi.Simple;
 using MissionPlanner.Arduino;
 using MissionPlanner.ArduPilot;
@@ -87,6 +88,9 @@ namespace MissionPlanner.Utilities
             public string name = "";
             public string desc = "";
             public int k_format_version;
+
+            // All list-entry fields are values or immutable strings.
+            internal software CopyForLegacyListView() => (software)MemberwiseClone();
 
             public override string ToString()
             {
@@ -198,7 +202,7 @@ namespace MissionPlanner.Utilities
                     var dnsinfo = Dns.GetHostAddresses(new Uri(url).DnsSafeHost);
 
                     if (dnsinfo.Length == 0)
-                        throw new Exception("Failed to resolve dns");
+                        throw new Exception(UiText.Translate("Failed to resolve dns"));
 
                     XmlSerializer xms = new XmlSerializer(typeof(optionsObject), new Type[] { typeof(software) });
 
@@ -254,9 +258,10 @@ namespace MissionPlanner.Utilities
             }
         }
 
-        object urlcachelock = new object();
-        Dictionary<string, SemaphoreSlim> urlcacheSem = new Dictionary<string, SemaphoreSlim>();
-        static Dictionary<string, string> urlcache = new Dictionary<string, string>();
+        // The version cache is shared across loader instances; same-key waiters remain per instance.
+        private static readonly object urlcachelock = new object();
+        private readonly Dictionary<string, SemaphoreSlim> urlcacheSem = new Dictionary<string, SemaphoreSlim>();
+        private static readonly Dictionary<string, string> urlcache = new Dictionary<string, string>();
 
         /// <summary>
         /// Get fw version from firmeware.diydrones.com
@@ -306,20 +311,27 @@ namespace MissionPlanner.Utilities
 
         public string GetAPMVERSIONFile(Uri url)
         {
+            var key = url.AbsoluteUri;
+            SemaphoreSlim semaphore;
             lock (urlcachelock)
-                if (!urlcacheSem.ContainsKey(url.AbsoluteUri))
-                    urlcacheSem[url.AbsoluteUri] = new SemaphoreSlim(1, 1);
+            {
+                if (!urlcacheSem.TryGetValue(key, out semaphore))
+                    urlcacheSem[key] = semaphore = new SemaphoreSlim(1, 1);
+            }
 
-            urlcacheSem[url.AbsoluteUri].Wait();
+            semaphore.Wait();
 
             try
             {
+                string cached;
+                bool hasCached;
                 lock (urlcachelock)
-                    if (urlcache.ContainsKey(url.AbsoluteUri))
-                    {
-                        log.Info("GetAPMVERSIONFile: using cache " + url.AbsoluteUri);
-                        return urlcache[url.AbsoluteUri];
-                    }
+                    hasCached = urlcache.TryGetValue(key, out cached);
+                if (hasCached)
+                {
+                    log.Info("GetAPMVERSIONFile: using cache " + key);
+                    return cached;
+                }
 
                 var client = new HttpClient();
                 client.DefaultRequestHeaders.Add("User-Agent", Settings.Instance.UserAgent);
@@ -337,7 +349,7 @@ namespace MissionPlanner.Utilities
                             log.Info(line);
 
                             lock (urlcachelock)
-                                urlcache[url.AbsoluteUri] = line;
+                                urlcache[key] = line;
 
                             return line;
                         }
@@ -346,7 +358,7 @@ namespace MissionPlanner.Utilities
             }
             finally
             {
-                urlcacheSem[url.AbsoluteUri].Release();
+                semaphore.Release();
             }
 
             throw new TimeoutException();
@@ -386,7 +398,7 @@ namespace MissionPlanner.Utilities
                 {
                     //
                     if ((int)DialogResult.Yes ==
-                        CustomMessageBox.Show("Is this a CubeBlack?", "CubeBlack", MessageBoxButtons.YesNo))
+                        CustomMessageBox.Show(UiText.Translate("Is this a CubeBlack?"), "CubeBlack", MessageBoxButtons.YesNo))
                     {
                         BoardDetect.chbootloader = "CubeBlack";
                         board = BoardDetect.boards.chbootloader;
@@ -545,7 +557,7 @@ namespace MissionPlanner.Utilities
             catch (Exception ex)
             {
                 updateProgress(50, Strings.FailedDownload);
-                CustomMessageBox.Show("Failed to download new firmware : " + ex.ToString());
+                CustomMessageBox.Show(UiText.Translate("Failed to download new firmware : ") + ex.ToString());
                 return false;
             }
 
@@ -577,7 +589,7 @@ namespace MissionPlanner.Utilities
 
             }
 
-            if (CustomMessageBox.Show("Upload ChibiOS", "ChibiOS", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
+            if (CustomMessageBox.Show(UiText.Translate("Upload ChibiOS"), "ChibiOS", MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 return chibiosurl;
             }
@@ -591,7 +603,7 @@ namespace MissionPlanner.Utilities
         /// <param name="filename"></param>
         public bool UploadPX4(string filename, BoardDetect.boards board)
         {
-            updateProgress(-1, "Reading Hex File");
+            updateProgress(-1, UiText.Translate("Reading Hex File"));
             px4uploader.Firmware fw;
             try
             {
@@ -607,7 +619,7 @@ namespace MissionPlanner.Utilities
 
             DateTime DEADLINE = DateTime.Now.AddSeconds(30);
 
-            updateProgress(-1, "Scanning comports");
+            updateProgress(-1, UiText.Translate("Scanning comports"));
 
             while (DateTime.Now < DEADLINE)
             {
@@ -652,7 +664,7 @@ namespace MissionPlanner.Utilities
                             return;
                         }
 
-                        updateProgress(-1, port + " Identify");
+                        updateProgress(-1, UiText.Format($"{port} Identify"));
                         log.InfoFormat(
                             "Found board type {0} brdrev {1} blrev {2} fwmax {3} chip {5:X} chipdes {6} on {4} extmax {7}",
                             up.board_type,
@@ -669,7 +681,7 @@ namespace MissionPlanner.Utilities
                         up.ProgressEvent += new Uploader.ProgressEventHandler(up_ProgressEvent);
                         up.LogEvent += new Uploader.LogEventHandler(up_LogEvent);
                         up.ConfirmEvent += (message) =>
-                            CustomMessageBox.Show(message, "Same Firmware",MessageBoxButtons.YesNo) == (int)DialogResult.Yes;
+                            CustomMessageBox.Show(message, UiText.Translate("Same Firmware"),MessageBoxButtons.YesNo) == (int)DialogResult.Yes;
                         up.identify();
                         state.Break();
                         foundboard = true;
@@ -688,7 +700,7 @@ namespace MissionPlanner.Utilities
 
                 if (foundboard)
                 {
-                    updateProgress(-1, "Connecting");
+                    updateProgress(-1, UiText.Translate("Connecting"));
 
                     // test if pausing here stops - System.TimeoutException: The write timed out.
                     System.Threading.Thread.Sleep(500);
@@ -700,7 +712,7 @@ namespace MissionPlanner.Utilities
                     catch (IOException ex)
                     {
                         log.Error(ex);
-                        CustomMessageBox.Show("lost communication with the board.", "lost comms");
+                        CustomMessageBox.Show(UiText.Translate("lost communication with the board."), UiText.Translate("lost comms"));
                         uploader.close();
                         result = false;
                         return false;
@@ -708,7 +720,7 @@ namespace MissionPlanner.Utilities
                     catch (TimeoutException ex)
                     {
                         log.Error(ex);
-                        CustomMessageBox.Show("lost communication with the board.", "comms timeout");
+                        CustomMessageBox.Show(UiText.Translate("lost communication with the board."), UiText.Translate("comms timeout"));
                         uploader.close();
                         result = false;
                         return false;
@@ -724,13 +736,13 @@ namespace MissionPlanner.Utilities
 
                     try
                     {
-                        updateProgress(0, "Upload");
+                        updateProgress(0, UiText.Translate("Upload"));
                         uploader.upload(fw);
-                        updateProgress(100, "Upload Done");
+                        updateProgress(100, UiText.Translate("Upload Done"));
                     }
                     catch (Exception ex)
                     {
-                        updateProgress(0, "ERROR: " + ex.Message);
+                        updateProgress(0, UiText.Format($"ERROR: {ex.Message}"));
                         log.Info(ex);
                         Console.WriteLine(ex.ToString());
                         result = false;
@@ -746,7 +758,7 @@ namespace MissionPlanner.Utilities
                 }
             }
 
-            updateProgress(0, "ERROR: No Response from board");
+            updateProgress(0, UiText.Translate("ERROR: No Response from board"));
             return false;
         }
 
@@ -801,7 +813,7 @@ namespace MissionPlanner.Utilities
             {
                 try
                 {
-                    updateProgress(-1, "Look for HeartBeat");
+                    updateProgress(-1, UiText.Translate("Look for HeartBeat"));
                     var task = Task.Run(() =>
                     {
                         // check if we are seeing heartbeats
@@ -816,12 +828,12 @@ namespace MissionPlanner.Utilities
                         else
                         {
                             MainV2.comPort.BaseStream.Close();
-                            throw new Exception("No HeartBeat found");
+                            throw new Exception(UiText.Translate("No HeartBeat found"));
                         }
                     });
                     if (task.Wait(TimeSpan.FromSeconds(3)))
                     {
-                        updateProgress(-1, "Reboot to Bootloader");
+                        updateProgress(-1, UiText.Translate("Reboot to Bootloader"));
                     }
                     else
                     {
@@ -843,7 +855,7 @@ namespace MissionPlanner.Utilities
         public bool UploadVRBRAIN(string filename, BoardDetect.boards board)
         {
             px4uploader.Uploader up;
-            updateProgress(0, "Reading Hex File");
+            updateProgress(0, UiText.Translate("Reading Hex File"));
             px4uploader.Firmware fw;
             try
             {
@@ -870,7 +882,7 @@ namespace MissionPlanner.Utilities
                     if (board == BoardDetect.boards.vrbrainv40)
                     {
                         CustomMessageBox.Show(
-                            "VRBRAIN 4 detected. Please unplug the board, and then press OK and plug back in.\n");
+                            UiText.Translate("VRBRAIN 4 detected. Please unplug the board, and then press OK and plug back in.\n"));
                     }
                 }
                 else
@@ -887,7 +899,7 @@ namespace MissionPlanner.Utilities
 
             DateTime DEADLINE = DateTime.Now.AddSeconds(30);
 
-            updateProgress(0, "Scanning comports");
+            updateProgress(0, UiText.Translate("Scanning comports"));
 
             while (DateTime.Now < DEADLINE)
             {
@@ -897,7 +909,7 @@ namespace MissionPlanner.Utilities
                 {
                     log.Info(DateTime.Now.Millisecond + " Trying Port " + port);
 
-                    updateProgress(-1, "Connecting");
+                    updateProgress(-1, UiText.Translate("Connecting"));
 
                     try
                     {
@@ -913,7 +925,7 @@ namespace MissionPlanner.Utilities
                     try
                     {
                         up.identify();
-                        updateProgress(-1, "Identify");
+                        updateProgress(-1, UiText.Translate("Identify"));
                         log.InfoFormat("Found board type {0} brdrev {1} blrev {2} fwmax {3} chip {5:X} chipdes {6} on {4}", up.board_type,
                         up.board_rev, up.bl_rev, up.fw_maxsize, port, up.chip, up.chip_desc);
                     }
@@ -944,13 +956,13 @@ namespace MissionPlanner.Utilities
                         up.ProgressEvent += new px4uploader.Uploader.ProgressEventHandler(up_ProgressEvent);
                         up.LogEvent += new px4uploader.Uploader.LogEventHandler(up_LogEvent);
 
-                        updateProgress(0, "Upload");
+                        updateProgress(0, UiText.Translate("Upload"));
                         up.upload(fw);
-                        updateProgress(100, "Upload Done");
+                        updateProgress(100, UiText.Translate("Upload Done"));
                     }
                     catch (Exception ex)
                     {
-                        updateProgress(0, "ERROR: " + ex.Message);
+                        updateProgress(0, UiText.Format($"ERROR: {ex.Message}"));
                         log.Info(ex);
                         Console.WriteLine(ex.ToString());
                         return false;
@@ -966,9 +978,9 @@ namespace MissionPlanner.Utilities
                     {
                         //VR boards have no tone alarm
                         if (up.board_type == 1140)
-                            CustomMessageBox.Show("Upload complete! Please unplug and reconnect board.");
+                            CustomMessageBox.Show(UiText.Translate("Upload complete! Please unplug and reconnect board."));
                         else
-                            CustomMessageBox.Show("Upload complete!");
+                            CustomMessageBox.Show(UiText.Translate("Upload complete!"));
                     }
                     else
                     {
@@ -979,7 +991,7 @@ namespace MissionPlanner.Utilities
                 }
             }
 
-            updateProgress(0, "ERROR: No Response from board");
+            updateProgress(0, UiText.Translate("ERROR: No Response from board"));
             return false;
         }
 
@@ -993,7 +1005,7 @@ namespace MissionPlanner.Utilities
             Ping ping = new Ping();
             PingReply pingReply = pingParrotVehicle(ping);
 
-            updateProgress(0, "Trying to connect to " + vehicleName);
+            updateProgress(0, UiText.Format($"Trying to connect to {vehicleName}"));
 
             if (pingReply == null || pingReply.Status != IPStatus.Success)
             {
@@ -1001,7 +1013,7 @@ namespace MissionPlanner.Utilities
 
                 if (!ssidFound)
                 {
-                    CustomMessageBox.Show("Please connect to " + vehicleName + " Wifi now and after that press OK", vehicleName, MessageBoxButtons.OK);
+                    CustomMessageBox.Show(UiText.Translate("Please connect to ") + vehicleName + UiText.Translate(" Wifi now and after that press OK"), vehicleName, MessageBoxButtons.OK);
                     ssidFound = isParrotWifiConnected(vehicleName);
                     pingReply = pingParrotVehicle(ping);
                 }
@@ -1010,12 +1022,12 @@ namespace MissionPlanner.Utilities
                 {
                     if (!ssidFound)
                     {
-                        if (CustomMessageBox.Show("You don't seem connected to " + vehicleName + " Wifi. Please connect to it and press OK to try again", vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
+                        if (CustomMessageBox.Show(UiText.Translate("You don't seem connected to ") + vehicleName + UiText.Translate(" Wifi. Please connect to it and press OK to try again"), vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
                         {
                             return false;
                         }
                     }
-                    else if (CustomMessageBox.Show("You seem connected to " + vehicleName + " Wifi but it didn't answer our request. Do you want to try again?", vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
+                    else if (CustomMessageBox.Show(UiText.Translate("You seem connected to ") + vehicleName + UiText.Translate(" Wifi but it didn't answer our request. Do you want to try again?"), vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
                     {
                         return false;
                     }
@@ -1041,12 +1053,12 @@ namespace MissionPlanner.Utilities
                         ntimes = "two";
                     }
 
-                    CustomMessageBox.Show("Please press " + vehicleName + " Power button " + ntimes + " times", vehicleName, MessageBoxButtons.OK);
+                    CustomMessageBox.Show(UiText.Translate("Please press ") + vehicleName + UiText.Translate(" Power button ") + ntimes + UiText.Translate(" times"), vehicleName, MessageBoxButtons.OK);
                     response = adbClient.Connect(new DnsEndPoint("192.168.42.1", 9050));
 
                     while (!response.Contains("connected to 192.168.42.1:9050"))
                     {
-                        if (CustomMessageBox.Show("Couldn't contact " + vehicleName + ". Press the Power button " + ntimes + " times. Do you want to try to connect again?", vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
+                        if (CustomMessageBox.Show(UiText.Translate("Couldn't contact ") + vehicleName + UiText.Translate(". Press the Power button ") + ntimes + UiText.Translate(" times. Do you want to try to connect again?"), vehicleName, MessageBoxButtons.OKCancel) == (int)DialogResult.Cancel)
                         {
                             return false;
                         }
@@ -1064,9 +1076,9 @@ namespace MissionPlanner.Utilities
                     {
                         using (FileStream stream = File.OpenRead(filename))
                         {
-                            updateProgress(10, "Uploading software...");
+                            updateProgress(10, UiText.Translate("Uploading software..."));
                             service.Push(stream, "/data/ftp/internal_000/APM/" + (board == BoardDetect.boards.disco ? "apm-plane-disco" : "arducopter"), 777, DateTime.Now, CancellationToken.None);
-                            updateProgress(50, "Software uploaded");
+                            updateProgress(50, UiText.Translate("Software uploaded"));
                         }
 
                         if (board != BoardDetect.boards.disco)
@@ -1074,7 +1086,7 @@ namespace MissionPlanner.Utilities
                             using (MemoryStream stream = new MemoryStream())
                             using (StreamReader sr = new StreamReader(stream))
                             {
-                                updateProgress(60, "Looking for need to update init scripts...");
+                                updateProgress(60, UiText.Translate("Looking for need to update init scripts..."));
                                 service.Pull("/etc/init.d/rcS_mode_default", stream, CancellationToken.None);
 
                                 bool initChanged = false;
@@ -1172,7 +1184,7 @@ namespace MissionPlanner.Utilities
 
                                 if (startAPStat.FileMode == 0 || startAPStat.Time.CompareTo(startAPDate) < 0)
                                 {
-                                    updateProgress(70, "Uploading ArduPilot startup script...");
+                                    updateProgress(70, UiText.Translate("Uploading ArduPilot startup script..."));
                                     using (MemoryStream startScriptStream = new MemoryStream(sr.CurrentEncoding.GetBytes(startAPText)))
                                     {
                                         service.Push(startScriptStream, "/data/ftp/internal_000/APM/start_ardupilot.sh", 777, startAPDate, CancellationToken.None);
@@ -1196,7 +1208,7 @@ namespace MissionPlanner.Utilities
                                         // only backup init file if a backup doesn't exist
                                         adbClient.ExecuteRemoteCommand("mv -n /etc/init.d/rcS_mode_default /etc/init.d/rcS_mode_default.backup", device, consoleOut);
 
-                                        updateProgress(80, "Writing modified init script");
+                                        updateProgress(80, UiText.Translate("Writing modified init script"));
                                         stream.SetLength(0);
 
                                         using (StreamWriter sw = new StreamWriter(stream, sr.CurrentEncoding))
@@ -1212,25 +1224,25 @@ namespace MissionPlanner.Utilities
                                         }
                                     }
                                 }
-                                updateProgress(90, "Scripts updated");
+                                updateProgress(90, UiText.Translate("Scripts updated"));
                             }
                         }
                     }
                 }
                 finally
                 {
-                    updateProgress(100, "Rebooting...");
+                    updateProgress(100, UiText.Translate("Rebooting..."));
                     adbClient.ExecuteRemoteCommand("reboot.sh", device, consoleOut);
                 }
 
-                CustomMessageBox.Show("Firmware installed!");
-                updateProgress(-1, "Firmware installed");
+                CustomMessageBox.Show(UiText.Translate("Firmware installed!"));
+                updateProgress(-1, UiText.Translate("Firmware installed"));
             }
             catch (Exception e)
             {
                 log.Error(e);
                 Console.WriteLine("An error occurred: " + e.ToString());
-                updateProgress(-1, "ERROR: " + e.Message);
+                updateProgress(-1, UiText.Format($"ERROR: {e.Message}"));
                 return false;
             }
             finally
@@ -1307,7 +1319,7 @@ namespace MissionPlanner.Utilities
                 }
                 catch (MissingFieldException)
                 {
-                    CustomMessageBox.Show("Please update, your install is currupt", Strings.ERROR);
+                    CustomMessageBox.Show(UiText.Translate("Please update, your install is currupt"), Strings.ERROR);
                     return false;
                 }
             }
@@ -1342,7 +1354,7 @@ namespace MissionPlanner.Utilities
             }
             catch (SocketException)
             {
-                CustomMessageBox.Show(Strings.ErrorUploadingFirmware + " for SOLO", Strings.ERROR);
+                CustomMessageBox.Show(Strings.ErrorUploadingFirmware + UiText.Translate(" for SOLO"), Strings.ERROR);
                 return false;
             }
 
@@ -1373,7 +1385,7 @@ namespace MissionPlanner.Utilities
             {
                 if (FLASH.Length > 126976)
                 {
-                    CustomMessageBox.Show("Firmware is to big for a 1280, Please upgrade your hardware!!");
+                    CustomMessageBox.Show(UiText.Translate("Firmware is to big for a 1280, Please upgrade your hardware!!"));
                     return false;
                 }
                 //port = new ArduinoSTK();
@@ -1408,7 +1420,7 @@ namespace MissionPlanner.Utilities
                     {
                         if (port.IsOpen)
                             port.Close();
-                        throw new Exception("Upload failed. Lost sync. Try Arduino!!");
+                        throw new Exception(UiText.Translate("Upload failed. Lost sync. Try Arduino!!"));
                     }
 
                     port.Progress -= updateProgress;
@@ -1549,8 +1561,8 @@ namespace MissionPlanner.Utilities
 
                     if (checksumact != checksum)
                     {
-                        CustomMessageBox.Show("The hex file loaded is invalid, please try again.");
-                        throw new Exception("Checksum Failed - Invalid Hex");
+                        CustomMessageBox.Show(UiText.Translate("The hex file loaded is invalid, please try again."));
+                        throw new Exception(UiText.Translate("Checksum Failed - Invalid Hex"));
                     }
                 }
                 //Regex regex = new Regex(@"^:(..)(....)(..)(.*)(..)$"); // length - address - option - data - checksum
@@ -1558,8 +1570,8 @@ namespace MissionPlanner.Utilities
 
             if (!hitend)
             {
-                CustomMessageBox.Show("The hex file did no contain an end flag. aborting");
-                throw new Exception("No end flag in file");
+                CustomMessageBox.Show(UiText.Translate("The hex file did no contain an end flag. aborting"));
+                throw new Exception(UiText.Translate("No end flag in file"));
             }
 
             Array.Resize<byte>(ref FLASH, total);
