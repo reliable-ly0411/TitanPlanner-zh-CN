@@ -1,8 +1,8 @@
 # TitanPlanner-zh-CN 中文双版本
 
-基于 Titan-Dynamics/TitanPlanner，在保留原项目许可和署名的基础上维护简体中文体验、Windows 构建及自动上游同步。见 [COPYING.txt](COPYING.txt)、[上游说明](README.md)。
+默认分支 `zh-CN` 维护稳定版本。近期界面和汉化改进在[上游优先线](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)集成，选择安装包时请看发布页的版本、渠道和日期。 [分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引) · [Windows 发布规范](RELEASING.repository.zh-CN.md)
 
-[本分支说明和双上游提交差异](README.md) · [分支与标签索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)
+基于 Titan-Dynamics/TitanPlanner，在保留原项目许可和署名的基础上维护简体中文体验、Windows 构建及自动上游同步。见 [COPYING.txt](COPYING.txt)、[上游说明](README.md)。
 
 ## 选择界面语言
 
@@ -22,7 +22,7 @@
 
 两种格式均包含原版中文和“中文(简体)2”。当前打包约定为固定附件名 `TitanPlanner-zh-CN.msi` 和 `TitanPlanner-zh-CN.zip`，发布标题、不可变标签及包内构建信息用于区分版本与源码提交。历史附件曾使用带版本和提交的名称；校验时使用该次发布实际列出的文件名及 SHA-256，不能将不同发布的清单混用。
 
-应用内更新入口也指向本仓库，不再用上游二进制覆盖中文版本。自动发布仍需真实飞控、飞行、高 DPI 与完整功能验收；不能把通过单元测试等同于飞行验证。
+应用内更新指向本仓库的发布页。硬件、屏幕缩放和实机验证范围见各版发布说明。
 
 ## 中国区 30 米离线高程
 
@@ -33,7 +33,7 @@
 需要 Git、独立 .NET 8 SDK；Python 静态校验需要 Python 3.12。无需 Visual Studio IDE。
 
 ```powershell
-git clone https://github.com/reliable-ly0411/TitanPlanner-zh-CN.git
+git clone --branch zh-CN https://github.com/reliable-ly0411/TitanPlanner-zh-CN.git
 cd TitanPlanner-zh-CN
 git submodule update --init --recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/localization/build_windows.ps1
@@ -43,13 +43,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/localization/build_w
 
 VS Code 的简体中文包为 `MS-CEINTL.vscode-language-pack-zh-hans`，C# 扩展为 `ms-dotnettools.csharp`；VS Code 不提供 Visual Studio 的 WinForms 可视化设计器。
 
-## 上游同步记录
+## 历史同步记录
 
 2026-11-03 同步官方 `Titan-Dynamics/TitanPlanner` 的 `master` 至 `0b3fa903e793`，保留完整历史、中文双版本、SSH.NET 2026.0.0 及独立 Windows 构建和发布检查。桌面应用与 Linux 原生绘图库随上游升级至 SkiaSharp 3.119.4；共享兼容组件保留本仓 2.88.9 修补版本。此轮包含规划页地形剖面、视频面板、3D 地图、固件选择、飞行模式即时写入、POI 读写保护与参数安全提示，并补齐新增提示的增强中文。上游已用新地形剖面替代旧高程窗口，并移除 Altitude Angel 集成。源码同步不代表已发布新安装包；发布仍须通过对应验证。
 
 ## 测试与自动化
 
-详见 [AUTOMATION.zh-CN.md](AUTOMATION.zh-CN.md)。每日 03:17 UTC 同步上游源码并运行轻量检查；普通 push/PR 不触发完整编译或发布。只有新识别的上游正式 Release 才触发自动候选构建，手动原生构建与已验工件提升是独立入口。冲突或策略变化会停止同步，不应把同步失败直接称为 Windows 构建失败。
+定时同步由默认分支管理。两条镜像独立更新，常规开发线单独合并上游源码。详见[现行自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)。
 
 原生构建包括 Release/Debug、中文静态及运行测试、真实 Windows 控件、离线回归测试、依赖漏洞审计和 ZIP/MSI 校验。自动发布仍受不可变源码锚点与版本/说明映射门禁限制；通过轻量检查或构建均不等于已经发布。
 
@@ -75,10 +75,8 @@ python scripts/localization/verify_zh_hans.py
 
 原版资源基线：`26d0836e3854c2166dc0cbcacbbbb9813b890b2d`。本轮不改飞控控制算法。
 
-## 维护状态与反馈
+## 维护与反馈
 
-请按[分支与标签](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)区分稳定、开发、压缩整合和上游镜像。历史标签、构建记录和公开发行包分别保留。
+[分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引) · [现行自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md) · [提交问题](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues)
 
-- [PR #8：上游同步冲突修复](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/8) 跟踪同步候选及验证。以 PR 和对应精确提交的 Actions 结果为准；进入开发线、通过测试、推进稳定线与发布安装包是不同阶段。
-- 最新发布的源码不一定等于当前汉化分支。下载时以该次 Release 的构建提交为准，不把尚未发布的同步改进计入旧安装包。
-- 问题和建议请提交到 [Issues](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues)，并注明版本、复现步骤和相关截图。
+请附程序版本、发布标签、复现步骤和已遮盖敏感信息的截图。历史同步记录见[早期合并提案](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/8)。
