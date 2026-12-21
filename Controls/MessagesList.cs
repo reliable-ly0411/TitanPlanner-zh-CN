@@ -16,6 +16,8 @@ namespace MissionPlanner.Controls
         private ContextMenuStrip contextMenu;
         private readonly ToolTip messageTooltip = new ToolTip();
         private List<(DateTime time, string message, byte severity)> messages = new List<(DateTime, string, byte)>();
+        private const string MessageReferenceHint =
+            "无法核实固件版本或消息来源时，列表保留英文原文。\r\n离线模板仅供参考，未与当前设备匹配。";
         private const int SingleLineHeight = 26;
         private const int RowPadding = 4;
         private const int MessageTextLeft = 130;
@@ -84,7 +86,10 @@ namespace MissionPlanner.Controls
             this.contextMenu.Items.Add(new ToolStripSeparator());
             this.contextMenu.Items.Add(clearItem);
             if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
-                contextMenu.Items.Add("查询离线消息译文…", null, (s, e) => ShowMessageReference());
+            {
+                var reference = contextMenu.Items.Add("查询离线消息译文…", null, (s, e) => ShowMessageReference());
+                reference.ToolTipText = MessageReferenceHint;
+            }
 
             // scrollBar - add first so it docks on right
             this.scrollBar.Dock = DockStyle.Right;
@@ -263,8 +268,14 @@ namespace MissionPlanner.Controls
                 StartPosition = FormStartPosition.CenterParent, MinimizeBox = false })
             {
                 var entries = System.Xml.Linq.XElement.Load(data).Elements("message").ToArray();
-                var hint = new Label { Dock = DockStyle.Top, AutoSize = true,
-                    Text = "搜索固件、英文原句或中文译文。此处是源码模板，未与当前设备匹配。" };
+                var hint = new Label { Dock = DockStyle.Top,
+                    Text = "搜索固件、英文原句或中文译文。\r\n" + MessageReferenceHint };
+                void FitHint()
+                {
+                    hint.Height = hint.GetPreferredSize(new Size(Math.Max(1, dialog.ClientSize.Width), 0)).Height;
+                }
+                dialog.ClientSizeChanged += (s, e) => FitHint();
+                hint.FontChanged += (s, e) => FitHint();
                 var search = new TextBox { Dock = DockStyle.Top, AccessibleName = "搜索离线消息", TabIndex = 0 };
                 var results = new ListBox { Dock = DockStyle.Fill, HorizontalScrollbar = true, TabIndex = 1,
                     DisplayMember = "Title" };
@@ -290,6 +301,7 @@ namespace MissionPlanner.Controls
                 };
                 search.TextChanged += (s, e) => RefreshResults();
                 dialog.Controls.AddRange(new Control[] { results, detail, search, hint });
+                FitHint();
                 RefreshResults();
                 dialog.ShowDialog(FindForm());
             }
