@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$BinaryDirectory = $PSScriptRoot,
+    [string]$BinaryDirectory,
     [string]$OfflinePackDirectory = ''
 )
 
@@ -8,6 +8,10 @@ $ErrorActionPreference = 'Stop'
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT -or
     -not [Environment]::Is64BitOperatingSystem) {
     throw '此薄件需要 64 位 Windows。'
+}
+# Windows PowerShell 5.1 may bind an empty script root in a parameter default.
+if (-not $PSBoundParameters.ContainsKey('BinaryDirectory')) {
+    $BinaryDirectory = [IO.Path]::GetDirectoryName($MyInvocation.MyCommand.Path)
 }
 $source = (Resolve-Path -LiteralPath $BinaryDirectory).ProviderPath
 $resources = 'WindowsSpeechProbe.resources.dll'
