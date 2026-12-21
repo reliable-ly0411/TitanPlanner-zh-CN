@@ -17,11 +17,12 @@ namespace MissionPlanner.Utilities
         internal const string OfflineXiaoxiaoVoiceLabel = "Microsoft Xiaoxiao (offline pack)";
         private const string OfflineXiaoxiaoFolder = "zh-CN-XiaoxiaoNeural";
         private const long MaximumOfflineWaveBytes = 32 * 1024 * 1024;
-        private readonly object windowsSpeechLock = new object();
+        // Only prompt bookkeeping belongs under this lock. SAPI may wait for SpeakCompleted.
+        private readonly object promptLock = new object();
         private readonly HashSet<Prompt> pendingSpeech = new HashSet<Prompt>();
         private Prompt previewPrompt;
         private bool watchCompletion;
-        private string[] chineseVoices;
+        private ChineseVoice[] chineseVoices;
         private bool hasMainlandChineseVoice;
 
         internal static bool EnhancedSpeechLanguage =>
@@ -79,23 +80,40 @@ namespace MissionPlanner.Utilities
             return bytes.Length == length ? Encoding.ASCII.GetString(bytes) : null;
         }
 
-        internal string[] RefreshChineseVoiceNames()
+        internal sealed class ChineseVoice
         {
-            lock (windowsSpeechLock)
+            internal string Name { get; }
+            private readonly string culture;
+
+            internal ChineseVoice(VoiceInfo voice)
             {
-                if (_speechwindows == null) return Array.Empty<string>();
+                Name = voice.Name;
+                culture = voice.Culture.Name;
+            }
+
+            public override string ToString() => Name + " (" + culture + ")";
+        }
+
+        internal string[] RefreshChineseVoiceNames() => RefreshChineseVoices().Select(v => v.Name).ToArray();
+
+        internal ChineseVoice[] RefreshChineseVoices()
+        {
+            lock (engineGate)
+            {
+                if (_speechwindows == null) return Array.Empty<ChineseVoice>();
                 try
                 {
                     var installed = _speechwindows.GetInstalledVoices().Where(v => v.Enabled).ToArray();
                     hasMainlandChineseVoice = installed.Any(v => v.VoiceInfo.Culture?.Name == "zh-CN");
                     chineseVoices = installed.Where(v => IsMicrosoftChineseVoice(v.VoiceInfo))
-                        .Select(v => v.VoiceInfo.Name).Distinct(StringComparer.Ordinal)
-                        .OrderBy(name => name, StringComparer.Ordinal).ToArray();
+                        .Select(v => v.VoiceInfo).GroupBy(v => v.Name, StringComparer.Ordinal)
+                        .OrderBy(group => group.Key, StringComparer.Ordinal)
+                        .Select(group => new ChineseVoice(group.First())).ToArray();
                 }
                 catch (Exception ex)
                 {
                     log.Warn("TTS: could not enumerate installed voices", ex);
-                    chineseVoices = Array.Empty<string>();
+                    chineseVoices = Array.Empty<ChineseVoice>();
                     hasMainlandChineseVoice = false;
                 }
                 return chineseVoices;
@@ -114,7 +132,39 @@ namespace MissionPlanner.Utilities
 
         private bool HasVoicePreview()
         {
-            lock (windowsSpeechLock) return previewPrompt != null;
+            lock (promptLock) return previewPrompt != null;
+        }
+
+        internal void SelectChineseVoice(string name)
+        {
+            lock (engineGate)
+            {
+                if (Settings.Instance[ChineseVoiceSetting] == name) return;
+                Settings.Instance[ChineseVoiceSetting] = name;
+                CancelVoicePreview();
+            }
+        }
+
+        private void CancelVoicePreview()
+        {
+            Prompt interrupted;
+            lock (promptLock)
+            {
+                interrupted = previewPrompt;
+                previewPrompt = null;
+            }
+            if (interrupted == null) return;
+            try { _speechwindows?.SpeakAsyncCancel(interrupted); }
+            catch (Exception ex) { log.Warn("TTS: could not cancel voice preview", ex); }
+        }
+
+        private void ClearWindowsPrompts()
+        {
+            lock (promptLock)
+            {
+                previewPrompt = null;
+                pendingSpeech.Clear();
+            }
         }
 
         internal bool TryPreviewChineseVoice()
@@ -125,27 +175,24 @@ namespace MissionPlanner.Utilities
 
         private bool QueueWindowsSpeech(string text, bool preview, string caption = null)
         {
-            lock (windowsSpeechLock)
+            lock (engineGate)
             {
                 // The master switch can be turned off and the queue cancelled while a caller waits for this lock.
                 if (_speechwindows == null || !speechEnable) return false;
                 try
                 {
-                    if (preview && (!EnhancedSpeechLanguage || previewPrompt != null || pendingSpeech.Count != 0 ||
-                                    _speechwindows.State != SynthesizerState.Ready))
-                        return false;
+                    if (preview)
+                    {
+                        lock (promptLock)
+                            if (previewPrompt != null || pendingSpeech.Count != 0) return false;
+                        if (!EnhancedSpeechLanguage || _speechwindows.State != SynthesizerState.Ready) return false;
+                    }
                     if (!watchCompletion)
                     {
                         _speechwindows.SpeakCompleted += WindowsSpeechCompleted;
                         watchCompletion = true;
                     }
-                    if (!preview && previewPrompt != null)
-                    {
-                        var interrupted = previewPrompt;
-                        previewPrompt = null;
-                        try { _speechwindows.SpeakAsyncCancel(interrupted); }
-                        catch (Exception ex) { log.Warn("TTS: could not cancel voice preview", ex); }
-                    }
+                    if (!preview) CancelVoicePreview();
 
                     bool enhanced = EnhancedSpeechLanguage;
                     string selected = enhanced ? Settings.Instance[ChineseVoiceSetting] : null;
@@ -154,8 +201,8 @@ namespace MissionPlanner.Utilities
                          (caption != null && caption != text && TryQueueOfflineXiaoxiao(caption, preview))))
                         return true;
                     if (enhanced && chineseVoices == null)
-                        RefreshChineseVoiceNames();
-                    if (!string.IsNullOrEmpty(selected) && chineseVoices.Contains(selected, StringComparer.Ordinal))
+                        RefreshChineseVoices();
+                    if (!string.IsNullOrEmpty(selected) && chineseVoices.Any(v => v.Name == selected))
                     {
                         try
                         {
@@ -222,8 +269,11 @@ namespace MissionPlanner.Utilities
 
         private void QueueWindowsPrompt(Prompt prompt, bool preview)
         {
-            if (preview) previewPrompt = prompt;
-            else pendingSpeech.Add(prompt);
+            lock (promptLock)
+            {
+                if (preview) previewPrompt = prompt;
+                else pendingSpeech.Add(prompt);
+            }
             try
             {
                 _speechwindows.SpeakAsync(prompt);
@@ -237,13 +287,18 @@ namespace MissionPlanner.Utilities
 
         private void WindowsSpeechCompleted(object sender, SpeakCompletedEventArgs args)
         {
-            lock (windowsSpeechLock) ForgetWindowsPrompt(args.Prompt);
+            ForgetWindowsPrompt(args.Prompt);
+            if (!args.Cancelled && args.Error != null)
+                log.Warn("TTS: speech synthesis failed", args.Error);
         }
 
         private void ForgetWindowsPrompt(Prompt prompt)
         {
-            if (ReferenceEquals(previewPrompt, prompt)) previewPrompt = null;
-            pendingSpeech.Remove(prompt);
+            lock (promptLock)
+            {
+                if (ReferenceEquals(previewPrompt, prompt)) previewPrompt = null;
+                pendingSpeech.Remove(prompt);
+            }
         }
     }
 }
