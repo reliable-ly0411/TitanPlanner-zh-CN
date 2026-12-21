@@ -16,8 +16,9 @@ namespace MissionPlanner.Controls
         private ContextMenuStrip contextMenu;
         private readonly ToolTip messageTooltip = new ToolTip();
         private List<(DateTime time, string message, byte severity)> messages = new List<(DateTime, string, byte)>();
-        private const string MessageReferenceHint =
-            "无法核实固件版本或消息来源时，列表保留英文原文。\r\n离线模板仅供参考，未与当前设备匹配。";
+        private static string MessageReferenceHint =>
+            UiText.Translate("If the firmware version or message source cannot be verified, the list keeps the original English text.") + "\r\n" +
+            UiText.Translate("Offline templates are for reference only and have not been matched to the current device.");
         private const int SingleLineHeight = 26;
         private const int RowPadding = 4;
         private const int MessageTextLeft = 130;
@@ -87,7 +88,8 @@ namespace MissionPlanner.Controls
             this.contextMenu.Items.Add(clearItem);
             if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
             {
-                var reference = contextMenu.Items.Add("查询离线消息译文…", null, (s, e) => ShowMessageReference());
+                var reference = contextMenu.Items.Add(UiText.Translate("Look up offline message translations…"),
+                    null, (s, e) => ShowMessageReference());
                 reference.ToolTipText = MessageReferenceHint;
             }
 
@@ -264,19 +266,22 @@ namespace MissionPlanner.Controls
         {
             // A manual lookup has no receiver, cannot prove a firmware identity and never queues speech.
             using (var data = typeof(MessagesList).Assembly.GetManifestResourceStream("MissionPlanner.MessageReference.xml"))
-            using (var dialog = new Form { Text = "离线消息译文", Width = 820, Height = 600,
+            using (var dialog = new Form { Text = UiText.Translate("Offline message translations"),
+                Width = 820, Height = 600,
                 StartPosition = FormStartPosition.CenterParent, MinimizeBox = false })
             {
                 var entries = System.Xml.Linq.XElement.Load(data).Elements("message").ToArray();
                 var hint = new Label { Dock = DockStyle.Top,
-                    Text = "搜索固件、英文原句或中文译文。\r\n" + MessageReferenceHint };
+                    Text = UiText.Translate("Search by firmware, original English text, or Chinese translation.") +
+                        "\r\n" + MessageReferenceHint };
                 void FitHint()
                 {
                     hint.Height = hint.GetPreferredSize(new Size(Math.Max(1, dialog.ClientSize.Width), 0)).Height;
                 }
                 dialog.ClientSizeChanged += (s, e) => FitHint();
                 hint.FontChanged += (s, e) => FitHint();
-                var search = new TextBox { Dock = DockStyle.Top, AccessibleName = "搜索离线消息", TabIndex = 0 };
+                var search = new TextBox { Dock = DockStyle.Top,
+                    AccessibleName = UiText.Translate("Search offline messages"), TabIndex = 0 };
                 var results = new ListBox { Dock = DockStyle.Fill, HorizontalScrollbar = true, TabIndex = 1,
                     DisplayMember = "Title" };
                 var detail = new RichTextBox { Dock = DockStyle.Bottom, Height = 195, TabIndex = 2,
@@ -293,7 +298,8 @@ namespace MissionPlanner.Controls
                     var term = search.Text.Trim();
                     filtered = items.Where(x => x.Detail.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
                     results.DataSource = filtered;
-                    if (filtered.Length == 0) detail.Text = "没有匹配的消息模板。";
+                    if (filtered.Length == 0)
+                        detail.Text = UiText.Translate("No matching message templates.");
                 }
                 results.SelectedIndexChanged += (s, e) => {
                     if (results.SelectedIndex >= 0 && results.SelectedIndex < filtered.Length)

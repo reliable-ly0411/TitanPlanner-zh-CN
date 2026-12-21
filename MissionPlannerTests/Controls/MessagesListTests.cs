@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Linq;
@@ -24,6 +25,40 @@ namespace MissionPlanner.Controls.Tests
             source.Add((Start.AddMilliseconds(i), "msg " + i, 6));
             while (source.Count > 1000)
                 source.RemoveAt(0);
+        }
+
+        [TestMethod]
+        public void OfflineMessageLookupOnlyAppearsInEnhancedChinese()
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                foreach (var language in new[] { "zh-CN", "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                    using (var list = new MessagesList())
+                    {
+                        var menu = list.Controls["containerPanel"].ContextMenuStrip;
+                        var lookup = menu.Items.Cast<ToolStripItem>().SingleOrDefault(item =>
+                            item.Text == "查询离线消息译文…" || item.Text == "Look up offline message translations…");
+                        if (language != "zh-CN")
+                        {
+                            Assert.IsNull(lookup, language);
+                            continue;
+                        }
+
+                        Assert.IsNotNull(lookup);
+                        Assert.AreEqual("查询离线消息译文…", lookup.Text);
+                        Assert.IsTrue(menu.ShowItemToolTips);
+                        Assert.AreEqual("无法核实固件版本或消息来源时，列表保留英文原文。\r\n" +
+                            "离线模板仅供参考，未与当前设备匹配。", lookup.ToolTipText);
+                    }
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
         }
 
         [TestMethod]
