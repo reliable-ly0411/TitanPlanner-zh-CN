@@ -444,6 +444,42 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return group;
         }
 
+#if !LIB
+        private Control CreateDesktopAppearanceGroup()
+        {
+            var group = CreateGroupBox("Window icon and startup image");
+            group.Name = "desktopAppearanceGroup";
+            group.Controls.Add(new ConfigAppearance(embedded: true));
+            return group;
+        }
+
+        private sealed class ToolbarBrandGroupBox : GroupBox
+        {
+            private readonly ConfigToolbarBrand brand = new ConfigToolbarBrand();
+
+            public ToolbarBrandGroupBox()
+            {
+                Name = "toolbarBrandGroup";
+                Tag = ThemeManager.StandardGroupBoxTheme;
+                AutoSize = true;
+                AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                Padding = new Padding(10);
+                Margin = new Padding(5);
+                Controls.Add(brand);
+            }
+
+            public override Size GetPreferredSize(Size proposedSize)
+            {
+                var size = base.GetPreferredSize(proposedSize);
+                var content = DisplayRectangle;
+                // The column width is pinned before measuring the group. Include any wrapped rows.
+                var brandSize = brand.GetPreferredSize(new Size(Math.Max(1, content.Width), 0));
+                size.Height = content.Top + brandSize.Height + Padding.Bottom;
+                return size;
+            }
+        }
+#endif
+
         // the profile's box in a flat frame as tall as the buttons (a ComboBox is as tall as its font), made once and
         // kept as the page is laid out again (BuildLayout)
         private FlatComboFrame _profileFrame;
@@ -2305,8 +2341,8 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 // Set - open file dialog
                 var ofd = new OpenFileDialog();
-                ofd.Filter = "Image Files (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
-                ofd.Title = "Select Custom Aircraft Icon";
+                ofd.Filter = UiText.Translate("Image Files") + " (*.png;*.jpg;*.jpeg;*.bmp)|*.png;*.jpg;*.jpeg;*.bmp";
+                ofd.Title = UiText.Translate("Select Custom Aircraft Icon");
 
                 if (ofd.ShowDialog(MainV2.instance) == DialogResult.OK)
                 {
@@ -2334,12 +2370,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 else
                 {
-                    BUT_customicon.Text = "Set";
+                    BUT_customicon.Text = UiText.Translate("Set");
                 }
             }
             catch
             {
-                BUT_customicon.Text = "Set";
+                BUT_customicon.Text = UiText.Translate("Set");
             }
         }
 

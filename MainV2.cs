@@ -1193,6 +1193,15 @@ namespace MissionPlanner
                 this.Icon = ThemeManager.FormIcon;
             }
 
+#if !LIB
+            MenuArduPilot.Click -= MenuArduPilot_Click;
+            var brandLinks = BrandLogoLinks.ConfigureUserBrand(MainMenu, MenuArduPilot, OpenBrandUrl,
+                () => Settings.Instance[TopBarBrand.SettingsKey], Settings.GetUserDataDirectory, toolStripConnectionControl, MenuConnect);
+            brandLinks.MouseLeave += (sender, args) =>
+            {
+                if (autoHideToolStripMenuItem.Checked) MainMenu_MouseLeave(sender, args);
+            };
+#else
             var logoImage = ThemeManager.IsDarkTheme
                 ? Properties.Resources.TD_MP
                 : Properties.Resources.TD_MP_light;
@@ -1201,6 +1210,7 @@ namespace MissionPlanner
             // as tall as the bar, as the screens' buttons are, so its highlight fills it top to bottom
             MenuArduPilot.Height = MainMenu.DisplayRectangle.Height;
             MainMenu.SizeChanged += (s, e) => MenuArduPilot.Height = MainMenu.DisplayRectangle.Height;
+#endif
 
             Application.DoEvents();
 
@@ -5505,6 +5515,9 @@ namespace MissionPlanner
         {
             foreach (ToolStripItem item in MainMenu.Items)
             {
+#if !LIB
+                if (BrandLogoLinks.PreserveSurface(item)) continue;
+#endif
                 if (selected == item)
                 {
                     item.BackColor = ThemeManager.ControlBGColor;
@@ -5554,13 +5567,18 @@ namespace MissionPlanner
 
         private void MenuArduPilot_Click(object sender, EventArgs e)
         {
+            OpenBrandUrl("https://ardupilot.org");
+        }
+
+        private void OpenBrandUrl(string url)
+        {
             try
             {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://titandynamics.aero") { UseShellExecute = true });
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
             }
             catch
             {
-                CustomMessageBox.Show("Failed to open url");
+                CustomMessageBox.Show(UiText.Translate("Failed to open url"));
             }
         }
 

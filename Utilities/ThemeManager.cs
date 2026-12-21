@@ -226,6 +226,10 @@ namespace MissionPlanner.Utilities
         {
             get
             {
+#if !LIB
+                var custom = DesktopAppearance.WindowIcon;
+                if (custom != null) return custom;
+#endif
                 var source = Program.IconFile as Bitmap;
                 if (source == null)
                     return null;
@@ -241,7 +245,9 @@ namespace MissionPlanner.Utilities
                     }
                     finally
                     {
-                        DestroyIcon(handle);
+                        // Mono/libgdiplus handles are not Win32 HICONs.
+                        if (Environment.OSVersion.Platform == PlatformID.Win32NT)
+                            DestroyIcon(handle);
                     }
 
                     _formIconSource = source;
@@ -1142,6 +1148,13 @@ mc:Ignorable=""d""
                 }
             }
         }
+        // A group can use custom sizing without opting out of the normal group-box colors.
+        internal static readonly object StandardGroupBoxTheme = new object();
+
+        private static bool UsesGroupBoxTheme(Control control)
+            => control is GroupBox && (control.GetType() == typeof(GroupBox) ||
+                ReferenceEquals(control.Tag, StandardGroupBoxTheme));
+
         private static void ApplyCustomTheme(Control temp, int level)
         {
             if (level == 0)
@@ -1160,7 +1173,7 @@ mc:Ignorable=""d""
                         ctl.ForeColor = TextColor;
                     }
                 }
-                else if (ctl.GetType() == typeof(GroupBox))
+                else if (UsesGroupBoxTheme(ctl))
                 {
                     ctl.BackColor = BGColor;
                     ctl.ForeColor = TextColor;
@@ -1508,7 +1521,7 @@ mc:Ignorable=""d""
                         ctl.ForeColor = TextColor;
                     }
                 }
-                else if (ctl.GetType() == typeof(GroupBox))
+                else if (UsesGroupBoxTheme(ctl))
                 {
                     ctl.BackColor = BGColor;
                     ctl.ForeColor = TextColor;
