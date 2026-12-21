@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Tracing;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -5427,8 +5428,76 @@ internal static class Program
         }
     }
 
+    private sealed class LoadListener : EventListener
+    {
+        internal readonly List<string> Failures = new List<string>();
+
+        protected override void OnEventSourceCreated(EventSource source)
+        {
+            if (source.Name == "MissionPlanner-ParameterDescriptions")
+                EnableEvents(source, EventLevel.Warning);
+        }
+
+        protected override void OnEventWritten(EventWrittenEventArgs entry)
+        {
+            Failures.Add(entry.EventId + "/" + string.Join("/", entry.Payload));
+        }
+    }
+
+    private static async Task CheckLoadDiagnostics()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "private-display-test-" + Guid.NewGuid().ToString("N"));
+        var context = Context("Plane", "4.6.0");
+        var sample = Bytes("<paramfile><vehicles><parameters name='ArduPlane'>" +
+            "<param name='DISPLAY_TEST' documentation='Sample text'/></parameters></vehicles></paramfile>");
+        var now = DateTime.UtcNow;
+        Func<Uri, CancellationToken, Task<byte[]>> valid = (uri, token) => Task.FromResult(sample);
+        using (var listener = new LoadListener())
+        try
+        {
+            var store = new ParameterDescriptionStore(directory, null, valid, () => now);
+            Check((await store.LoadAsync(context)).Origin == "network" &&
+                (await store.LoadAsync(context)).Origin == "cache" && listener.Failures.Count == 0,
+                "successful fetch and fresh cache do not emit warnings");
+
+            now = now.AddDays(8);
+            var offline = new ParameterDescriptionStore(directory, null, (uri, token) =>
+                uri == context.SourceUri ? Task.FromException<byte[]>(new HttpRequestException(directory + uri.AbsoluteUri))
+                    : Task.FromResult(Bytes("<broken>")), () => now);
+            var cached = await offline.LoadAsync(context);
+            Check(cached?.Origin == "cache; refresh unavailable" && cached.Find("DISPLAY_TEST").English == "Sample text",
+                "failed refresh still returns the validated stale cache");
+
+            var pointer = Path.Combine(directory, context.Family, context.Version, "current.txt");
+            File.WriteAllText(pointer, "private-invalid-pointer");
+            var canceled = new ParameterDescriptionStore(directory, null, (uri, token) =>
+                Task.FromException<byte[]>(new OperationCanceledException(directory)));
+            Check(await canceled.LoadAsync(context) == null, "invalid cache is rejected when refresh is canceled");
+            var unwritable = new ParameterDescriptionStore(pointer, null, valid);
+            Check((await unwritable.LoadAsync(context)).Find("DISPLAY_TEST").English == "Sample text",
+                "cache write failure still returns the valid response");
+            Check(listener.Failures.SequenceEqual(new[] {
+                "1/refresh/http", "1/refresh/xml", "1/cache-read/invalid-data",
+                "1/refresh/canceled", "1/refresh/canceled", "1/cache-write/io"
+            }), "warnings contain only the fixed operation and failure categories");
+        }
+        finally
+        {
+            if (Directory.Exists(directory)) Directory.Delete(directory, true);
+        }
+    }
+
     private static async Task MainAsync(string[] args)
     {
+        if (args.Length == 0 || (args.Length == 1 && args[0] == "--parameter-load-diagnostics"))
+        {
+            await CheckLoadDiagnostics();
+            if (args.Length != 0)
+            {
+                Console.WriteLine("Parameter load diagnostics: " + assertions + " assertions passed.");
+                return;
+            }
+        }
         if (args.Length == 1 && args[0] == "--parameter-reference-boundaries")
         {
             var store = new ParameterDescriptionStore("unused", Resource("official"));
