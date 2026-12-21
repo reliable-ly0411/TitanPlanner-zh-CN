@@ -5011,25 +5011,43 @@ internal static class Program
         Check(legacy?.Present("SENS_BARO_QNH", true)?.Units == "hPa" && legacy.Key.StartsWith("v1.8.2/"),
             "legacy wire identity can read a shared set without using the modern matcher");
 
-        XElement bundled;
+        // Read only the fixtures needed to reconstruct a schema 2 set, not the entire catalog DOM.
+        XElement alias = null, storedSet = null;
+        var definitions = new Dictionary<string, XElement>(StringComparer.Ordinal);
         using (var stream = typeof(Px4ParameterDescriptionCatalog).Assembly.GetManifestResourceStream(
             "MissionPlanner.Utilities.ParameterDescriptions.px4.xml"))
         using (var gzip = new System.IO.Compression.GZipStream(stream, System.IO.Compression.CompressionMode.Decompress))
+        using (var reader = ParameterDescriptionSnapshot.OpenXmlReader(gzip, 35 * 1024 * 1024))
         {
-            bundled = XDocument.Load(gzip).Root;
+            while (reader.Read())
+            {
+                if (reader.NodeType != System.Xml.XmlNodeType.Element) continue;
+                if (reader.Name == "release" && reader.GetAttribute("tag") == "v1.16.2" &&
+                    reader.GetAttribute("target") == "cubepilot_cubeorangeplus_default")
+                {
+                    Check(alias == null, "the selected release has one identity");
+                    using (var part = reader.ReadSubtree()) alias = XElement.Load(part);
+                }
+                else if (reader.Name == "record")
+                {
+                    using (var part = reader.ReadSubtree())
+                    {
+                        var definition = XElement.Load(part);
+                        definitions.Add((string)definition.Attribute("id"), definition.Element("param"));
+                    }
+                }
+                else if (reader.Name == "parameterSet" && reader.GetAttribute("id") == (string)alias?.Attribute("parametersRef"))
+                {
+                    Check(storedSet == null, "the selected set has one definition");
+                    using (var part = reader.ReadSubtree()) storedSet = XElement.Load(part);
+                }
+            }
         }
-        var alias = bundled.Elements("release").Single(release =>
-            (string)release.Attribute("tag") == "v1.16.2" &&
-            (string)release.Attribute("target") == "cubepilot_cubeorangeplus_default");
-        var reference = (string)alias.Attribute("parametersRef");
-        var storedSet = bundled.Element("parameterSets").Elements("parameterSet").Single(set => (string)set.Attribute("id") == reference);
-        var definitions = bundled.Elements("parameterRecords").Elements("record")
-            .ToDictionary(definition => (string)definition.Attribute("id"), definition => definition.Element("param"));
-        // Reconstruct a v2 set to keep the original whole-set validation coverage.
+        Check(alias != null && storedSet != null, "the embedded release resolves a set");
         var records = new XElement(storedSet.Name, storedSet.Attributes(),
-            storedSet.Elements("param").Select(slot => slot.Attribute("recordRef") == null
-                ? slot : definitions[(string)slot.Attribute("recordRef")]));
-        var v2 = new XElement(bundled.Name, new XAttribute("schemaVersion", "2"), alias,
+            storedSet.Elements().Select(slot => slot.Name == "r" ? definitions[slot.Value.Split(':')[0]] :
+                slot.Attribute("recordRef") == null ? slot : definitions[(string)slot.Attribute("recordRef")]));
+        var v2 = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "2"), alias,
             new XElement("parameterSets", records));
         var compatible = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(v2.ToString(SaveOptions.DisableFormatting)));
         var oldRelease = compatible.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, 0xa6c32c73u);
@@ -5043,7 +5061,7 @@ internal static class Program
             new XElement("parameterSets", damaged)
         })
         {
-            var document = new XElement(bundled.Name, alias, pool);
+            var document = new XElement("px4ParameterDescriptions", alias, pool);
             var altered = new Px4ParameterDescriptionCatalog(Encoding.UTF8.GetBytes(document.ToString(SaveOptions.DisableFormatting)));
             Check(altered.Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, 0xa6c32c73u) == null,
                 "missing, duplicate or modified shared records fall back to original help");
@@ -5086,10 +5104,10 @@ internal static class Program
 
         var definition = Definition(recordId, contentId, original);
 
-        Px4ParameterDescriptionCatalog.Release ReadRecordPool(XElement[] slots, XElement[] definitions, string setId)
+        Px4ParameterDescriptionCatalog.Release ReadRecordPool(XElement[] slots, XElement[] definitions, string setId, bool compact = false)
         {
             var release = new XElement(identity);
-            var root = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", shortReferences ? "4" : "3"), release,
+            var root = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", compact ? "5" : shortReferences ? "4" : "3"), release,
                 new XElement("parameterRecords", definitions));
             if (setId == null) release.Add(slots);
             else
@@ -5164,6 +5182,24 @@ internal static class Program
 
         if (shortReferences)
         {
+            var token = new XElement("r", "0:SAMPLE");
+            var compactSlots = new[] { token, other };
+            var compact = ReadRecordPool(compactSlots, good, originalSetId, true);
+            Check(compact?.Present("SAMPLE", true)?.Description == "First line.\nSecond line.\n\n中文说明：\n中文说明。" &&
+                compact.Present("ANOTHER", false)?.Options == "0: Off\n1: On", "schema 5 preserves shared and inline text");
+            foreach (var malformed in new[] {
+                new XElement("r", "00:SAMPLE"), new XElement("r", "0:sample"), new XElement("r", "0:SAMPLE "),
+                new XElement("r", "1:SAMPLE"), new XElement("r", "0"), new XElement("r", "0:", new XElement("name", "SAMPLE")),
+                new XElement("r", new XAttribute("extra", "0"), "0:SAMPLE"), new XElement("r", new XCData("0:SAMPLE")),
+                recordRef })
+                Check(ReadRecordPool(new[] { malformed, other }, good, originalSetId, true) == null,
+                    "compact references require only the exact canonical ID and original name");
+            Check(ReadRecordPool(compactSlots, new[] { definition, definition }, originalSetId, true) == null &&
+                ReadRecordPool(compactSlots, new[] { Definition("0", HashRecords(other), original) }, originalSetId, true) == null &&
+                ReadRecordPool(new[] { other, token }, good, originalSetId, true) == null &&
+                ReadRecordPool(new[] { token, token }, good, HashRecords(original, original), true) == null,
+                "schema 5 rejects duplicate definitions, corrupt hashes, reordered sets and duplicate keys");
+
             var inlineRelease = new XElement(identity);
             inlineRelease.Add(original, other);
             var v1 = new XElement("px4ParameterDescriptions", new XAttribute("schemaVersion", "1"), inlineRelease);
@@ -5178,6 +5214,17 @@ internal static class Program
                 "schema 4 XML at the existing 24 Mi character limit is accepted");
             Rejects(() => new Px4ParameterDescriptionCatalog(PadXml(document, limit + 1 - document.Length - 7)),
                 "schema 4 XML above the existing 24 Mi character limit is rejected");
+            var compactDocument = Bytes("<px4ParameterDescriptions schemaVersion='5'><parameterRecords/>" +
+                "<parameterSets></parameterSets></px4ParameterDescriptions>");
+            Check(new Px4ParameterDescriptionCatalog(PadXml(compactDocument, limit - compactDocument.Length - 7))
+                .Identify(version, build, 0x2dae, 0x1058, 0x1058, uri, crc) == null,
+                "standalone schema 5 at 24 Mi characters is accepted");
+            Rejects(() => new Px4ParameterDescriptionCatalog(PadXml(compactDocument, limit + 1 - compactDocument.Length - 7)),
+                "standalone schema 5 cannot use the bundled character budget");
+            Rejects(() => new Px4ParameterDescriptionCatalog(Bytes("<!DOCTYPE px4ParameterDescriptions>" +
+                Encoding.UTF8.GetString(compactDocument))), "schema 5 rejects DTDs");
+            Rejects(() => new Px4ParameterDescriptionCatalog(Bytes(Encoding.UTF8.GetString(compactDocument) + "<extra/>")),
+                "schema 5 consumes trailing content");
         }
     }
 
