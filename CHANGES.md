@@ -1,5 +1,7 @@
 ## Desktop display and offline browsing
 
+- Ground station settings lay out shortcut descriptions and checkbox groups in batches. On Mono, the groups fit the viewport and the last shortcut stays reachable after resizing.
+- Message translations follow the source list and the individual row through playback. Ambiguous entries keep the original text. The offline lookup explains when translations are shown.
 - Enhanced Simplified Chinese shows shortcut descriptions alongside the original English. Missing translations fall back to the original text without filling the UI cache.
 - Windows lists Chinese voices with their language and region. Selecting another voice stops the preview and leaves queued announcements intact.
 - The offline PX4 reference shares repeated records and builds lookup indexes on demand. The catalog tool can expand the compact file for review.
