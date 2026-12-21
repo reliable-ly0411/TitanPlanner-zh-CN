@@ -19,3 +19,9 @@
 - 组合句使用带占位符的完整模板，保留数值格式及变量，不对用户输入或协议数据做字符串替换。
 - 原版 `zh-Hans` 不改；词典和生成器维护增强 `zh-CN` 资源。
 - 验收需覆盖语言切换、最小窗口、常用缩放比例及动态创建界面。静态资源检查不能证明全部界面已经翻译。
+
+## 快捷键帮助
+
+设置页用 `localization/zh-Hans/code-translations.json` 中的 `Shortcut heading: ` 查标题和适用页面，用 `Shortcut help: ` 查说明。前缀后接英文原文，包括原有大小写和标点。中文2在标题中用斜线分隔中英文，在说明中分行显示。其他语言或缺少词条时显示原文。按键组合沿用 `KeysText`，显示文本不参与快捷键匹配。
+
+改词条后运行 `python3 scripts/localization/build_ui_catalog.py` 生成资源，再运行 `python3 scripts/localization/verify_zh_hans.py` 和 `dotnet run --project MissionPlannerTests/Localization/Localization.csproj`。隔离布局测试见 [重复打开设置页](../MissionPlannerTests/ShortcutLayout/README.md) 和 [窄窗口](../MissionPlannerTests/ShortcutStockWidth/README.md)。两个测试用 Mono 的 System.Web.Extensions 从词库读取样例，实际卫星资源由本地化测试逐条核对。

@@ -24,9 +24,11 @@ def main():
         begin = planner.index(start)
         return planner[begin:planner.index(end, begin)]
 
-    # The production builder, bilingual dictionary and layout helpers remain verbatim.
-    planner_helpers = between('        private static void PrepareLayoutControls', '        private FlowLayoutPanel CreateWrapFlow')
-    shortcuts = between('        private static readonly Dictionary<string, string> ShortcutHelpChinese', '        private Control CreateSpeechAndAudioGroup')
+    # Extract the original inline dictionary too when testing a pre-migration source.
+    planner_helpers = between('        private GroupBox CreateGroupBox', '        private FlowLayoutPanel CreateWrapFlow')
+    legacy = '        private static readonly Dictionary<string, string> ShortcutHelpChinese'
+    shortcuts = between(legacy if legacy in planner else '        private static string ShortcutHelpText(',
+                        '        private Control CreateSpeechAndAudioGroup')
     with tempfile.TemporaryDirectory(prefix='titan-shortcut-stock-width-') as temp:
         tmp = Path(temp)
         extracted = tmp / 'PlannerExcerpt.cs'
@@ -36,8 +38,9 @@ def main():
                              encoding='utf-8')
         exe = tmp / 'StockWidthChecks.exe'
         subprocess.run([args.mcs, '-nologo', '-langversion:latest', '-r:System.Drawing', '-r:System.Windows.Forms',
+                        '-r:System.Web.Extensions', str(ROOT / 'MissionPlannerTests/ShortcutLayout/ShortcutCatalog.cs.txt'),
                         '-out:' + str(exe), str(extracted), str(Path(__file__).with_name('Fixture.cs.txt'))], check=True)
-        subprocess.run([args.mono, str(exe), args.language], check=True)
+        subprocess.run([args.mono, str(exe), args.language], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

@@ -16,10 +16,44 @@ internal static class Program
             throw new Exception($"Expected [{expected}], got [{actual}]");
     }
 
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    private static WeakReference TranslateUnknown()
+    {
+        var source = "Unlisted UI text " + Guid.NewGuid();
+        Equal(source, UiText.Translate(source));
+        return new WeakReference(source);
+    }
+
+    private static void CheckUiText()
+    {
+        foreach (var language in new[] { "en-US", "zh-Hans", "zh-CN", "zh-TW", "zh-CN" })
+        {
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+            Equal(null, UiText.Translate(null));
+            Equal("", UiText.Translate(""));
+            Equal(null, UiText.Format(null));
+            Equal(language == "zh-CN" ? "复制" : "Copy", UiText.Translate("Copy"));
+            var unknown = TranslateUnknown();
+            GC.Collect();
+            if (unknown.IsAlive)
+                throw new Exception("UiText retained an unknown string in " + language);
+        }
+
+        System.Threading.Tasks.Parallel.For(0, 2048, i =>
+        {
+            var enhanced = i % 2 == 0;
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(enhanced ? "zh-CN" : "zh-Hans");
+            string source = "Unlisted label " + i;
+            if (UiText.Translate(source) != source || UiText.Translate("Copied") != (enhanced ? "已复制" : "Copied"))
+                throw new Exception("Concurrent translation mixed UI cultures or changed an unknown label");
+        });
+    }
+
     private static void Main()
     {
         // UI 文化与数值文化必须分开；翻译不能改变参数值或协议格式。
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        CheckUiText();
         foreach (var language in new[] { "zh-CN" })
         {
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);

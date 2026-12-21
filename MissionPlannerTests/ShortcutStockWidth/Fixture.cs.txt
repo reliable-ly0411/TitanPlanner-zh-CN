@@ -4,10 +4,6 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace MissionPlanner.Utilities
-{
-    public static class UiText { public static string Translate(string source) => source; }
-}
 internal sealed class KeyboardShortcuts
 {
     public static KeyboardShortcuts[] All;
@@ -30,9 +26,9 @@ partial class StockWidthChecks
         {
             string language = args[0];
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-            KeyboardShortcuts.All = ShortcutHelpChinese.Keys.Skip(9).Select((description, index) => new KeyboardShortcuts
+            KeyboardShortcuts.All = MissionPlanner.Utilities.UiText.Descriptions.Select((description, index) => new KeyboardShortcuts
             {
-                Scope = index < 12 ? "Everywhere" : "FLY screen",
+                Scope = index < 12 ? "Everywhere" : index < 24 ? "PLAN screen" : "Unlisted scope",
                 KeysText = index % 4 == 0 ? "Ctrl-Shift-O, Alt-P" : "Ctrl-G",
                 Description = description
             }).ToArray();
@@ -49,6 +45,10 @@ partial class StockWidthChecks
                     ? "预览本地计划的二维与三维视图" + Environment.NewLine + planPreview
                     : planPreview;
                 Check(descriptions.Any(label => label.Text == expectedPreview), "Missing local plan preview help");
+                string planHeading = language == "zh-CN" ? "航线规划页 / PLAN screen" : "PLAN screen";
+                var labels = table.Controls.OfType<Label>();
+                Check(labels.Any(label => label.Text == planHeading), "Shortcut-specific heading missing");
+                Check(labels.Any(label => label.Text == "Unlisted scope"), "Missing translation leaked a lookup key");
                 int previous = -1;
                 foreach (int width in new[] { 1125, 667, 450, 667, 1125 })
                 {

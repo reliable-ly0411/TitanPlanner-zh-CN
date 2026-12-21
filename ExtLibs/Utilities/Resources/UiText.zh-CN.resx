@@ -42255,6 +42255,206 @@ gps_point：跟踪单个地面点</value>
     <value>短时失效保护已解除</value>
     <comment>"Short Failsafe Cleared"</comment>
   </data>
+  <data name="4d47fac94a4d82d913b9f4d282d1b8dbc844ebbda2292a49766927cf598a7d79" xml:space="preserve">
+    <value>全局</value>
+    <comment>"Shortcut heading: Everywhere"</comment>
+  </data>
+  <data name="32cc31df3427b971e73927a6255418c197ffa305c55a1f4dc4feccc3a3e2f74b" xml:space="preserve">
+    <value>飞行数据页</value>
+    <comment>"Shortcut heading: FLY screen"</comment>
+  </data>
+  <data name="be488a27b2e33a2306d9a270633950cac4484b04b1c899d877ad3a3d8bbfcaf8" xml:space="preserve">
+    <value>固件安装页</value>
+    <comment>"Shortcut heading: Install Firmware"</comment>
+  </data>
+  <data name="75b72b7d3f9109b56fa73a16ee00a976fddd4dfb8fbc141c6b67116c3fa1ca98" xml:space="preserve">
+    <value>键盘快捷键</value>
+    <comment>"Shortcut heading: Keyboard Shortcuts"</comment>
+  </data>
+  <data name="caa734d59b4427c37b35a9f735a07349e1c940d3244b9fbd906ea3b254ed2d1c" xml:space="preserve">
+    <value>日志浏览器</value>
+    <comment>"Shortcut heading: Log Browser"</comment>
+  </data>
+  <data name="2a34485e1b249ffd521b5fd4b41f67dddb761f34c6119ba64718e54e58f5a39e" xml:space="preserve">
+    <value>航线规划页</value>
+    <comment>"Shortcut heading: PLAN screen"</comment>
+  </data>
+  <data name="5417f4a7442a0a6ff080c728ffc92506b4c31a343365f12f3eff17391e850fee" xml:space="preserve">
+    <value>参数页</value>
+    <comment>"Shortcut heading: Parameter pages"</comment>
+  </data>
+  <data name="55fdd2e7c15d3b06ae73e2517e7d9a2ac5cd06fe304a0a6ff894033e3e9cf70d" xml:space="preserve">
+    <value>仿真页</value>
+    <comment>"Shortcut heading: SIMULATION screen"</comment>
+  </data>
+  <data name="e89f7ccb93f070b15efdc7a568d4ffc7e714ea66685d538143fbb230be8368ec" xml:space="preserve">
+    <value>测绘（网格）</value>
+    <comment>"Shortcut heading: Survey (Grid)"</comment>
+  </data>
+  <data name="e0cca62ba43370089916205dfdc49a9a12bffb18a425431a833e812fbac950aa" xml:space="preserve">
+    <value>读取相机信息并启动视频流</value>
+    <comment>"Shortcut help: Ask the camera for its information and start its video stream"</comment>
+  </data>
+  <data name="0f8791514da7c0b3af32d45298766f4f9b4d5afddc9bc23bc5802afe8c1c7f71" xml:space="preserve">
+    <value>取消动态布点</value>
+    <comment>"Shortcut help: Cancel dynamic waypoint placement"</comment>
+  </data>
+  <data name="c1545e7639a0cd54e1954ff97ad9471e57cdaf4d0de344651f0032c52d6582fc" xml:space="preserve">
+    <value>连接或断开</value>
+    <comment>"Shortcut help: Connect or disconnect"</comment>
+  </data>
+  <data name="0af66b413a1b789707b3c92ef4bc09415745d83ec7e3cc68df4fa35c52515d2b" xml:space="preserve">
+    <value>重新读取参数并刷新页面</value>
+    <comment>"Shortcut help: Download the parameters again and reload the screen"</comment>
+  </data>
+  <data name="4d189268d98072917a92b7da0c7a829005a9fcd0115536f76b273e3948711dcc" xml:space="preserve">
+    <value>跳转到指定行</value>
+    <comment>"Shortcut help: Go to a line"</comment>
+  </data>
+  <data name="98586738178e399897738e661a88e183e55f205fc05f37cecb2811824c572333" xml:space="preserve">
+    <value>让飞控将参数写入存储</value>
+    <comment>"Shortcut help: Have the autopilot save its parameters to storage"</comment>
+  </data>
+  <data name="4703fac0d533ae981af384e2c8b5ddc153e0079d88ccab0c28007ecc8e1f7e2d" xml:space="preserve">
+    <value>安装 PX4 固件</value>
+    <comment>"Shortcut help: Install the PX4 firmware"</comment>
+  </data>
+  <data name="8707bbcf47417c0f0159cb0941f9956e3cfc160cfee4444500c6ae7c1b18c366" xml:space="preserve">
+    <value>列出最新开发版固件</value>
+    <comment>"Shortcut help: List the development (latest) firmware"</comment>
+  </data>
+  <data name="2ebee1e9cb33765cac1e38b8a1c65ac0aa1b72b1e42716bd8535c76327ac8997" xml:space="preserve">
+    <value>打开任务文件</value>
+    <comment>"Shortcut help: Load a mission file"</comment>
+  </data>
+  <data name="8ea15196718190f50d0a10948de6d3b108b69b2908b2ecfaa5782a180df5b84e" xml:space="preserve">
+    <value>打开测绘网格</value>
+    <comment>"Shortcut help: Load a survey grid"</comment>
+  </data>
+  <data name="dbe804855e269064ffa52c9283200723e4c1be36b796949a01817122989bf1c8" xml:space="preserve">
+    <value>打开配置／调试页</value>
+    <comment>"Shortcut help: Open the CONFIG screen"</comment>
+  </data>
+  <data name="f40e600e85e28d6941b3640968eb77491e3c4ab43384ed2382e0d4dda58e5703" xml:space="preserve">
+    <value>打开开发运维工具</value>
+    <comment>"Shortcut help: Open the DevOps tools"</comment>
+  </data>
+  <data name="39e6d67607a243026817ab1586be3bd1f04cd1fc2846a1823389773a88a86c0e" xml:space="preserve">
+    <value>打开飞行数据页</value>
+    <comment>"Shortcut help: Open the FLY screen"</comment>
+  </data>
+  <data name="5bc3e1b0c066812268f9edcc262966e473f331bbbfb3a7d3d51a54e9ceb26c2e" xml:space="preserve">
+    <value>打开 Long Range Hooligans 仪表板</value>
+    <comment>"Shortcut help: Open the Long Range Hooligans dashboard"</comment>
+  </data>
+  <data name="151d6b46129e9287e81cc5463951cd1dcf83983444b9223857e614a639348882" xml:space="preserve">
+    <value>打开航线规划页</value>
+    <comment>"Shortcut help: Open the PLAN screen"</comment>
+  </data>
+  <data name="b1f2338154cc6578050e93e34987d750e6ae2f3f21d054f0337f96563651953a" xml:space="preserve">
+    <value>打开工具窗口</value>
+    <comment>"Shortcut help: Open the Tools window"</comment>
+  </data>
+  <data name="e3ee8cfbe477423db8089bb67ed5b8fa7498b2486d0fc8bc99e59561c52cd2de" xml:space="preserve">
+    <value>连接但不下载参数</value>
+    <comment>"Shortcut help: Open the connection without downloading the parameters"</comment>
+  </data>
+  <data name="0d6d53009c36e491afda079bafcbf6e085d71585bc5902e26bbdb2456fd48eb1" xml:space="preserve">
+    <value>打开游戏杆设置</value>
+    <comment>"Shortcut help: Open the joystick setup"</comment>
+  </data>
+  <data name="e31b4f65e88ca2e99f79d36bc9136cd874ba67a3ecabc8d992ad9bcec1b1b555" xml:space="preserve">
+    <value>打开地图缓存</value>
+    <comment>"Shortcut help: Open the map cache"</comment>
+  </data>
+  <data name="4755a4d67a62f4ee55856158ce2dd59aab0ebb66c62da8dd49af41f289cf7187" xml:space="preserve">
+    <value>打开插件管理器</value>
+    <comment>"Shortcut help: Open the plugin manager"</comment>
+  </data>
+  <data name="890e4c2c72c4ee0837ea1b39a529c31fce41298ae5a1fb3f9ec44e0ee87dc8de" xml:space="preserve">
+    <value>打开地图叠加层设置</value>
+    <comment>"Shortcut help: Open the propagation settings"</comment>
+  </data>
+  <data name="06874954847d50b64eac353545f48924ebe0852792c2c6f590a0cbb5592961c0" xml:space="preserve">
+    <value>打开频谱图</value>
+    <comment>"Shortcut help: Open the spectrogram"</comment>
+  </data>
+  <data name="5394166c396c89da5de6dab19b01867afd8735189702ef9bdf6d182316976855" xml:space="preserve">
+    <value>打开对应序号的标签页（0 对应第十项）</value>
+    <comment>"Shortcut help: Open the tab at that place along the tabs (0 for the tenth)"</comment>
+  </data>
+  <data name="f936b7d54e3c6bc468de0a5fb44d28b02945d9083ee935a94e17c8997fbd4374" xml:space="preserve">
+    <value>播放或暂停当前日志</value>
+    <comment>"Shortcut help: Play or pause the log being played back"</comment>
+  </data>
+  <data name="4dcc3af19718e27ff4e5e124194b708c004f45cc92ab868d670ec4f557465815" xml:space="preserve">
+    <value>预览本地计划的二维与三维视图</value>
+    <comment>"Shortcut help: Preview the local plan in 2D and 3D"</comment>
+  </data>
+  <data name="b993281eb067280041cefe0005ff18bc72fc272b986c158687ad4316b6fc96ce" xml:space="preserve">
+    <value>从飞行器读取任务</value>
+    <comment>"Shortcut help: Read the mission from the vehicle"</comment>
+  </data>
+  <data name="3574a9a36f04a905decdb9f4913d86691dff7d1840b15c97db05b7913bfe2fbc" xml:space="preserve">
+    <value>重启飞控</value>
+    <comment>"Shortcut help: Reboot the autopilot"</comment>
+  </data>
+  <data name="fcc83667dfe007aee91fcd9d4e2b0b5d86f992c82ab52657432446e95d8736e9" xml:space="preserve">
+    <value>将任务保存为文件</value>
+    <comment>"Shortcut help: Save the mission to a file"</comment>
+  </data>
+  <data name="bed57b90977a4a247f103fc3d49e3e21e78e441cb4c1a7ec709849bf5bc1576e" xml:space="preserve">
+    <value>保存测绘网格</value>
+    <comment>"Shortcut help: Save the survey grid"</comment>
+  </data>
+  <data name="cda7f8f757c1a5a50300a2df6e203fd09fc703791fc7e5ef915952a7e0ed9530" xml:space="preserve">
+    <value>打开 NMEA 输出设置窗口</value>
+    <comment>"Shortcut help: Send the vehicle's position out as NMEA"</comment>
+  </data>
+  <data name="ce5e59382dbb240efba6f726020224bec0c66be5f30d1fb4b306cce14a9b8cbe" xml:space="preserve">
+    <value>显示或隐藏视频上的抬头显示（视频页的 HUD 叠加）</value>
+    <comment>"Shortcut help: Show or hide the HUD over the video (the Video tab's HUD Overlay)"</comment>
+  </data>
+  <data name="8c7f9dedc4414800d9f76d20f7b7cda12d7c97bb9ace218db78d1c08085ecfc0" xml:space="preserve">
+    <value>减慢日志回放</value>
+    <comment>"Shortcut help: Slow the log playback down"</comment>
+  </data>
+  <data name="0c6ac0dbe20d0590dbda0556fa116e1531e0917734f6144e522669fcb000000a" xml:space="preserve">
+    <value>加快日志回放</value>
+    <comment>"Shortcut help: Speed the log playback up"</comment>
+  </data>
+  <data name="c39a295a3390f87c02c042c1b1fb1d0a05184310571c610bbd79bfd952a734e1" xml:space="preserve">
+    <value>启动相互独立的多旋翼编队仿真</value>
+    <comment>"Shortcut help: Start a swarm of separate simulated copters"</comment>
+  </data>
+  <data name="8ac1f6e3889c672a6819642fccb395b92468eab389ed2e6b5a31054f13f48df0" xml:space="preserve">
+    <value>启动逐一跟随前机的编队仿真</value>
+    <comment>"Shortcut help: Start a swarm of simulated vehicles, each following the one before"</comment>
+  </data>
+  <data name="31f6499f0e4d99520e2648d94d2fa8fd6b86086c3803ad7fde30d67018dfe4e5" xml:space="preserve">
+    <value>在第一人称与跟随视角之间切换 3D 地图</value>
+    <comment>"Shortcut help: Swap the 3D map between FPV and the chase view"</comment>
+  </data>
+  <data name="16b3920f3fd7ba7059d7fffb6ca0d8713f150f23a5de6edc4595e147eff1f1c7" xml:space="preserve">
+    <value>切换地图 GDI 绘制</value>
+    <comment>"Shortcut help: Switch the maps' GDI drawing on or off"</comment>
+  </data>
+  <data name="1c6aefd6d25ec602221551e0e3739252a080b24d6aba9235294dfe5a89cd16dd" xml:space="preserve">
+    <value>撤销上一次规划更改</value>
+    <comment>"Shortcut help: Undo the last change to the plan"</comment>
+  </data>
+  <data name="17969e4fe258e2c52f64360c827538354e64d4780de2b480ed937cc59f3f4d27" xml:space="preserve">
+    <value>写入更改过的参数</value>
+    <comment>"Shortcut help: Write the changed parameters"</comment>
+  </data>
+  <data name="5d450212a949660adc6c15fca722bdfa2f9afa44211d75a0e1fa7dcbe0c8d018" xml:space="preserve">
+    <value>将任务写入飞行器</value>
+    <comment>"Shortcut help: Write the mission to the vehicle"</comment>
+  </data>
+  <data name="01f7416f182ab298994607b87839f0d95ebf8a484f501150dd67c3e4903f1047" xml:space="preserve">
+    <value>快速写入任务到飞行器</value>
+    <comment>"Shortcut help: Write the mission to the vehicle, fast"</comment>
+  </data>
   <data name="46e978d0c19397c7d0318f6440950c15e046f5841a0feb03c35fdc68e1dfc68a" xml:space="preserve">
     <value>快捷键</value>
     <comment>"Shortcuts"</comment>
