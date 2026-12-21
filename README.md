@@ -17,8 +17,8 @@
 <details>
 <summary>本分支更新</summary>
 
-- 补充 DroneCAN、MAVLink 镜像和日志工具的中文提示。
-- 改进 PX4 参数中文搜索与消息回放，保留原始参数键和消息原文。
+- 增强简中的键盘快捷键帮助同时显示中文和英文。Windows 中文音色标出语言区域，切换音色会停止当前试听。
+- 离线参数说明改用紧凑目录，按需建立查找索引，保留原始参数键和说明来源。
 
 [查看提交](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/commits/integration/upstream-first/) · [分支说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
 

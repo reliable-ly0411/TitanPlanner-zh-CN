@@ -1,19 +1,11 @@
-## 上游优先版 · Windows 开发预发布
+## 本版变化
 
-适用于 64 位 Windows。选择 MSI 安装，或将 ZIP 完整解压后运行 `MissionPlanner.exe`。在设置中选择「中文(简体)2」并重启以启用增强汉化。普通简中继续使用原版语言资源。
+与 [12 月 20 日的上游优先版](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-d1497f649331) 使用相同的 [TitanPlanner 源码基线 `77adcfd54`](https://github.com/Titan-Dynamics/TitanPlanner/commit/77adcfd54ff309d42f6acf8c66ccc6d20751811f)。
 
-### 这次更新了什么
-
-- 跟进 [TitanPlanner 源码 `77adcfd54`](https://github.com/Titan-Dynamics/TitanPlanner/commit/77adcfd54ff309d42f6acf8c66ccc6d20751811f)，纳入自 1.3.9810.11050 以来的 221 个上游提交。模拟页调整机型卡和集群按钮的换行，保留原图及悬停效果。
-- 初始设置里，DroneCAN 的接口名称、差分定位端口和速率说明更清楚。工具窗补齐 MAVLink 镜像、移动基站、NMEA 输出和警报管理器的选项及提示。列出警报字段时保留原键名。
-- 日志匿名化工具在找不到坐标字段时显示中文原因。发电机面板恢复在新标签布局中的显示，按收到的状态显示中文。顶栏品牌预设已包含 PX4。
-- 参数页可用中文搜索更多 PX4 参数，日志回放扩充了中文消息和语音。参数说明、消息和语音仍有版本、来源或上下文不足的情况，按原有规则回退。详见 [#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21)、[#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)、[#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)。
-
-### 版本和验证范围
-
-[12 月 20 日的开发预发布](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-d1497f649331) 恢复原程序编号 `1.3.83` 和原标签格式。历史误编号 `1.4.0` 已由该版替代。窗口标题沿用上游程序集编号，MSI 使用独立的升级排序号。请按标签中的提交前缀和附件校验值识别本次构建。
-
-该版在 Windows 10 离线检查了 ZIP 与 MSI 内的程序。实体触屏、特定显示设备、真实外设识别和回包仍待设备验收。设置页长时间性能测试另见 [#190](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/190)。下方保留上游原发行说明，平台和安装渠道以本仓 Windows 附件为准。
+- 在增强简中的「地面站设置」里，键盘快捷键帮助同时显示中文和英文。缺少译文时保留原文，空文本不再触发翻译查询。[#11](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/11)
+- Windows 中文音色名称后标出语言区域。切换音色会停止当前试听，已排队的播报保留原音色。旧设置仍按音色名称读取。[#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)
+- PX4 离线参数说明按需建立索引，保留原始键、说明和来源。仓库中的单份压缩资源从 97.02 MiB 减至 6.49 MiB。直接读取旧版审计 XML 的工具可先运行 `python scripts/localization/build_parameter_catalog.py --expand-px4-audit audit.xml`。[#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21) · [#356](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/356)
+- MSI 根据源码提交和安装器版本生成产品标识，同一源码的不同安装器版本可分别识别。升级系列标识保持不变。[#345](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)
 
 # 上游发行说明
 

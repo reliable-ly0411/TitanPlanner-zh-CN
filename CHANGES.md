@@ -1,5 +1,9 @@
 ## Desktop display and offline browsing
 
+- Enhanced Simplified Chinese shows shortcut descriptions alongside the original English. Missing translations fall back to the original text without filling the UI cache.
+- Windows lists Chinese voices with their language and region. Selecting another voice stops the preview and leaves queued announcements intact.
+- The offline PX4 reference shares repeated records and builds lookup indexes on demand. The catalog tool can expand the compact file for review.
+
 - Parameter details link to offline references with the same key. Additional Lua and PX4 descriptions are searchable in Chinese.
 - ArduPilot log replay can annotate earlier startup messages once the firmware is identified. Chinese speech now covers more recorded Copter and Plane warnings.
 
