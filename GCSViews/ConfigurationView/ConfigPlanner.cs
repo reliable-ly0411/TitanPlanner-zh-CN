@@ -65,6 +65,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 FlightTracking.ShowSummary = CHK_flightSummary.Checked;
 
             InitializeComponent();
+            AddCustomSpeechTemplateHelp(CHK_speechcustom);
             CMB_distunits.Format += FormatUnit;
             CMB_speedunits.Format += FormatUnit;
             CMB_altunits.Format += FormatUnit;
@@ -710,6 +711,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             return group;
         }
 
+        private static void AddCustomSpeechTemplateHelp(CheckBox control)
+        {
+            if (!string.Equals(CultureInfo.CurrentUICulture.Name, "zh-CN", StringComparison.Ordinal))
+                return;
+            var tip = new ToolTip();
+            tip.SetToolTip(control, UiText.Translate(
+                "Template variables: {wpn} waypoint, {alt} altitude, {gsp} ground speed. Keep the braces and variable names unchanged."));
+            control.Disposed += (sender, args) => tip.Dispose();
+        }
+
         private Control CreateSpeechAndAudioGroup()
         {
             var group = CreateGroupBox(label95.Text);
@@ -737,7 +748,16 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             table.Controls.Add(label8, 0, 3);
             table.SetColumnSpan(label8, 2);
 
-            table.Controls.Add(BUT_Vario, 0, 4);
+            int audioRow = 4;
+#if !LIB
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT &&
+                Type.GetType("Mono.Runtime") == null && Speech.EnhancedSpeechLanguage)
+            {
+                AddChineseVoiceSettings(group, table, audioRow);
+                audioRow += 2;
+            }
+#endif
+            table.Controls.Add(BUT_Vario, 0, audioRow);
             table.SetColumnSpan(BUT_Vario, 2);
 
             group.Controls.Add(table);
@@ -1058,6 +1078,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             SetCheckboxFromConfig("speecharmenabled", CHK_speecharmdisarm);
             SetCheckboxFromConfig("speechlowspeedenabled", CHK_speechlowspeed);
             SetCheckboxFromConfig("speechadsbenabled", CHK_speechadsb);
+#if !LIB
+            RefreshChineseVoiceSettings();
+#endif
             SetCheckboxFromConfig("beta_updates", CHK_beta);
             SetCheckboxFromConfig("password_protect", CHK_Password);
             SetCheckboxFromConfig("norcreceiver", chk_norcreceiver);
@@ -1295,6 +1318,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void CHK_enablespeech_CheckedChanged(object sender, EventArgs e)
         {
             MainV2.speechEnable = CHK_enablespeech.Checked;
+#if !LIB
+            if (voicePreview != null)
+                voicePreview.Enabled = CHK_enablespeech.Checked && MainV2.speechEngine is Speech;
+#endif
             Settings.Instance["speechenable"] = CHK_enablespeech.Checked.ToString();
             if (MainV2.speechEngine != null)
                 MainV2.speechEngine.SpeakAsyncCancelAll();
@@ -1402,11 +1429,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Heading to Waypoint {wpn}";
+                var speechstring = UiText.Translate("Heading to Waypoint {wpn}");
                 if (Settings.Instance["speechwaypoint"] != null)
                     speechstring = Settings.Instance["speechwaypoint"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechwaypoint"] = speechstring;
             }
@@ -1420,14 +1447,19 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Mode changed to {mode}";
+                var speechstring = SpeechWording.Default("Mode changed to {mode}");
                 if (Settings.Instance["speechmode"] != null)
                     speechstring = Settings.Instance["speechmode"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechmode"] = speechstring;
             }
+        }
+
+        private static string PeriodicSpeechEditorDefault(string saved)
+        {
+            return saved ?? SpeechWording.Default("Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ");
         }
 
         private void CHK_speechcustom_CheckedChanged(object sender, EventArgs e)
@@ -1438,11 +1470,9 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Heading to Waypoint {wpn}, altitude is {alt}, Ground speed is {gsp} ";
-                if (Settings.Instance["speechcustom"] != null)
-                    speechstring = Settings.Instance["speechcustom"].ToString();
+                var speechstring = PeriodicSpeechEditorDefault(Settings.Instance["speechcustom"]);
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechcustom"] = speechstring;
             }
@@ -1459,7 +1489,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Error: getting param list");
+                CustomMessageBox.Show(UiText.Translate("Error: getting param list"));
             }
 
 
@@ -1478,11 +1508,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "WARNING, Battery at {batv} Volt, {batp} percent";
+                var speechstring = SpeechWording.Default("WARNING, Battery at {batv} Volt, {batp} percent");
                 if (Settings.Instance["speechbattery"] != null)
                     speechstring = Settings.Instance["speechbattery"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechbattery"] = speechstring;
 
@@ -1490,7 +1520,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatteryvolt"] != null)
                     speechstring = Settings.Instance["speechbatteryvolt"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What Voltage do you want to warn at?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Battery Level"), UiText.Translate("What Voltage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatteryvolt"] = speechstring;
 
@@ -1498,7 +1528,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatterypercent"] != null)
                     speechstring = Settings.Instance["speechbatterypercent"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What percentage do you want to warn at?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Battery Level"), UiText.Translate("What percentage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatterypercent"] = speechstring;
             }
@@ -1635,11 +1665,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "WARNING, low altitude {alt}";
+                var speechstring = SpeechWording.Default("WARNING, low altitude {alt}");
                 if (Settings.Instance["speechalt"] != null)
                     speechstring = Settings.Instance["speechalt"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Notification", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Notification"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechalt"] = speechstring;
 
@@ -1647,7 +1677,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechaltheight"] != null)
                     speechstring = Settings.Instance["speechaltheight"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Min Alt", "What altitude do you want to warn at? (relative to home)",
+                    InputBox.Show(UiText.Translate("Min Alt"), UiText.Translate("What altitude do you want to warn at? (relative to home)"),
                         ref speechstring))
                     return;
                 Settings.Instance["speechaltheight"] = (double.Parse(speechstring) / CurrentState.multiplieralt).ToString();
@@ -1925,17 +1955,17 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Armed";
+                var speechstring = UiText.Translate("Armed");
                 if (Settings.Instance["speecharm"] != null)
                     speechstring = Settings.Instance["speecharm"];
-                if (DialogResult.Cancel == InputBox.Show("Arm", "What do you want it to say?", ref speechstring))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Arm"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speecharm"] = speechstring;
 
-                speechstring = "Disarmed";
+                speechstring = UiText.Translate("Disarmed");
                 if (Settings.Instance["speechdisarm"] != null)
                     speechstring = Settings.Instance["speechdisarm"];
-                if (DialogResult.Cancel == InputBox.Show("Disarmed", "What do you want it to say?", ref speechstring))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Disarmed"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechdisarm"] = speechstring;
             }
@@ -2002,11 +2032,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (((CheckBox)sender).Checked)
             {
-                var speechstring = "Low Ground Speed {gsp}";
+                var speechstring = SpeechWording.Default("Low Ground Speed {gsp}");
                 if (Settings.Instance["speechlowgroundspeed"] != null)
                     speechstring = Settings.Instance["speechlowgroundspeed"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Ground Speed", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(UiText.Translate("Ground Speed"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowgroundspeed"] = speechstring;
 
@@ -2014,14 +2044,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechlowgroundspeedtrigger"] != null)
                     speechstring = Settings.Instance["speechlowgroundspeedtrigger"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("speed trigger", "What speed do you want to warn at (m/s)?", ref speechstring))
+                    InputBox.Show(UiText.Translate("speed trigger"), UiText.Translate("What speed do you want to warn at (m/s)?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowgroundspeedtrigger"] = speechstring;
 
-                speechstring = "Low Air Speed {asp}";
+                speechstring = SpeechWording.Default("Low Air Speed {asp}");
                 if (Settings.Instance["speechlowairspeed"] != null)
                     speechstring = Settings.Instance["speechlowairspeed"];
-                if (DialogResult.Cancel == InputBox.Show("Air Speed", "What do you want it to say?", ref speechstring))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Air Speed"), UiText.Translate("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowairspeed"] = speechstring;
 
@@ -2029,7 +2059,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechlowairspeedtrigger"] != null)
                     speechstring = Settings.Instance["speechlowairspeedtrigger"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("speed trigger", "What speed do you want to warn at (m/s)?", ref speechstring))
+                    InputBox.Show(UiText.Translate("speed trigger"), UiText.Translate("What speed do you want to warn at (m/s)?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowairspeedtrigger"] = speechstring;
             }

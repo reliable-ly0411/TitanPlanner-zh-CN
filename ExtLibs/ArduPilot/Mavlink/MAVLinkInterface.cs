@@ -5852,36 +5852,68 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
             if (logdata.StartsWith("Tuning:") || logdata.StartsWith("PreArm:") || logdata.StartsWith("Arm:"))
                 printit = true;
 
-            if (printit)
+            bool selectedSpeechSource = sysid == sysidcurrent &&
+                (compid == compidcurrent || (compidcurrent != 1 && compid == 1));
+            if (!printit) return;
+
+            FirmwareSpeechAlert speechAlert = null;
+            // Keep the replay gap visible, but never read a tail without its first chunk.
+            if (suppressSpeech)
+                speechAlert = new FirmwareSpeechAlert(null, suppress: true);
+            else if (enhancedChineseSpeech && selectedSpeechSource)
             {
-                // high severity msg publish to current selected mav
-                if (sysid == sysidcurrent && compid != compidcurrent)
+                var voiceSuffix = reviewedSuffix;
+                if (voiceSuffix == null && displayOnlySuffix != null && displayPrimary && sourcePacket != null)
                 {
-                    MAVlist[sysid, compidcurrent].cs.messageHigh = compid + " : " + logdata;
-                    MAVlist[sysid, compidcurrent].cs.messageHighSeverity = mavsev;
+                    var linkSpeech = speechProofGeneration.TranslateReviewedLinkSpeech(sysid, sev, logdata);
+                    if (linkSpeech != null)
+                        voiceSuffix = VerifiedSuffix(linkSpeech);
                 }
-
-                MAVlist[sysid, compid].cs.messageHigh = logdata;
-                MAVlist[sysid, compid].cs.messageHighSeverity = mavsev;
-
-                if (Speech != null &&
-                    Speech.IsReady &&
-                    Settings.Instance["speechenable"] != null &&
-                    Settings.Instance["speechenable"].ToString() == "True")
+                if (voiceSuffix == null && verifiedCompleteMessage && displayPrimary && sourcePacket != null)
                 {
-                    if (speechenabled && !logdata.StartsWith("PreArm:")) // Suppress audible PreArm messages
-                        Speech.SpeakAsync(logdata);
+                    var healthSpeech = voiceDisplay?.TranslatePx4HealthSpeech(messages, sourceText, logdata, replayLiteral);
+                    if (healthSpeech != null)
+                        voiceSuffix = VerifiedSuffix(healthSpeech);
                 }
+                if (voiceSuffix == null && replayLiteral)
+                    voiceSuffix = speechProofGeneration.ReplayDiagnosticSpeech(sysid, sev, logdata, sourceText.text);
+                speechAlert = new FirmwareSpeechAlert(() =>
+                {
+                    if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech ||
+                        !ReferenceEquals(messages, hudState.messages) ||
+                        !ReferenceEquals(displayGeneration, Volatile.Read(ref messageDisplay)) ||
+                        (fromLogPlayback && !ReferenceEquals(playbackDisplay,
+                            Volatile.Read(ref playbackStatusTextDisplay)))) return null;
+                    if (displayPrimary && sourcePacket != null)
+                    {
+                        var displayTranslation = voiceDisplay?.VoiceSuffix(messages, row);
+                        if (!string.IsNullOrEmpty(displayTranslation)) return displayTranslation;
+                    }
+                    return sysid == sysidcurrent ? voiceSuffix?.Invoke() : null;
+                });
             }
-        }
 
-        /// <summary>
-        /// show what did arrive of any chunked STATUSTEXT that is still missing chunks after the timeout
-        /// </summary>
-        private void ProcessExpiredStatusText()
-        {
-            foreach (var late in statustextAssembler.TakeExpired())
-                ProcessStatusText(late.sysid, late.compid, late.severity, late.text);
+            if (sysid == sysidcurrent && compid != compidcurrent)
+            {
+                MAVlist[sysid, compidcurrent].cs.SetFirmwareHudText(compid + " : " + logdata, reviewedSuffix, speechAlert);
+                MAVlist[sysid, compidcurrent].cs.messageHighSeverity = mavsev;
+            }
+
+            Func<string> verifiedHudSuffix = reviewedSuffix;
+            if (displayPrimary && sourcePacket != null && sourceText.chunk_seq == 0 &&
+                displayGeneration.Suffix(messages, row) != null)
+                verifiedHudSuffix = () => ReferenceEquals(messages, hudState.messages)
+                    ? StatusTextDisplaySuffix(messages, row, includePlaybackList: false) : null;
+            hudState.SetFirmwareHudText(logdata, verifiedHudSuffix, speechAlert);
+            hudState.messageHighSeverity = mavsev;
+
+            if (!CanSpeakFirmwareAlert() || logdata.StartsWith("PreArm:")) return;
+
+            if (speechAlert != null)
+                speechAlert.Speak(Speech, logdata);
+            else
+                Speech.SpeakAsync(logdata);
+
             string DisplayOnlyTranslation(FirmwareSpeechSourceProof proof)
             {
                 // A full unfragmented field can be a truncated firmware message.

@@ -3064,9 +3064,9 @@ namespace MissionPlanner
 
             string lastmessagehigh = "";
 
-            DateTime speechcustomtime = DateTime.Now;
+            DateTime speechcustomtime = DateTime.UtcNow;
 
-            DateTime speechlowspeedtime = DateTime.Now;
+            DateTime speechlowspeedtime = DateTime.UtcNow;
 
             DateTime linkqualitytime = DateTime.Now;
 
@@ -3110,7 +3110,7 @@ namespace MissionPlanner
                         {
                             if (Settings.Instance.GetBoolean("speechcustomenabled"))
                             {
-                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.speechConversion(comPort.MAV,
+                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                     "" + Settings.Instance["speechcustom"]));
                             }
 
@@ -3128,7 +3128,7 @@ namespace MissionPlanner
                         {
                             if (MainV2.speechEngine.IsReady)
                             {
-                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.speechConversion(comPort.MAV,
+                                MainV2.speechEngine.SpeakAsync(ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                     "" + Settings.Instance["speechbattery"]));
                             }
                         }
@@ -3140,7 +3140,7 @@ namespace MissionPlanner
                             if (MainV2.speechEngine.IsReady)
                             {
                                 MainV2.speechEngine.SpeakAsync(
-                                    ArduPilot.Common.speechConversion(comPort.MAV,
+                                    ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                         "" + Settings.Instance["speechbattery"]));
                             }
                         }
@@ -3161,7 +3161,7 @@ namespace MissionPlanner
                                 if (MainV2.speechEngine.IsReady)
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV,
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                             "" + Settings.Instance["speechlowairspeed"]));
                                     speechlowspeedtime = DateTime.UtcNow;
                                 }
@@ -3171,7 +3171,7 @@ namespace MissionPlanner
                                 if (MainV2.speechEngine.IsReady)
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV,
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                             "" + Settings.Instance["speechlowgroundspeed"]));
                                     speechlowspeedtime = DateTime.UtcNow;
                                 }
@@ -3205,7 +3205,7 @@ namespace MissionPlanner
                                 {
                                     if (MainV2.speechEngine.IsReady)
                                         MainV2.speechEngine.SpeakAsync(
-                                            ArduPilot.Common.speechConversion(comPort.MAV,
+                                            ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV,
                                                 "" + Settings.Instance["speechalt"]));
                                 }
                             }
@@ -3218,17 +3218,9 @@ namespace MissionPlanner
                         try
                         {
                             // say the latest high priority message
-                            if (MainV2.speechEngine.IsReady &&
-                                lastmessagehigh != MainV2.comPort.MAV.cs.messageHigh &&
-                                MainV2.comPort.MAV.cs.messageHigh != null)
-                            {
-                                if (!MainV2.comPort.MAV.cs.messageHigh.StartsWith("PX4v2 ") &&
-                                    !MainV2.comPort.MAV.cs.messageHigh.StartsWith("PreArm:")) // Supress audibly repeating PreArm messages
-                                {
-                                    MainV2.speechEngine.SpeakAsync(MainV2.comPort.MAV.cs.messageHigh);
-                                    lastmessagehigh = MainV2.comPort.MAV.cs.messageHigh;
-                                }
-                            }
+                            if (MainV2.speechEngine.IsReady)
+                                lastmessagehigh = MainV2.comPort.MAV.cs.SpeakHighMessageIfChanged(
+                                    MainV2.speechEngine, lastmessagehigh);
                         }
                         catch
                         {
@@ -3264,14 +3256,27 @@ namespace MissionPlanner
                         && (MainV2.comPort.logreadmode || comPort.BaseStream.IsOpen)
                         && MainV2.comPort.MAV.cs.armed)
                     {
-                        var msg = "WARNING No Data for " + (int)(DateTime.UtcNow - MainV2.comPort.MAV.lastvalidpacket).TotalSeconds + " Seconds";
-                        MainV2.comPort.MAV.cs.messageHigh = msg;
+                        int seconds = (int)(DateTime.UtcNow - MainV2.comPort.MAV.lastvalidpacket).TotalSeconds;
+                        var msg = "WARNING No Data for " + seconds + " Seconds";
+                        var spoken = "警告，已有 " + seconds + " 秒未收到有效数据。";
+                        MainV2.comPort.MAV.cs.SetLocalHudText(msg, spoken);
                         if (speechEnabled())
                         {
                             if (MainV2.speechEngine.IsReady)
                             {
-                                MainV2.speechEngine.SpeakAsync(msg);
-                                nodatawarning = DateTime.UtcNow;
+                                if (ArduPilot.Common.UseEnhancedSpeech && MainV2.speechEngine is ISpeechSubmission submission)
+                                {
+                                    if (submission.TrySpeakAsync(spoken))
+                                    {
+                                        lastmessagehigh = msg;
+                                        nodatawarning = DateTime.UtcNow;
+                                    }
+                                }
+                                else
+                                {
+                                    MainV2.speechEngine.SpeakAsync(msg);
+                                    nodatawarning = DateTime.UtcNow;
+                                }
                             }
                         }
                     }
@@ -3307,7 +3312,7 @@ namespace MissionPlanner
                                         (Action)
                                         delegate
                                         {
-                                            CustomMessageBox.Show("Failed to update home location (" +
+                                            CustomMessageBox.Show(UiText.Translate("Failed to update home location (") +
                                                                   MainV2.comPort.MAV.sysid + ")");
                                         });
                                 }
@@ -3324,7 +3329,7 @@ namespace MissionPlanner
                                 if (!string.IsNullOrEmpty(speech))
                                 {
                                     MainV2.speechEngine.SpeakAsync(
-                                        ArduPilot.Common.speechConversion(comPort.MAV, speech));
+                                        ArduPilot.Common.SpeechConversionForPlayback(comPort.MAV, speech));
                                 }
                             }
                         }
@@ -3644,38 +3649,8 @@ namespace MissionPlanner
                                 closestPlane.CallSign,
                                 closestPlane.Tag
                             );
-                            string verticalDirection = closestPlane.Alt > ourLocation.Alt ? "high" : "low";
-                            string recommendedAction = closestPlane.Alt > ourLocation.Alt ? "descend" : "climb";
-                            string speech = "";
-                            // Switch message urgency based on proximity
-                            if (closestPlane.GetDistance(ourLocation) < 1000)
-                            {
-                                // Peak urgency, start with the recommended action
-                                speech = string.Format("{2} NOW! {2} NOW! Traffic {0} O'Clock {1}",
-                                    clock,
-                                    verticalDirection,
-                                    recommendedAction
-                                );
-                            }
-                            else if (closestPlane.GetDistance(ourLocation) < 5000)
-                            {
-                                // High urgency
-                                speech = string.Format("Traffic Close! {0} O'Clock {1}; {2};",
-                                    clock,
-                                    verticalDirection,
-                                    recommendedAction
-                                );
-                            }
-                            else
-                            {
-                                // Low urgency
-                                speech = string.Format("Traffic; {0} O'Clock {1};",
-                                    clock,
-                                    verticalDirection
-                                );
-                            }
-
-                            MainV2.speechEngine.SpeakAsync(speech);
+                            MainV2.speechEngine.SpeakAsync(AdsbSpeech.Format(clock,
+                                closestPlane.Alt > ourLocation.Alt, closestPlane.GetDistance(ourLocation)));
                             lastSpeech = DateTime.Now;
                         }
                     }

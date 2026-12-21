@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace MissionPlanner.Utilities
 {
-    public class Speech : IDisposable, ISpeech
+    public partial class Speech : IDisposable, ISpeech, ISpeechWithCaption
     {
         private static readonly ILog log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
@@ -33,14 +33,18 @@ namespace MissionPlanner.Utilities
                 {
                     try
                     {
-                        if (_speechwindows != null)
-                            return _speechwindows.State == SynthesizerState.Ready;
+#if !LIB
+                        lock (windowsSpeechLock)
+                            return _speechwindows != null && (_speechwindows.State == SynthesizerState.Ready ||
+                                (previewPrompt != null && pendingSpeech.Count == 0));
+#else
+                        return _speechwindows != null && _speechwindows.State == SynthesizerState.Ready;
+#endif
                     }
                     catch
                     {
                         return false;
                     }
-                    return false;
                 }
             }
         }
@@ -62,20 +66,28 @@ namespace MissionPlanner.Utilities
             }
         }
 
-        public void SpeakAsync(string text)
-        {
-            if (!MainV2.speechEnabled())
-                return;
+        public void SpeakAsync(string text) => TrySpeakAsync(text);
 
-            if (text == null || String.IsNullOrWhiteSpace(text))
-                return;
+        public bool TrySpeakAsync(string text) => SubmitSpeech(text, null);
+
+        bool ISpeechWithCaption.TrySpeakAsync(string spoken, string caption) => SubmitSpeech(spoken, caption);
+
+        private bool SubmitSpeech(string text, string caption)
+        {
+            if (!MainV2.speechEnabled() || String.IsNullOrWhiteSpace(text))
+                return false;
+
+            bool submitted = false;
+            // Never interpret user text or unverified firmware as a Chinese phrase.
+            bool chinese = caption != null && CultureInfo.CurrentUICulture.Name == "zh-CN";
 
             text = Regex.Replace(text, @"\bPreArm\b", "Pre Arm", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\bdist\b", "distance", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\bNAV\b", "Navigation", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)m\b", "$1 meters", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)ft\b", "$1 feet", RegexOptions.IgnoreCase);
-            text = Regex.Replace(text, @"\b([0-9]+)\bbaud\b", "$1 baudrate", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\bdist\b", chinese ? "距离" : "distance", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\bNAV\b", chinese ? "导航" : "Navigation", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\b([0-9]+)m\b", chinese ? "$1 米" : "$1 meters", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, @"\b([0-9]+)ft\b", chinese ? "$1 英尺" : "$1 feet", RegexOptions.IgnoreCase);
+            text = Regex.Replace(text, chinese ? @"\b([0-9]+)baud\b" : @"\b([0-9]+)\bbaud\b",
+                chinese ? "波特率 $1" : "$1 baudrate", RegexOptions.IgnoreCase);
             // Stop, for example, QHover from being pronounced "kohver"
             text = Regex.Replace(text, @"\bq((?!u)[a-z]+)", "q $1", RegexOptions.IgnoreCase);
 
@@ -102,6 +114,7 @@ namespace MissionPlanner.Utilities
                     _state = SynthesizerState.Speaking;
                     _speechlinux.StandardInput.WriteLine("(SayText \"" + text + "\")");
                     _speechlinux.StandardInput.WriteLine("(quit)");
+                    submitted = true;
 
                     _speechlinux.Close();
                 }
@@ -112,22 +125,30 @@ namespace MissionPlanner.Utilities
             }
             else
             {
-                try
+#if !LIB
+                if (EnhancedSpeechLanguage || HasVoicePreview())
                 {
-                    if (_speechwindows != null)
-                    {
-                        PromptBuilder pb = new PromptBuilder(CultureInfo.CurrentUICulture);
-                        pb.AppendText(text);
-                        _speechwindows.SpeakAsync(pb);
-                    }
+                    submitted = QueueWindowsSpeech(text, false, caption);
                 }
-                catch (COMException)
+                else
+#endif
                 {
-
+                    try
+                    {
+                        if (_speechwindows != null)
+                        {
+                            var builder = new PromptBuilder(CultureInfo.CurrentUICulture);
+                            builder.AppendText(text);
+                            _speechwindows.SpeakAsync(builder);
+                            submitted = true;
+                        }
+                    }
+                    catch (COMException) { }
                 }
             }
 
             log.Info("TTS: say " + text);
+            return submitted;
         }
 
         void _speechlinux_Exited(object sender, EventArgs e)
@@ -152,8 +173,16 @@ namespace MissionPlanner.Utilities
             {
                 try
                 {
+#if !LIB
+                    lock (windowsSpeechLock)
+                    {
+                        _speechwindows?.SpeakAsyncCancelAll();
+                        previewPrompt = null;
+                    }
+#else
                     if (_speechwindows != null)
                         _speechwindows.SpeakAsyncCancelAll();
+#endif
                 }
                 catch (System.PlatformNotSupportedException)
                 {
