@@ -17,6 +17,8 @@ def main():
                         help='Point at the earlier C# source for the negative regression run.')
     parser.add_argument('--dpi', default=120, type=int)
     parser.add_argument('--language', default='zh-CN')
+    parser.add_argument('--native-measurement', action='store_true',
+                        help='Exercise the Windows table overrides on Mono, without emulating Windows layout.')
     args = parser.parse_args()
 
     planner = args.planner_source.read_text(encoding='utf-8-sig')
@@ -27,6 +29,10 @@ def main():
 
     # Extract the original inline dictionary too when testing a pre-migration source.
     planner_helpers = between('        private static void PrepareLayoutControls', '        private Control CreateLayoutAndAppearanceGroup')
+    if args.native_measurement:
+        guard = 'Environment.OSVersion.Platform == PlatformID.Win32NT && Type.GetType("Mono.Runtime") == null'
+        assert planner_helpers.count(guard) == 1
+        planner_helpers = planner_helpers.replace(guard, 'true')
     legacy = '        private static readonly Dictionary<string, string> ShortcutHelpChinese'
     shortcuts = between(legacy if legacy in planner else '        private static string ShortcutHelpText(',
                         '        private Control CreateSpeechAndAudioGroup')
@@ -50,7 +56,7 @@ def main():
                         '-r:System.Web.Extensions', str(ROOT / 'MissionPlannerTests/ShortcutLayout/ShortcutCatalog.cs.txt'),
                         '-out:' + str(exe), str(extracted), str(Path(__file__).with_name('Fixture.cs.txt')),
                         *map(str, backstage)], check=True)
-        subprocess.run([args.mono, str(exe), str(args.dpi), args.language], cwd=ROOT, check=True)
+        subprocess.run([args.mono, str(exe), str(args.dpi), args.language, str(args.native_measurement)], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

@@ -41,6 +41,13 @@ Use matching display and `--dpi` values. Use `--language zh-Hans` or
 regression, repeat using `--planner-source /path/to/the/prior/ConfigPlanner.cs`
 from an earlier commit.
 
+Use `--native-measurement` with the current source to select the Windows
+table subclasses in the extracted fixture. This checks checkbox size changes
+after text, font and visibility updates. It compares constrained shortcut
+measurements with a plain table and repeats the resize and scroll checks.
+The fixture still uses Mono's layout engine. Verify natural-size cache
+invalidation and performance separately on Windows.
+
 ## Historical measurements for #26
 
 These figures predate the #190 fixture changes. On Mono 6.8 at 120 DPI and root width 766 px the old source failed with group
