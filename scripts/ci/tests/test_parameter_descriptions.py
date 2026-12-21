@@ -125,6 +125,8 @@ class ParameterCatalogTests(unittest.TestCase):
         # Reuse the parsed read-only inputs. Mutation tests load or copy their own input.
         cls.catalog = json.loads((ROOT / 'localization/zh-Hans/parameter-translations.json').read_text(encoding='utf-8'))
         cls.bundle = catalog_module.read_formal_bundle()
+        cls._generated_xml = cls._expanded_notes = None
+        cls.addClassCleanup(cls.release_catalog_inputs)
         fixture = Path(__file__).with_name('fixtures') / 'parameter_expanded_review.json'
         cls.expanded_review = json.loads(fixture.read_text(encoding='utf-8'))['groups']
 
@@ -133,6 +135,38 @@ class ParameterCatalogTests(unittest.TestCase):
                 (r.get('family'), r.get('version')): {n.get('name') for n in r.findall('note')}
                 for r in ET.parse(f).getroot() if r.get('scope') == 'formal'
             }
+
+    @classmethod
+    def release_catalog_inputs(cls):
+        cls.catalog = cls.bundle = cls._generated_xml = cls._expanded_notes = None
+
+    # Cache only the two read-only products of the original inputs. Modified inputs
+    # always go through the normal generator, including all other releases and notes.
+    @classmethod
+    def generated_xml(cls):
+        if cls._generated_xml is None:
+            cls._generated_xml = catalog_module.resource(cls.catalog, cls.bundle)
+        return cls._generated_xml
+
+    @classmethod
+    def expanded_notes(cls):
+        if cls._expanded_notes is None:
+            cls._expanded_notes = catalog_module.expanded_descriptions(cls.catalog, catalog_module.index_bundle(cls.bundle))
+        return cls._expanded_notes
+
+    def bundle_for_change(self, path):
+        """Copy the release containing the first matching node, preserving catalog order."""
+        target = self.bundle.find(path)
+        self.assertIsNotNone(target, path)
+        for index, release in enumerate(self.bundle):
+            if any(node is target for node in release.iter(target.tag)):
+                changed = copy.copy(self.bundle)
+                changed[index] = copy.deepcopy(release)
+                editable = changed.find(path)
+                self.assertIsNot(editable, target)
+                self.assertIs(self.bundle.find(path), target)
+                return changed, editable
+        self.fail('No release contains ' + path)
 
     def script_keys(self, release):
         # Older reviewed Lua translations still belong to the original fingerprint sets.
@@ -169,7 +203,7 @@ class ParameterCatalogTests(unittest.TestCase):
         return original_records
 
     def test_committed_resource_is_current_and_scoped(self):
-        self.assertTrue(catalog_module.generated_matches((ROOT / 'localization/parameters/zh-CN.xml').read_bytes(), catalog_module.resource(self.catalog, self.bundle)))
+        self.assertTrue(catalog_module.generated_matches((ROOT / 'localization/parameters/zh-CN.xml').read_bytes(), self.generated_xml()))
         sources = json.loads((ROOT / 'localization/parameters/sources.json').read_text(encoding='utf-8'))['releases']
         by_scope = {(source['family'], source['version']): source for source in sources}
         self.assertEqual(len(sources), len(by_scope))
@@ -291,7 +325,7 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual([('field-from-source', '255', 'e62e40a5c9f5e4a43712cd0767566f564cbd6911')], found)
 
     def test_scope_counts_and_held_versions(self):
-        notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        notes = self.expanded_notes()
         descriptions = {(n['family'], v, n['parameter']) for n in notes if n['field'] == 'Description' for v in n['versions']}
         self.assertEqual(370055, len(descriptions))
         self.assertEqual(26547, len({(f, p) for f, v, p in descriptions}))
@@ -457,15 +491,15 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual(len(authored_keys), len(notes))
         self.assertEqual(authored_keys, {t['parameter'] for t in notes})
         self.assertTrue(all(t['field'] == 'Description' for t in notes))
-        altered = copy.deepcopy(self.bundle)
-        altered.find("release[@family='Tracker'][@version='4.7.1']//param[@name='STAT_BOOTCNT']/field[@name='ReadOnly']").text = 'False'
+        altered, field = self.bundle_for_change("release[@family='Tracker'][@version='4.7.1']//param[@name='STAT_BOOTCNT']/field[@name='ReadOnly']")
+        field.text = 'False'
         with self.assertRaises(ValueError):
             catalog_module.resource(self.catalog, altered)
 
     def test_link_identity_and_global_options_follow_official_scopes_and_fields(self):
         expected_modern = {'MAV_SYSID', 'MAV_GCS_SYSID', 'MAV_GCS_SYSID_HI', 'MAV_OPTIONS', 'GCS_PID_MASK'}
         expected_old = {'SYSID_THISMAV', 'SYSID_MYGCS', 'GCS_PID_MASK'}
-        all_notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        all_notes = self.expanded_notes()
         for family, modern_versions in (('Rover', ('4.7.2', '4.7.3')),
                                         ('Tracker', ('4.7.1', '4.7.2', '4.7.3'))):
             for version in ('4.5.7', '4.6.3') + modern_versions:
@@ -494,7 +528,7 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertEqual(8 if family == 'Rover' else 2, len(params['GCS_PID_MASK'].findall('bitmask/bit')))
 
     def test_rover_and_tracker_battery_monitor_help_keeps_original_fields(self):
-        notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        notes = self.expanded_notes()
         for family, versions in (('Rover', ('4.7.2', '4.7.3')), ('Tracker', ('4.7.1', '4.7.2', '4.7.3'))):
             for version in versions:
                 release = self.bundle.find(f"release[@family='{family}'][@version='{version}']")
@@ -542,7 +576,7 @@ class ParameterCatalogTests(unittest.TestCase):
                     self.assertIn('mL', scoped[f'{channel}_CAPACITY']['chinese'])
 
     def test_servo_help_preserves_each_firmware_option_table(self):
-        notes = catalog_module.expanded_descriptions(self.catalog, catalog_module.index_bundle(self.bundle))
+        notes = self.expanded_notes()
         fields = ('FUNCTION', 'MIN', 'MAX', 'TRIM', 'REVERSED')
         core = {f'SERVO{channel}_{field}' for channel in range(1, 33) for field in fields}
         for family, versions, count in (('Rover', ('4.7.2', '4.7.3'), 93),
@@ -844,8 +878,8 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual(reviewed, {note['parameter'] for note in notes})
         self.assertTrue(all('4.7.1' in note['versions'] and note['field'] == 'Description' for note in notes))
 
-        altered = copy.deepcopy(self.bundle)
-        altered.find("release[@family='Sub']//param/field[@name='ReadOnly']").text = 'False'
+        altered, field = self.bundle_for_change("release[@family='Sub']//param/field[@name='ReadOnly']")
+        field.text = 'False'
         with self.assertRaises(ValueError):
             catalog_module.resource(self.catalog, altered)
 
@@ -1072,15 +1106,14 @@ class ParameterCatalogTests(unittest.TestCase):
             self.assertEqual(('Description', row.get('documentation'), catalog_module.record_fingerprint(row)),
                              (notes[0]['field'], notes[0]['english'], notes[0]['recordSha256']))
             self.assertTrue(all(s in notes[0]['chinese'] for s in ('ShowSlips', 'ShowOverruns', 'CPU 负载', '任务表')))
-        changed = copy.deepcopy(self.bundle)
-        next(changed.iterfind(".//param[@name='SCHED_DEBUG']/values/value[@code='2']")).text = 'Changed'
+        changed, field = self.bundle_for_change(".//param[@name='SCHED_DEBUG']/values/value[@code='2']")
+        field.text = 'Changed'
         with self.assertRaisesRegex(ValueError, 'requires manual review'):
             catalog_module.resource(self.catalog, changed)
 
     def test_source_changes_cannot_automatically_reapprove_notes(self):
         for change in ('English', 'Range', 'Unit'):
-            source = copy.deepcopy(self.bundle)
-            param = next(source.iter('param'))
+            source, param = self.bundle_for_change('.//param')
             if change == 'English':
                 param.set('documentation', param.get('documentation') + ' changed')
             else:
@@ -1178,11 +1211,11 @@ class ParameterCatalogTests(unittest.TestCase):
         self.assertEqual(compact, catalog_module.bundle_resource(restored))
 
     def test_generated_eol_check_accepts_only_crlf_or_lf(self):
-        expected = catalog_module.resource(self.catalog, self.bundle)
+        expected = self.generated_xml()
         self.assertTrue(catalog_module.generated_matches(expected.replace(b'\n', b'\r\n'), expected))
-        for changed in (expected.replace(b'\n', b'\r'), expected.replace(b'parameterTranslations', b'parameterTranslationx'),
-                        expected.replace(b'  <translation', b' <translation')):
-            self.assertFalse(catalog_module.generated_matches(changed, expected))
+        for original, replacement in ((b'\n', b'\r'), (b'parameterTranslations', b'parameterTranslationx'),
+                                      (b'  <translation', b' <translation')):
+            self.assertFalse(catalog_module.generated_matches(expected.replace(original, replacement), expected))
 
 
     def test_local_diagnostic_log_help_preserves_each_version_fields(self):
@@ -1200,8 +1233,7 @@ class ParameterCatalogTests(unittest.TestCase):
             options=[(x.get('code'),x.text) for x in records['TEMP_LOG'].findall('values/value')]
             self.assertEqual(['0','1'] if v=='4.5.7' else ['0','1','2'],[k for k,_ in options])
         self.assertEqual(25,count)
-        mutated=copy.deepcopy(self.bundle)
-        value=mutated.find(".//param[@name='TEMP_LOG']/values/value[@code='1']")
+        mutated, value = self.bundle_for_change(".//param[@name='TEMP_LOG']/values/value[@code='1']")
         value.text='changed logging option'
         with self.assertRaisesRegex(ValueError,'requires manual review'):
             catalog_module.resource(self.catalog,mutated)
@@ -1235,8 +1267,8 @@ class ParameterCatalogTests(unittest.TestCase):
                 self.assertEqual('Displays battery usage bar (MSP OSD only)', r.get('documentation'))
                 self.assertEqual([('0', 'Disabled'), ('1', 'Enabled')],
                                  [(a.get('code'), a.text) for a in r.findall('values/value')])
-        changed = copy.deepcopy(self.bundle)
-        changed.find(".//param[@name='OSD1_BATTBAR_EN']/values/value[@code='1']").text = 'Changed'
+        changed, field = self.bundle_for_change(".//param[@name='OSD1_BATTBAR_EN']/values/value[@code='1']")
+        field.text = 'Changed'
         with self.assertRaisesRegex(ValueError, 'requires manual review'):
             catalog_module.resource(self.catalog, changed)
 
@@ -1262,8 +1294,8 @@ class ParameterCatalogTests(unittest.TestCase):
                 else:
                     self.assertEqual('0 59' if key.endswith('_X') else '0 21', record.findtext("field[@name='Range']"))
                     self.assertFalse(record.findall('values'))
-        changed = copy.deepcopy(self.bundle)
-        changed.find(".//param[@name='OSD1_CELLVOLT_X']/field[@name='Range']").text = '0 60'
+        changed, field = self.bundle_for_change(".//param[@name='OSD1_CELLVOLT_X']/field[@name='Range']")
+        field.text = '0 60'
         with self.assertRaisesRegex(ValueError, 'requires manual review'):
             catalog_module.resource(self.catalog, changed)
 
