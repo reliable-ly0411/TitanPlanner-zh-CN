@@ -67,7 +67,7 @@ namespace MissionPlanner.Controls
 
         private MultiPlot()
         {
-            Text = "Multi Plot";
+            Text = UiText.Translate("Multi Plot");
             ClientSize = new Size(1250, 780);
             MinimumSize = new Size(480, 320);
             StartPosition = FormStartPosition.CenterScreen;
@@ -78,30 +78,30 @@ namespace MissionPlanner.Controls
             var tips = new ToolTip();
             Disposed += (s, e) => tips.Dispose();
 
-            var add = new MyButton {Text = "Add Data", Width = 100, Height = 26, Margin = new Padding(0, 0, 8, 0)};
+            var add = new MyButton {Text = UiText.Translate("Add Data"), Width = 100, Height = 26, Margin = new Padding(0, 0, 8, 0)};
             add.Click += (s, e) => AddGraphs();
-            _removeAll = new SecondaryButton {Text = "Remove All", Width = 100, Height = 26, Margin = new Padding(0, 0, 24, 0)};
+            _removeAll = new SecondaryButton {Text = UiText.Translate("Remove All"), Width = 100, Height = 26, Margin = new Padding(0, 0, 24, 0)};
             _removeAll.Click += (s, e) => RemoveAll();
 
             // the graphs' tools, set on all of them; Smooth, Best fit and Points as the inspector's graph last had them,
             // the derivative as the graphs were saved
             _smooth = new ComboBox {DropDownStyle = ComboBoxStyle.DropDownList, Width = 76, Margin = new Padding(4, 2, 16, 0)};
-            _smooth.Items.AddRange(MAVLinkFieldGraph.SmoothNames.Cast<object>().ToArray());
+            _smooth.Items.AddRange(MAVLinkFieldGraph.SmoothLabels());
             _smooth.SelectedIndex = MAVLinkFieldGraph.SavedSmooth;
             _smooth.SelectedIndexChanged += (s, e) => ForEachGraph(a => a.Smooth = _smooth.SelectedIndex);
-            tips.SetToolTip(_smooth, MAVLinkFieldGraph.SmoothTip);
+            tips.SetToolTip(_smooth, UiText.Translate(MAVLinkFieldGraph.SmoothTip));
 
             _bestFit = new CheckBox
             {
-                Text = "Best fit", AutoSize = true, Margin = new Padding(0, 4, 16, 0),
+                Text = UiText.Translate("Best fit"), AutoSize = true, Margin = new Padding(0, 4, 16, 0),
                 Checked = MAVLinkFieldGraph.SavedBestFit
             };
             _bestFit.CheckedChanged += (s, e) => ForEachGraph(a => a.BestFit = _bestFit.Checked);
-            tips.SetToolTip(_bestFit, MAVLinkFieldGraph.BestFitTip);
+            tips.SetToolTip(_bestFit, UiText.Translate(MAVLinkFieldGraph.BestFitTip));
 
             _derivative = new CheckBox
             {
-                Text = "Derivative", AutoSize = true, Margin = new Padding(0, 4, 16, 0),
+                Text = UiText.Translate("Derivative"), AutoSize = true, Margin = new Padding(0, 4, 16, 0),
                 Checked = saved.Any(a => a.Derivative)
             };
             _derivative.CheckedChanged += (s, e) =>
@@ -109,7 +109,7 @@ namespace MissionPlanner.Controls
                 ForEachGraph(a => a.Derivative = _derivative.Checked);
                 Save();
             };
-            tips.SetToolTip(_derivative, MAVLinkFieldGraph.DerivativeTip);
+            tips.SetToolTip(_derivative, UiText.Translate(MAVLinkFieldGraph.DerivativeTip));
 
             _points = new NumericUpDown
             {
@@ -117,7 +117,7 @@ namespace MissionPlanner.Controls
                 Value = MAVLinkFieldGraph.SavedPoints, Width = 72, Margin = new Padding(4, 2, 0, 0)
             };
             _points.ValueChanged += (s, e) => ForEachGraph(a => a.Points = (int) _points.Value);
-            tips.SetToolTip(_points, MAVLinkFieldGraph.PointsTip);
+            tips.SetToolTip(_points, UiText.Translate(MAVLinkFieldGraph.PointsTip));
 
             // wraps onto more rows where the window is narrow
             var bar = new FlowLayoutPanel
@@ -131,11 +131,11 @@ namespace MissionPlanner.Controls
             };
             bar.Controls.Add(add);
             bar.Controls.Add(_removeAll);
-            bar.Controls.Add(new Label {Text = "Smooth", AutoSize = true, Margin = new Padding(0, 6, 0, 0)});
+            bar.Controls.Add(new Label {Text = UiText.Translate("Smooth"), AutoSize = true, Margin = new Padding(0, 6, 0, 0)});
             bar.Controls.Add(_smooth);
             bar.Controls.Add(_bestFit);
             bar.Controls.Add(_derivative);
-            bar.Controls.Add(new Label {Text = "Points", AutoSize = true, Margin = new Padding(0, 6, 0, 0)});
+            bar.Controls.Add(new Label {Text = UiText.Translate("Points"), AutoSize = true, Margin = new Padding(0, 6, 0, 0)});
             bar.Controls.Add(_points);
 
             _grid = new GridPanel {Dock = DockStyle.Fill};
@@ -146,8 +146,8 @@ namespace MissionPlanner.Controls
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleCenter,
                 Font = new Font(Font.FontFamily, 11),
-                Text = "No data yet.\n\nAdd Data picks Status values and MAVLink fields to plot,\n" +
-                       "each laid out to fit the window as you add it."
+                Text = UiText.Translate("No data yet.\n\nAdd Data picks Status values and MAVLink fields to plot,\n" +
+                       "each laid out to fit the window as you add it.")
             };
             _grid.Controls.Add(_empty);
 
@@ -218,7 +218,7 @@ namespace MissionPlanner.Controls
                 }
 
                 view.Title = graph.Status;
-                view.TitleTip = "Status: " + StatusDescription(graph.Status);
+                view.TitleTip = UiText.Format($"Status: {StatusDescription(graph.Status)}");
                 view.FollowStatus(graph.Status);
             }
             else
@@ -230,8 +230,8 @@ namespace MissionPlanner.Controls
                     return null;
                 }
 
-                view.Title = key.Name + (key.Sysid != MainV2.comPort?.MAV?.sysid ? "  (System " + key.Sysid + ")" : "");
-                view.TitleTip = key.Title;
+                view.Title = key.Name + (key.Sysid != MainV2.comPort?.MAV?.sysid ? UiText.Format($"  (System {key.Sysid})") : "");
+                view.TitleTip = MAVLinkFieldGraph.DisplayTitle(key);
                 view.Follow(MainV2.comPort, key, Enumerable.Empty<MAVLinkFieldGraph.Sample>());
             }
 
@@ -251,7 +251,10 @@ namespace MissionPlanner.Controls
         {
             try
             {
-                return MainV2.comPort?.MAV?.cs?.GetNameandUnit(name) ?? name;
+                var description = MainV2.comPort?.MAV?.cs?.GetNameandUnit(name) ?? name;
+                return description == name && System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN"
+                    ? TelemetryFieldPresentation.SourceFieldLabel(name)
+                    : description;
             }
             catch
             {
@@ -286,7 +289,7 @@ namespace MissionPlanner.Controls
             if (_cells.Count == 0)
                 return;
 
-            if (CustomMessageBox.Show("Remove all " + _cells.Count + " items of data?", Text, MessageBoxButtons.YesNo) !=
+            if (CustomMessageBox.Show(UiText.Format($"Remove all {_cells.Count} items of data?"), Text, MessageBoxButtons.YesNo) !=
                 (int) DialogResult.Yes)
                 return;
 

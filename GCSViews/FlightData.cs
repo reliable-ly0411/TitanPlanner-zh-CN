@@ -2096,7 +2096,7 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog openFileDialog1 = new OpenFileDialog())
             {
-                openFileDialog1.Filter = "Log Files|*.log;*.bin;*.BIN;*.LOG";
+                openFileDialog1.Filter = UiText.Translate("Log Files") + "|*.log;*.bin;*.BIN;*.LOG";
                 openFileDialog1.FilterIndex = 2;
                 openFileDialog1.RestoreDirectory = true;
                 openFileDialog1.Multiselect = true;
@@ -2152,7 +2152,7 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Error processing file. Make sure the file is not in use.\n" + ex);
+                            CustomMessageBox.Show(UiText.Translate("Error processing file. Make sure the file is not in use.\n") + ex);
                         }
 
                         lo.writeKML(logfile + ".kml");
@@ -2209,7 +2209,7 @@ namespace MissionPlanner.GCSViews
             try
             {
                 string txt = "";
-                if (DialogResult.Cancel == InputBox.Show("Enter Message", "Enter Message to be logged", ref txt))
+                if (DialogResult.Cancel == InputBox.Show(UiText.Translate("Enter Message"), UiText.Translate("Enter Message to be logged"), ref txt))
                     return;
                 MainV2.comPort.send_text(5, txt);
             }
@@ -2229,7 +2229,8 @@ namespace MissionPlanner.GCSViews
             using (OpenFileDialog fd = new OpenFileDialog())
             {
                 fd.AddExtension = true;
-                fd.Filter = "Telemetry log (*.tlog)|*.tlog;*.tlog.*|Mavlink Log (*.mavlog)|*.mavlog";
+                fd.Filter = UiText.Translate("Telemetry log") + " (*.tlog)|*.tlog;*.tlog.*|" +
+                            UiText.Translate("Mavlink Log") + " (*.mavlog)|*.mavlog";
                 fd.InitialDirectory = tlogdir;
                 fd.DefaultExt = ".tlog";
                 // the log open stays open unless another is picked
@@ -2249,7 +2250,10 @@ namespace MissionPlanner.GCSViews
         {
             using (OpenFileDialog ofd = new OpenFileDialog())
             {
-                ofd.Filter = "*.log;*.bin|*.log;*.bin;*.BIN;*.LOG";
+                const string logFiles = "Log Files";
+                var logFilesLabel = UiText.Translate(logFiles);
+                var filterLabel = logFilesLabel == logFiles ? "*.log;*.bin" : logFilesLabel + " (*.log;*.bin)";
+                ofd.Filter = filterLabel + "|*.log;*.bin;*.BIN;*.LOG";
                 ofd.InitialDirectory = tlogdir;
                 ofd.ShowDialog();
 
@@ -2267,7 +2271,7 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (IOException ex)
                         {
-                            CustomMessageBox.Show("File access issue: " + ex.Message, Strings.ERROR);
+                            CustomMessageBox.Show(UiText.Translate("File access issue: ") + ex.Message, Strings.ERROR);
                             return;
                         }
 
@@ -2292,12 +2296,12 @@ namespace MissionPlanner.GCSViews
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show("Failed to load analyzer results\n" + ex.ToString());
+                            CustomMessageBox.Show(UiText.Translate("Failed to load analyzer results\n") + ex.ToString());
                         }
                     }
                     else
                     {
-                        CustomMessageBox.Show("Bad input file");
+                        CustomMessageBox.Show(UiText.Translate("Bad input file"));
                     }
 
                     if (!String.IsNullOrEmpty(newlogfile))
@@ -8153,14 +8157,14 @@ namespace MissionPlanner.GCSViews
         {
             if (playing)
             {
-                if (BUT_playlog.Text == "Pause")
+                if (BUT_playlog.Text == UiText.Translate("Pause"))
                     return;
 
                 BeginInvoke((Action) delegate
                 {
                     try
                     {
-                        BUT_playlog.Text = "Pause";
+                        BUT_playlog.Text = UiText.Translate("Pause");
                     }
                     catch
                     {

@@ -1905,7 +1905,7 @@ namespace MissionPlanner.GCSViews
             this.grpDataflash.Padding = new System.Windows.Forms.Padding(6);
             this.grpDataflash.TabIndex = 0;
             this.grpDataflash.TabStop = false;
-            this.grpDataflash.Text = "Dataflash Logs";
+            this.grpDataflash.Text = UiText.Translate("Dataflash Logs");
             //
             // grpTelemetry
             //
@@ -1917,7 +1917,7 @@ namespace MissionPlanner.GCSViews
             this.grpTelemetry.Padding = new System.Windows.Forms.Padding(6);
             this.grpTelemetry.TabIndex = 1;
             this.grpTelemetry.TabStop = false;
-            this.grpTelemetry.Text = "Telemetry Logs";
+            this.grpTelemetry.Text = UiText.Translate("Telemetry Logs");
             //
             // tableLayoutPaneltlogs
             //

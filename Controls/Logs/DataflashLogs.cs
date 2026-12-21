@@ -23,7 +23,7 @@ namespace MissionPlanner.Controls.Logs
     {
         private static readonly ILog log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private const string NoDate = "No date";
+        private static string NoDate => UiText.Translate("No date");
 
         private readonly Label _title;
         private readonly SecondaryButton _refresh;
@@ -62,24 +62,23 @@ namespace MissionPlanner.Controls.Logs
 
             // the logs on this computer, along the top: the ways to view one (the owner's, put first), the folder they
             // download to, and the tools
-            var openFolder = LogStyle.Button<SecondaryButton>("Open Log Folder", _font);
+            var openFolder = LogStyle.Button<SecondaryButton>(UiText.Translate("Open Log Folder"), _font);
             openFolder.Click += (s, e) => LogStyle.ShowInFolder(_lastFile);
-            _tips.SetToolTip(openFolder, "Open the folder the logs download to");
-            _tools = LogStyle.Button<MenuButton>("Tools", _font, MenuButton.ArrowRoom);
-            _tips.SetToolTip(_tools, "The log browser, and converting, analyzing and geotagging with logs");
+            _tips.SetToolTip(openFolder, UiText.Translate("Open the folder the logs download to"));
+            _tools = LogStyle.Button<MenuButton>(UiText.Translate("Tools"), _font, MenuButton.ArrowRoom);
+            _tips.SetToolTip(_tools, UiText.Translate("The log browser, and converting, analyzing and geotagging with logs"));
             _viewRow = LogStyle.Flow();
             _viewRow.Controls.AddRange(new Control[] {openFolder, _tools});
 
-            _title = LogStyle.Title("Logs on the vehicle", _titleFont);
-            _refresh = LogStyle.Button<SecondaryButton>("Refresh", _font);
+            _title = LogStyle.Title(UiText.Translate("Logs on the vehicle"), _titleFont);
+            _refresh = LogStyle.Button<SecondaryButton>(UiText.Translate("Refresh"), _font);
             _refresh.Margin = new Padding(6, 0, 0, 0);
             _refresh.Click += (s, e) => LoadLogList();
-            _tips.SetToolTip(_refresh, "Get the list of logs on the vehicle");
-            var header = LogStyle.Row(new Control[] {_title}, new Control[] {_refresh});
-            header.Margin = new Padding(0, 0, 0, 6);
+            _tips.SetToolTip(_refresh, UiText.Translate("Get the list of logs on the vehicle"));
 
-            _list = new LogGrid(true, new LogGrid.Column("Log", 52), new LogGrid.Column("Date", fill: true),
-                new LogGrid.Column("Size", 80, right: true))
+            _list = new LogGrid(true, new LogGrid.Column(UiText.Translate("Log"), 52),
+                new LogGrid.Column(UiText.Translate("Date"), fill: true),
+                new LogGrid.Column(UiText.Translate("Size"), 80, right: true))
             {
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0)
@@ -95,26 +94,26 @@ namespace MissionPlanner.Controls.Logs
             _status = new StatusLine {Dock = DockStyle.Fill, Margin = new Padding(0)};
 
             // the vehicle's, along the bottom: the downloads (Cancel in their place while one runs), and erasing them all
-            _downloadSelected = LogStyle.Button<MyButton>("Download Selected", _font);
+            _downloadSelected = LogStyle.Button<MyButton>(UiText.Translate("Download Selected"), _font);
             _downloadSelected.Click += (s, e) =>
                 StartDownload(_list.TickedItems.Select(a => (MAVLink.mavlink_log_entry_t) a.Tag).ToArray());
-            _tips.SetToolTip(_downloadSelected, "Download the logs ticked in the list");
-            _downloadAll = LogStyle.Button<SecondaryButton>("Download All", _font);
+            _tips.SetToolTip(_downloadSelected, UiText.Translate("Download the logs ticked in the list"));
+            _downloadAll = LogStyle.Button<SecondaryButton>(UiText.Translate("Download All"), _font);
             _downloadAll.Click += (s, e) => StartDownload(_entries.ToArray());
-            _tips.SetToolTip(_downloadAll, "Download every log on the vehicle");
-            _stop = LogStyle.Button<SecondaryButton>("Cancel", _font);
+            _tips.SetToolTip(_downloadAll, UiText.Translate("Download every log on the vehicle"));
+            _stop = LogStyle.Button<SecondaryButton>(UiText.Translate("Cancel"), _font);
             _stop.Visible = false;
             _stop.Click += (s, e) => StopDownload();
-            _tips.SetToolTip(_stop, "Stop the download");
-            _erase = LogStyle.Button<SecondaryButton>("Erase All Logs", _font);
+            _tips.SetToolTip(_stop, UiText.Translate("Stop the download"));
+            _erase = LogStyle.Button<SecondaryButton>(UiText.Translate("Erase All Logs"), _font);
             _erase.Danger = true;
             _erase.Click += (s, e) => EraseAll();
-            _tips.SetToolTip(_erase, "Erase every log on the vehicle. This can't be undone.");
+            _tips.SetToolTip(_erase, UiText.Translate("Erase every log on the vehicle. This can't be undone."));
             var bottomRow = LogStyle.Flow();
             bottomRow.Margin = new Padding(0, 4, 0, 0);
             bottomRow.Controls.AddRange(new Control[] {_downloadSelected, _downloadAll, _stop, _erase});
 
-            FirstPersonKml = new LogAction("First Person KML",
+            FirstPersonKml = new LogAction(UiText.Translate("First Person KML"),
                 "Make a KML that follows a flight from the vehicle, from text (.log) logs", MakeFirstPersonKml);
 
             var root = new TableLayoutPanel
@@ -132,7 +131,28 @@ namespace MissionPlanner.Controls.Logs
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.Controls.Add(_viewRow, 0, 0);
-            root.Controls.Add(header, 0, 1);
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+            {
+                // In the short FLY pane, leave the last row to the download buttons. The
+                // translated title and Refresh fit on the wrapping toolbar above the list.
+                _title.Margin = new Padding(12, 0, 0, 6);
+                _viewRow.Controls.AddRange(new Control[] {_title, _refresh});
+                Padding = new Padding(10, 2, 10, 2);
+                root.RowStyles[3].Height = 8F;
+                bottomRow.Margin = Padding.Empty;
+                foreach (Control button in bottomRow.Controls)
+                    button.Margin = new Padding(0, 0, 6, 0);
+
+                root.AutoScroll = true;
+                _list.Visible = false;
+                _list.MinimumSize = new Size(0, _list.ColumnHeadersHeight + _list.RowTemplate.Height);
+            }
+            else
+            {
+                var header = LogStyle.Row(new Control[] {_title}, new Control[] {_refresh});
+                header.Margin = new Padding(0, 0, 0, 6);
+                root.Controls.Add(header, 0, 1);
+            }
             root.Controls.Add(_list, 0, 2);
             root.Controls.Add(_bar, 0, 3);
             root.Controls.Add(_status, 0, 4);
@@ -177,8 +197,8 @@ namespace MissionPlanner.Controls.Logs
         {
             if (_vehicle == null && !_listing && !_downloading)
                 SetStatus(Connected
-                    ? "Press Refresh to list the logs on the vehicle."
-                    : "Connect to the vehicle, then press Refresh to list its logs.", StatusTone.Info);
+                    ? UiText.Translate("Press Refresh to list the logs on the vehicle.")
+                    : UiText.Translate("Connect to the vehicle, then press Refresh to list its logs."), StatusTone.Info);
         }
 
         /// <summary>The page hides; a download carries on.</summary>
@@ -207,7 +227,7 @@ namespace MissionPlanner.Controls.Logs
 
             if (!Connected)
             {
-                SetStatus("Connect to the vehicle to download its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Connect to the vehicle to download its logs."), StatusTone.Warning);
                 UpdateButtons();
                 return;
             }
@@ -215,7 +235,7 @@ namespace MissionPlanner.Controls.Logs
             // ArduPilot answers nothing about its logs while armed: asking would only wait out the retries
             if (MainV2.comPort.MAV.cs.armed)
             {
-                SetStatus("Disarm the vehicle to list its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Disarm the vehicle to list its logs."), StatusTone.Warning);
                 return;
             }
 
@@ -226,7 +246,7 @@ namespace MissionPlanner.Controls.Logs
             _vehicle = MainV2.comPort.MAV;
             _listing = true;
             _bar.Value = -1;
-            SetStatus("Getting the list of logs...", StatusTone.Info);
+            SetStatus(UiText.Translate("Getting the list of logs..."), StatusTone.Info);
             UpdateButtons();
 
             System.Threading.Tasks.Task.Run(() =>
@@ -260,11 +280,11 @@ namespace MissionPlanner.Controls.Logs
 
             // ArduPilot answers nothing about its logs while armed
             if (_vehicle?.cs.armed == true)
-                SetStatus("Disarm the vehicle to download its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Disarm the vehicle to download its logs."), StatusTone.Warning);
             else if (error != null)
-                SetStatus("Couldn't get the list of logs: " + error.Message, StatusTone.Error);
+                SetStatus(UiText.Format($"Couldn't get the list of logs: {error.Message}"), StatusTone.Error);
             else if (_entries.Count == 0)
-                SetStatus("There are no logs on the vehicle.", StatusTone.Info);
+                SetStatus(UiText.Translate("There are no logs on the vehicle."), StatusTone.Info);
             else
                 ShowSelection();
 
@@ -280,7 +300,9 @@ namespace MissionPlanner.Controls.Logs
 
         private void UpdateTitle()
         {
-            _title.Text = _entries.Count == 0 ? "Logs on the vehicle" : "Logs on the vehicle (" + _entries.Count + ")";
+            _title.Text = UiText.Translate("Logs on the vehicle") + (_entries.Count == 0 ? "" : " (" + _entries.Count + ")");
+            if (System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN")
+                _list.Visible = _entries.Count > 0;
         }
 
         // with nothing else to say: what is selected, or how to select
@@ -291,10 +313,19 @@ namespace MissionPlanner.Controls.Logs
 
             var ticked = _list.TickedItems;
             if (ticked.Count == 0)
-                SetStatus("Tick the logs to download, or download them all.", StatusTone.Info);
+                SetStatus(UiText.Translate("Tick the logs to download, or download them all."), StatusTone.Info);
             else
-                SetStatus(LogDownloadText.Count(ticked.Count, "log") + " selected, " + FileSetDownload.FormatSize(
-                    ticked.Sum(a => (long) ((MAVLink.mavlink_log_entry_t) a.Tag).size)), StatusTone.Info);
+            {
+                var size = FileSetDownload.FormatSize(ticked.Sum(a => (long) ((MAVLink.mavlink_log_entry_t) a.Tag).size));
+                SetStatus(UiText.Format($"{LogCount(ticked.Count)} selected, {size}"), StatusTone.Info);
+            }
+        }
+
+        private static string LogCount(int count)
+        {
+            return System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN"
+                ? UiText.Format($"{count} logs")
+                : LogDownloadText.Count(count, "log");
         }
 
         // what can be done now: nothing with the vehicle while its list loads or logs download. Without a vehicle
@@ -320,20 +351,20 @@ namespace MissionPlanner.Controls.Logs
 
             if (!Connected)
             {
-                SetStatus("Connect to the vehicle to download its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Connect to the vehicle to download its logs."), StatusTone.Warning);
                 return;
             }
 
             // a reconnect, or another vehicle picked, makes the list another vehicle's
             if (MainV2.comPort.MAV != _vehicle)
             {
-                SetStatus("The list is from another connection or vehicle: press Refresh first.", StatusTone.Warning);
+                SetStatus(UiText.Translate("The list is from another connection or vehicle: press Refresh first."), StatusTone.Warning);
                 return;
             }
 
             if (_vehicle.cs.armed)
             {
-                SetStatus("Disarm the vehicle to download its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Disarm the vehicle to download its logs."), StatusTone.Warning);
                 return;
             }
 
@@ -343,7 +374,7 @@ namespace MissionPlanner.Controls.Logs
             }
             catch (Exception ex)
             {
-                SetStatus("Couldn't make the log folder " + Settings.Instance.LogDir + ": " + ex.Message,
+                SetStatus(UiText.Format($"Couldn't make the log folder {Settings.Instance.LogDir}: {ex.Message}"),
                     StatusTone.Error);
                 return;
             }
@@ -372,7 +403,7 @@ namespace MissionPlanner.Controls.Logs
 
             _cancel.Cancel();
             _stop.Enabled = false;
-            SetStatus("Stopping the download...", StatusTone.Info);
+            SetStatus(UiText.Translate("Stopping the download..."), StatusTone.Info);
         }
 
         // the logs one after another, on the download's thread
@@ -411,7 +442,7 @@ namespace MissionPlanner.Controls.Logs
             catch (Exception ex)
             {
                 log.Error(ex);
-                failure = ex is TimeoutException ? "the vehicle stopped sending it" : ex.Message;
+                failure = ex is TimeoutException ? UiText.Translate("the vehicle stopped sending it") : ex.Message;
             }
 
             LogStyle.Post(this, () => Downloaded(done, entries.Length, failure, canceled));
@@ -505,7 +536,7 @@ namespace MissionPlanner.Controls.Logs
             uint done = _finished + Math.Min(_current, _currentSize);
             _bar.Value = _total == 0 ? 0 : Math.Min(1.0, done / (double) _total);
             SetStatus(LogDownloadText.Progress(_currentLog, _currentIndex, _currentCount, done, _total,
-                (DateTime.Now - _started).TotalSeconds), StatusTone.Info);
+                (DateTime.Now - _started).TotalSeconds, display: true), StatusTone.Info);
         }
 
         private void Downloaded(int done, int count, string failure, bool canceled)
@@ -516,13 +547,13 @@ namespace MissionPlanner.Controls.Logs
             _bar.Value = null;
 
             if (failure != null)
-                SetStatus("Couldn't download log " + _currentLog + ": " + failure +
-                          (done > 0 ? " (" + done + " of " + count + " downloaded)" : ""), StatusTone.Error);
+                SetStatus(UiText.Format($"Couldn't download log {_currentLog}: {failure}") +
+                          (done > 0 ? UiText.Format($" ({done} of {count} downloaded)") : ""), StatusTone.Error);
             else if (canceled)
-                SetStatus(done > 0 ? "Stopped after " + done + " of " + count + " logs." : "Download stopped.",
+                SetStatus(done > 0 ? UiText.Format($"Stopped after {done} of {count} logs.") : UiText.Translate("Download stopped."),
                     StatusTone.Info);
             else
-                SetStatus("Downloaded " + LogDownloadText.Count(done, "log") + " to " + Path.GetDirectoryName(_lastFile),
+                SetStatus(UiText.Format($"Downloaded {LogCount(done)} to {Path.GetDirectoryName(_lastFile)}"),
                     StatusTone.Done);
 
             UpdateButtons();
@@ -532,17 +563,18 @@ namespace MissionPlanner.Controls.Logs
         {
             if (!Connected)
             {
-                SetStatus("Connect to the vehicle to erase its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Connect to the vehicle to erase its logs."), StatusTone.Warning);
                 return;
             }
 
             if (MainV2.comPort.MAV.cs.armed)
             {
-                SetStatus("Disarm the vehicle to erase its logs.", StatusTone.Warning);
+                SetStatus(UiText.Translate("Disarm the vehicle to erase its logs."), StatusTone.Warning);
                 return;
             }
 
-            if (CustomMessageBox.Show("Erase every log on the vehicle? This can't be undone.", "Erase All Logs",
+            if (CustomMessageBox.Show(UiText.Translate("Erase every log on the vehicle? This can't be undone."),
+                    UiText.Translate("Erase All Logs"),
                     MessageBoxButtons.YesNo) != (int) DialogResult.Yes)
                 return;
 
@@ -552,7 +584,7 @@ namespace MissionPlanner.Controls.Logs
             }
             catch (Exception ex)
             {
-                SetStatus("Couldn't erase the logs: " + ex.Message, StatusTone.Error);
+                SetStatus(UiText.Format($"Couldn't erase the logs: {ex.Message}"), StatusTone.Error);
                 return;
             }
 
@@ -560,7 +592,7 @@ namespace MissionPlanner.Controls.Logs
             _list.SetItems(null);
             UpdateTitle();
             UpdateButtons();
-            SetStatus("The vehicle is erasing its logs, which takes 30 to 90 seconds.", StatusTone.Info);
+            SetStatus(UiText.Translate("The vehicle is erasing its logs, which takes 30 to 90 seconds."), StatusTone.Info);
         }
 
         // an owner's action, any failure in the status line
@@ -587,7 +619,7 @@ namespace MissionPlanner.Controls.Logs
         private static string[] PickTextLogs()
         {
             using (var dialog = new OpenFileDialog
-                       {Filter = "Text log (*.log)|*.log", Multiselect = true, RestoreDirectory = true})
+                       {Filter = UiText.Translate("Text log (*.log)") + "|*.log", Multiselect = true, RestoreDirectory = true})
             {
                 try
                 {
@@ -606,7 +638,7 @@ namespace MissionPlanner.Controls.Logs
         // a text log read through and written out as KML, saying how it went in the status line
         private void MakeKml(string file, string output, Action<LogOutput> write)
         {
-            SetStatus("Reading " + Path.GetFileName(file) + "...", StatusTone.Info);
+            SetStatus(UiText.Format($"Reading {Path.GetFileName(file)}..."), StatusTone.Info);
             _status.Update();
             try
             {
@@ -618,12 +650,12 @@ namespace MissionPlanner.Controls.Logs
                 }
 
                 write(lo);
-                SetStatus("Made " + Path.GetFileName(output), StatusTone.Done);
+                SetStatus(UiText.Format($"Made {Path.GetFileName(output)}"), StatusTone.Done);
             }
             catch (Exception ex)
             {
                 log.Error(ex);
-                SetStatus("Couldn't make a KML of " + Path.GetFileName(file) + ": " + ex.Message, StatusTone.Error);
+                SetStatus(UiText.Format($"Couldn't make a KML of {Path.GetFileName(file)}: {ex.Message}"), StatusTone.Error);
             }
         }
 

@@ -57,7 +57,7 @@ namespace MissionPlanner.Log
 
         void createFileList(object directory)
         {
-            Loading.ShowLoading("Scanning for files", this);
+            Loading.ShowLoading("Scanning for files", this, UiText.Translate("Scanning for files"));
 
             var files1 = GetFiles(directory.ToString(), "*.tlog");
             var files2 = GetFiles(directory.ToString(), "*.bin");
@@ -81,7 +81,7 @@ namespace MissionPlanner.Log
                     //new ParallelOptions() { MaxDegreeOfParallelism = 8 },
                     async (file) => { await ProcessFile(file).ConfigureAwait(false); });
 
-            Loading.ShowLoading("Populating Data", this);
+            Loading.ShowLoading("Populating Data", this, UiText.Translate("Populating Data"));
 
             this.BeginInvokeIfRequired(a =>
             {
@@ -102,7 +102,8 @@ namespace MissionPlanner.Log
         async Task processbg(string file)
         {
             a++;
-            Loading.ShowLoading(a + "/" + files.Count + " " + file, this);
+            FormattableString progress = $"{a}/{files.Count} {file}";
+            Loading.ShowLoading(progress.ToString(), this, UiText.Format(progress));
 
             if (!File.Exists(file + ".jpg"))
             {
@@ -141,7 +142,7 @@ namespace MissionPlanner.Log
                     catch (Exception ex)
                     {
                         log.Debug(ex.ToString());
-                        CustomMessageBox.Show("Log Can not be opened. Are you still connected?");
+                        CustomMessageBox.Show(UiText.Translate("Log Can not be opened. Are you still connected?"));
                         return;
                     }
                     mine.logreadmode = true;
@@ -371,7 +372,7 @@ namespace MissionPlanner.Log
 
         private void btnDeleteLog_Click(object sender, EventArgs e)
         {
-            if (CustomMessageBox.Show(string.Format("Do you really want to delete {0} logs?", objectListView1.SelectedIndices.Count), MessageBoxButtons: CustomMessageBox.MessageBoxButtons.YesNo) == CustomMessageBox.DialogResult.Yes)
+            if (CustomMessageBox.Show(string.Format(UiText.Translate("Do you really want to delete {0} logs?"), objectListView1.SelectedIndices.Count), MessageBoxButtons: CustomMessageBox.MessageBoxButtons.YesNo) == CustomMessageBox.DialogResult.Yes)
             {
                 foreach (int i in objectListView1.SelectedIndices)
                 {
@@ -394,7 +395,7 @@ namespace MissionPlanner.Log
                         }
                         catch (Exception ex)
                         {
-                            CustomMessageBox.Show(string.Format("Error has been occured when trying to delete {0}\r\n{1}", log.fullname, ex.Message));
+                            CustomMessageBox.Show(string.Format(UiText.Translate("Error has been occured when trying to delete {0}\r\n{1}"), log.fullname, ex.Message));
                         }
                     }
 
@@ -425,7 +426,7 @@ namespace MissionPlanner.Log
 
             }
 
-            lbStats.Text = string.Format("Selected: {2}; TimeInAir: {0}; DistTraveled: {1}m", ToHours(timeInAir), (int)distTraveled, objectListView1.SelectedIndices.Count);
+            lbStats.Text = string.Format(UiText.Translate("Selected: {2}; TimeInAir: {0}; DistTraveled: {1}m"), ToHours(timeInAir), (int)distTraveled, objectListView1.SelectedIndices.Count);
         }
 
         private static string ToHours(float seconds)

@@ -74,7 +74,7 @@ namespace MissionPlanner.Utilities
 
             public override string ToString()
             {
-                return "[" + String.Join(" ", _shorts.Take((_bytes.Length / 2)).ToList()) + "]";
+                return "[" + String.Join(" ", Shorts.ToArray()) + "]";
             }
         }
 

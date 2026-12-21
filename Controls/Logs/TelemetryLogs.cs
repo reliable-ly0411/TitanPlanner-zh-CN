@@ -64,11 +64,11 @@ namespace MissionPlanner.Controls.Logs
             Font = _font;
             Padding = new Padding(10, 8, 10, 4);
 
-            _title = LogStyle.Title("Telemetry logs", _titleFont);
-            _refresh = LogStyle.Button<SecondaryButton>("Refresh", _font);
+            _title = LogStyle.Title(UiText.Translate("Telemetry logs"), _titleFont);
+            _refresh = LogStyle.Button<SecondaryButton>(UiText.Translate("Refresh"), _font);
             _refresh.Margin = new Padding(6, 0, 0, 0);
             _refresh.Click += (s, e) => Rescan();
-            _tips.SetToolTip(_refresh, "Look through the log folder again");
+            _tips.SetToolTip(_refresh, UiText.Translate("Look through the log folder again"));
             _headerButtons = new FlowLayoutPanel
             {
                 AutoSize = true,
@@ -82,8 +82,13 @@ namespace MissionPlanner.Controls.Logs
             var header = LogStyle.Row(new Control[] {_title}, new Control[] {_headerButtons});
             header.Margin = new Padding(0, 0, 0, 6);
 
-            _list = new LogGrid(false, new LogGrid.Column("Started", fill: true), new LogGrid.Column("System", 74),
-                new LogGrid.Column("Length", 66, right: true), new LogGrid.Column("Size", 76, right: true))
+            // The generic "Length" string refers to a route, not elapsed time.
+            var length = System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN"
+                ? UiText.Translate("Log duration")
+                : "Length";
+            _list = new LogGrid(false, new LogGrid.Column(UiText.Translate("Started"), fill: true),
+                new LogGrid.Column(UiText.Translate("System"), 74), new LogGrid.Column(length, 66, right: true),
+                new LogGrid.Column(UiText.Translate("Size"), 76, right: true))
             {
                 Dock = DockStyle.Fill,
                 Margin = new Padding(0)
@@ -101,14 +106,14 @@ namespace MissionPlanner.Controls.Logs
 
             _tools = LogStyle.Flow();
             _tools.Margin = new Padding(0, 2, 0, 0);
-            var openFolder = LogStyle.Button<SecondaryButton>("Open Log Folder", _font);
+            var openFolder = LogStyle.Button<SecondaryButton>(UiText.Translate("Open Log Folder"), _font);
             openFolder.Click += (s, e) => LogStyle.ShowInFolder(SelectedFile ?? _loaded);
-            _tips.SetToolTip(openFolder, "Open the log folder, the log picked in the list picked out");
+            _tips.SetToolTip(openFolder, UiText.Translate("Open the log folder, the log picked in the list picked out"));
             _tools.Controls.Add(openFolder);
 
             _root = new TableLayoutPanel
             {
-                Dock = DockStyle.Fill,
+                Dock = DockStyle.Top,
                 ColumnCount = 1,
                 RowCount = 5,
                 Margin = new Padding(0)
@@ -124,6 +129,26 @@ namespace MissionPlanner.Controls.Logs
             _root.Controls.Add(_open, 0, 2);
             _root.Controls.Add(playRow, 0, 3);
             _root.Controls.Add(_tools, 0, 4);
+            // A short Logs pane can leave a negative percentage row, drawing the status
+            // and playback controls over the header. Scroll the page, not the button rows.
+            AutoScroll = true;
+            void FitRows()
+            {
+                int width = Math.Max(1, ClientSize.Width - Padding.Horizontal -
+                                        SystemInformation.VerticalScrollBarWidth);
+                var available = new Size(width, 0);
+                // The first data row follows both the column headings and the group heading.
+                int height = _list.ColumnHeadersHeight + 2 * _list.RowTemplate.Height +
+                             (int) Math.Ceiling(_root.RowStyles[2].Height);
+                foreach (Control row in new Control[] {header, playRow, _tools})
+                    height += row.GetPreferredSize(available).Height + row.Margin.Vertical;
+                _root.Height = Math.Max(height, ClientSize.Height - Padding.Vertical);
+            }
+
+            SizeChanged += (s, e) => FitRows();
+            _tools.ControlAdded += (s, e) => FitRows();
+            _headerButtons.ControlAdded += (s, e) => FitRows();
+            FitRows();
             Controls.Add(_root);
 
             _lockWatch.Tick += (s, e) => UpdateLock();
@@ -349,7 +374,7 @@ namespace MissionPlanner.Controls.Logs
         {
             if (_locked)
             {
-                _open.Set("Telemetry logs can't be played while the vehicle is connected and armed.",
+                _open.Set(UiText.Translate("Telemetry logs can't be played while the vehicle is connected and armed."),
                     StatusTone.Warning);
                 _tips.SetToolTip(_open, "");
                 return;
@@ -357,11 +382,11 @@ namespace MissionPlanner.Controls.Logs
 
             string text;
             if (_loaded != null)
-                text = "Open: " + Describe(_loaded);
+                text = UiText.Format($"Open: {Describe(_loaded)}");
             else if (_scanned && _count == 0)
-                text = "There are no telemetry logs in the log folder yet.";
+                text = UiText.Translate("There are no telemetry logs in the log folder yet.");
             else
-                text = "Double-click a log to play it.";
+                text = UiText.Translate("Double-click a log to play it.");
 
             _open.Set(text, _loaded != null ? StatusTone.Done : StatusTone.Info);
             _tips.SetToolTip(_open, _loaded ?? "");
@@ -373,10 +398,16 @@ namespace MissionPlanner.Controls.Logs
             if (!_byPath.TryGetValue(file, out var found))
                 return Path.GetFileName(file);
 
-            var parts = new List<string> {found.Item2.Start.ToString("yyyy-MM-dd  HH:mm:ss"), found.Item1.Name};
+            var parts = new List<string> {found.Item2.Start.ToString("yyyy-MM-dd  HH:mm:ss"), GroupLabel(found.Item1)};
             if (!string.IsNullOrEmpty(found.Item2.System))
-                parts.Add("System " + found.Item2.System);
+                parts.Add(UiText.Format($"System {found.Item2.System}"));
             return string.Join(LogDownloadText.Dot, parts);
+        }
+
+        // Only the index's three synthetic headings are UI text. Keep folder names as supplied.
+        private static string GroupLabel(TelemetryLogIndex.Group group)
+        {
+            return group.Aside || group.Key == "" ? UiText.Translate(group.Name) : group.Name;
         }
 
         // the log folder looked through on a worker; asked again while it runs, once more after
@@ -485,7 +516,7 @@ namespace MissionPlanner.Controls.Logs
             if (error != null)
             {
                 log.Error(error);
-                _open.Set("Couldn't look through the log folder: " + error.Message, StatusTone.Error);
+                _open.Set(UiText.Format($"Couldn't look through the log folder: {error.Message}"), StatusTone.Error);
                 return;
             }
 
@@ -499,7 +530,7 @@ namespace MissionPlanner.Controls.Logs
                 if (_seenGroups.Add(group.Key) && group.Aside)
                     _list.SetFolded(group.Key, true);
 
-                items.Add(LogGrid.Item.Heading(group.Key, group.Name + "  (" + group.Logs.Count + ")"));
+                items.Add(LogGrid.Item.Heading(group.Key, GroupLabel(group) + "  (" + group.Logs.Count + ")"));
                 foreach (var tlog in group.Logs)
                 {
                     var path = Path.Combine(root, tlog.RelativePath);
@@ -517,7 +548,7 @@ namespace MissionPlanner.Controls.Logs
             _scanned = true;
             _list.SetItems(items);
             _list.Marked = _loaded;
-            _title.Text = count == 0 ? "Telemetry logs" : "Telemetry logs (" + count + ")";
+            _title.Text = UiText.Translate("Telemetry logs") + (count == 0 ? "" : " (" + count + ")");
             ShowOpen();
         }
     }

@@ -19,7 +19,7 @@ namespace MissionPlanner.Controls
         public MAVLinkGraphWindow(MAVLinkInterface mav, MAVLinkFieldKey key, IEnumerable<MAVLinkFieldGraph.Sample> seed,
             bool derivative = false)
         {
-            Text = key.Title;
+            Text = MAVLinkFieldGraph.DisplayTitle(key);
             ClientSize = new Size(720, 400);
             MinimumSize = new Size(320, 220);
             StartPosition = FormStartPosition.WindowsDefaultLocation;

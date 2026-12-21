@@ -34,6 +34,27 @@ namespace MissionPlanner.Controls
         /// <summary>The Smooth choices (<see cref="Smooth"/>), none to the most.</summary>
         public static readonly string[] SmoothNames = {"Off", "Light", "Medium", "Heavy"};
 
+        // Show the smoothing strength, not the unrelated speed preset called "Medium".
+        internal static string[] SmoothLabels()
+        {
+            return SmoothNames.Select(name =>
+            {
+                if (name == "Off")
+                    return UiText.Translate(name);
+                var source = "Graph smoothing: " + name;
+                var label = UiText.Translate(source);
+                return label == source ? name : label;
+            }).ToArray();
+        }
+
+        // Preserve the canonical title for raw field identification and searches.
+        internal static string DisplayTitle(MAVLinkFieldKey key)
+        {
+            var component = MAVLinkFields.ComponentName(key.Compid);
+            return UiText.Format($"{key.Name}, System {key.Sysid}, Comp {key.Compid}") +
+                   (component.Length == 0 ? "" : " " + component);
+        }
+
         // how many readings each Smooth choice averages over
         private static readonly int[] SmoothWindows = {1, 5, 15, 45};
 
@@ -258,7 +279,7 @@ namespace MissionPlanner.Controls
                 Width = 76,
                 Margin = new Padding(4, 4, 12, 0)
             };
-            _smooth.Items.AddRange(SmoothNames.Cast<object>().ToArray());
+            _smooth.Items.AddRange(SmoothLabels());
             _smooth.SelectedIndex =
                 Math.Max(0, Math.Min(SmoothNames.Length - 1, Settings.Instance.GetInt32(SmoothSetting, 0)));
             _smooth.SelectedIndexChanged += (s, e) =>
@@ -266,11 +287,11 @@ namespace MissionPlanner.Controls
                 Settings.Instance[SmoothSetting] = _smooth.SelectedIndex.ToString(CultureInfo.InvariantCulture);
                 _changed = true;
             };
-            tips.SetToolTip(_smooth, SmoothTip);
+            tips.SetToolTip(_smooth, UiText.Translate(SmoothTip));
 
             _bestFit = new CheckBox
             {
-                Text = "Best fit",
+                Text = UiText.Translate("Best fit"),
                 AutoSize = true,
                 Margin = new Padding(0, 6, 12, 0),
                 Checked = Settings.Instance.GetBoolean(BestFitSetting)
@@ -281,16 +302,17 @@ namespace MissionPlanner.Controls
                 _changed = true;
             };
             tips.SetToolTip(_bestFit,
-                BestFitTip + "\nIts slope, the change per second, is in the statistics under the graph.");
+                UiText.Translate(BestFitTip) + "\n" +
+                UiText.Translate("Its slope, the change per second, is in the statistics under the graph."));
 
-            _derivative = new CheckBox {Text = "Derivative", AutoSize = true, Margin = new Padding(0, 6, 12, 0)};
+            _derivative = new CheckBox {Text = UiText.Translate("Derivative"), AutoSize = true, Margin = new Padding(0, 6, 12, 0)};
             _derivative.CheckedChanged += (s, e) =>
             {
                 // other numbers: the value axis fits them afresh
                 _yHeld = false;
                 _changed = true;
             };
-            tips.SetToolTip(_derivative, DerivativeTip);
+            tips.SetToolTip(_derivative, UiText.Translate(DerivativeTip));
 
             var points = _pointsBox = new NumericUpDown
             {
@@ -306,7 +328,7 @@ namespace MissionPlanner.Controls
                 Points = (int) points.Value;
                 PointsChanged?.Invoke(this, EventArgs.Empty);
             };
-            tips.SetToolTip(points, PointsTip);
+            tips.SetToolTip(points, UiText.Translate(PointsTip));
 
             // wraps onto more rows where the graph is narrow
             var tools = _tools = new FlowLayoutPanel
@@ -327,15 +349,15 @@ namespace MissionPlanner.Controls
                 Visible = false
             };
             tools.Controls.Add(_title);
-            _toolControls.Add(new Label {Text = "Smooth", AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
+            _toolControls.Add(new Label {Text = UiText.Translate("Smooth"), AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
             _toolControls.Add(_smooth);
             _toolControls.Add(_bestFit);
             _toolControls.Add(_derivative);
-            _toolControls.Add(new Label {Text = "Points", AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
+            _toolControls.Add(new Label {Text = UiText.Translate("Points"), AutoSize = true, Margin = new Padding(0, 7, 0, 0)});
             _toolControls.Add(points);
             if (popOut)
             {
-                var button = new MyButton {Text = "Pop out", Width = 80, Height = 24, Margin = new Padding(0, 3, 0, 0)};
+                var button = new MyButton {Text = UiText.Translate("Pop out"), Width = 80, Height = 24, Margin = new Padding(0, 3, 0, 0)};
                 button.Click += (s, e) => PopOut?.Invoke(this, EventArgs.Empty);
                 _toolControls.Add(button);
             }
@@ -348,7 +370,7 @@ namespace MissionPlanner.Controls
             {
                 var remove = new CloseGlyph {Margin = new Padding(0, 3, 0, 0)};
                 remove.Click += (s, e) => RemoveClicked?.Invoke(this, EventArgs.Empty);
-                tips.SetToolTip(remove, "Remove");
+                tips.SetToolTip(remove, UiText.Translate("Remove"));
                 AddTrailing(remove);
             }
 
@@ -440,12 +462,12 @@ namespace MissionPlanner.Controls
         private MyButton ToolButton(string text, string toolTip, EventHandler click, bool secondary)
         {
             var button = secondary ? new SecondaryButton() : new MyButton();
-            button.Text = text;
-            button.Width = TextRenderer.MeasureText(text, Font).Width + 24;
+            button.Text = UiText.Translate(text ?? "");
+            button.Width = TextRenderer.MeasureText(button.Text, Font).Width + 24;
             button.Height = 24;
             button.Click += click;
             if (!string.IsNullOrEmpty(toolTip))
-                _tips.SetToolTip(button, toolTip);
+                _tips.SetToolTip(button, UiText.Translate(toolTip));
             return button;
         }
 
@@ -826,7 +848,7 @@ namespace MissionPlanner.Controls
             }
 
             if (lines > StatsRows)
-                rows.Add("and " + (lines - StatsRows) + " more");
+                rows.Add(UiText.Format($"and {lines - StatsRows} more"));
             var text = ShowStatistics ? string.Join(Environment.NewLine, rows) : "";
             if (_stats.Text != text)
                 _stats.Text = text;
@@ -835,7 +857,7 @@ namespace MissionPlanner.Controls
             var pane = _zg.GraphPane;
             var units = _units;
             if (derivative)
-                units = units.Length > 0 ? units + "/s" : "per second";
+                units = units.Length > 0 ? units + "/s" : UiText.Translate("per second");
             pane.YAxis.Title.Text = units;
             pane.YAxis.Title.IsVisible = units.Length > 0;
 
@@ -952,15 +974,14 @@ namespace MissionPlanner.Controls
             if (name != null)
                 row.Append(name).Append("   ");
             if (summary.Count == 0)
-                return row.Append("No readings").ToString();
+                return row.Append(UiText.Translate("No readings")).ToString();
 
-            row.Append("Last ").Append(Number(summary.Last))
-                .Append("   Min ").Append(Number(summary.Min))
-                .Append("   Max ").Append(Number(summary.Max))
-                .Append("   Mean ").Append(Number(summary.Mean))
-                .Append("   Std dev ").Append(Number(summary.StdDev));
+            row.AppendFormat(CultureInfo.CurrentCulture,
+                UiText.Translate("Last {0}   Min {1}   Max {2}   Mean {3}   Std dev {4}"),
+                Number(summary.Last), Number(summary.Min), Number(summary.Max), Number(summary.Mean), Number(summary.StdDev));
             if (slope.HasValue)
-                row.Append("   Slope ").Append(slope.Value >= 0 ? "+" : "").Append(Number(slope.Value)).Append("/s");
+                row.AppendFormat(CultureInfo.CurrentCulture, UiText.Translate("   Slope {0}{1}/s"),
+                    slope.Value >= 0 ? "+" : "", Number(slope.Value));
             return row.ToString();
         }
 
@@ -1121,9 +1142,9 @@ namespace MissionPlanner.Controls
             menu.Items.RemoveByKey("set_default");
             var reset = menu.Items["undo_all"];
             if (reset != null)
-                reset.Text = "Reset";
+                reset.Text = UiText.Translate("Reset");
 
-            menu.Items.Add(new ToolStripMenuItem("Save Data As CSV...", null, (s, e) => SaveCsv())
+            menu.Items.Add(new ToolStripMenuItem(UiText.Translate("Save Data As CSV..."), null, (s, e) => SaveCsv())
                 {Enabled = _name.Length > 0 && _samples.Count > 0});
         }
 
@@ -1142,7 +1163,7 @@ namespace MissionPlanner.Controls
             var name = new string(_fileName.Select(c => invalid.Contains(c) ? '_' : c).ToArray());
             using (var dialog = new SaveFileDialog
                    {
-                       Filter = "CSV files (*.csv)|*.csv",
+                       Filter = UiText.Translate("CSV files (*.csv)") + "|*.csv",
                        FileName = name + " " + DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss", CultureInfo.InvariantCulture) +
                                   ".csv"
                    })
@@ -1156,7 +1177,7 @@ namespace MissionPlanner.Controls
                 }
                 catch (Exception ex)
                 {
-                    CustomMessageBox.Show("Couldn't save the data: " + ex.Message, Strings.ERROR);
+                    CustomMessageBox.Show(UiText.Format($"Couldn't save the data: {ex.Message}"), Strings.ERROR);
                 }
             }
         }
