@@ -231,6 +231,12 @@ namespace MissionPlanner.GCSViews
         {
             InitializeComponent();
 #if !LIB
+            myGMAP1.Paint += DrawHomeHeading;
+            NUM_heading.TextChanged += (sender, args) =>
+            {
+                if (homemarker != null)
+                    myGMAP1.Invalidate();
+            };
             var planeChain = AddPlaneSwarmChainButton();
             if (UsesEnhancedChinese)
                 ConfigureLocationCatalog();
@@ -271,6 +277,17 @@ namespace MissionPlanner.GCSViews
         }
 
 #if !LIB
+        private void DrawHomeHeading(object sender, PaintEventArgs e)
+        {
+            if (homemarker == null || !homemarker.IsVisible || homemarker.Overlay?.IsVisibile != true ||
+                !myGMAP1.MarkersEnabled)
+                return;
+
+            // Reading NumericUpDown.Value during paint can validate a pending edit. Only mirror the text.
+            SimulationHeadingGlyph.Draw(e.Graphics, myGMAP1.ClientRectangle, homemarker.LocalAreaInControlSpace,
+                NUM_heading.Text, myGMAP1.Bearing);
+        }
+
         private void ConfigureSimulationModelList()
         {
             var resources = new System.ComponentModel.ComponentResourceManager(typeof(SITL));
