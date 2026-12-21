@@ -128,7 +128,10 @@ partial class ShortcutRegression
             }
             var cells = table.Controls.OfType<Label>().ToArray();
 
-            Check(group.Width == columns.ClientSize.Width - columns.Padding.Horizontal - group.Margin.Horizontal,
+            int viewportWidth = columns.ClientSize.Width;
+            if (Type.GetType("Mono.Runtime") != null && columns.VerticalScroll.Visible)
+                viewportWidth -= SystemInformation.VerticalScrollBarWidth;
+            Check(group.Width == viewportWidth - columns.Padding.Horizontal - group.Margin.Horizontal,
                 phase + ": shortcut group no longer follows the full settings width");
             Check(cells.Length > 75, "Fixture did not exercise the long help table");
             int finalRow = cells.Max(label => label.Bottom);
@@ -197,11 +200,13 @@ partial class ShortcutRegression
                 }
 
                 Measure("standard width", fixture);
+                Check(!fixture.Columns.HorizontalScroll.Visible, "Settings added a horizontal scrollbar");
                 foreach (int width in new[] { 850, 1420, 1024, 850, 1024 })
                 {
                     form.Width = width;
                     Application.DoEvents();
                     revisit();
+                    Check(!fixture.Columns.HorizontalScroll.Visible, "Unexpected horizontal scroll at " + width);
                     string settled = Measure("after resize to " + width, fixture);
                     revisit();
                     Check(Measure("revisited at " + width, fixture) == settled, "Resize left unstable shortcut geometry");

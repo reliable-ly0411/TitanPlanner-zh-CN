@@ -1,19 +1,33 @@
-# Settings shortcut group regression (#26)
+# Settings shortcut group regression (#26, #190)
 
-The long bilingual keyboard-shortcut table must measure to its content. Pairing
-`DockStyle.Fill` with an auto-sized parent let each repeat activation on Mono feed
-the preceding filled height back into the shortcut group. Docking just this
-table to the top decouples its content height from the previous parent height.
+On Mono, a table docked with `DockStyle.Fill` inside an auto-sized group can
+feed its previous height back into the next layout. This can clip option rows
+or push the last shortcut below the scroll range. The shortcut table uses
+`DockStyle.Top` so its rows determine its height. The other settings tables
+that exhibited the same growth on Mono also dock to the top on that runtime.
 
-The fixture builds the existing Backstage control, verbatim production settings
-column layout/helpers/shortcut group, and a fixture registry of 38 existing
-shortcut descriptions, without starting the application. The feature's exact
-bilingual strings are compiled from the production dictionary. It substitutes
-the requested test DPI for the one unsupported Mono 6.x Control.DeviceDpi
-getter and uses synthetic neighboring settings. It checks 12 warm activations,
-narrow/wide resizing and restoring the initial width, complete row/table
-containment, no neighboring overlap, final row reachable with vertical scroll,
-and neighboring keyboard focus.
+Mono includes the vertical scrollbar in `ClientSize.Width`. When the bar is
+visible, the settings panel subtracts `SystemInformation.VerticalScrollBarWidth`
+before sizing its columns. Native Windows Forms already excludes that space.
+The fixture checks that the full-width group fits the resulting viewport and
+that no horizontal scrollbar remains after layout settles.
+
+When mounting or resizing the page changes the shortcut group's width, the
+panel suspends layout of the help table while docking and text wrapping update
+the column widths. A `finally` block resumes layout synchronously so the table
+can measure the rows with their final widths.
+
+The fixture uses the production Backstage control, settings layout helpers
+and shortcut group. It builds 38 synthetic shortcut entries from real
+dictionary descriptions and assigns test keys and scopes. The application
+discovers its own shortcuts at runtime. Only a full application check can
+confirm the registered count, keys and order for a given build.
+
+The fixture substitutes the requested DPI for the unsupported Mono 6.x
+`Control.DeviceDpi` getter and uses synthetic neighboring settings. It checks
+option row containment on first activation, 12 warm activations, resizing
+and restoring the initial width, table bounds, group overlap, vertical
+scrolling to the final row and keyboard focus on a neighboring control.
 
 Requires Python 3, Mono (`mcs` and `mono`) and an isolated X display. Example:
 
@@ -27,11 +41,12 @@ Use matching display and `--dpi` values. Use `--language zh-Hans` or
 regression, repeat using `--planner-source /path/to/the/prior/ConfigPlanner.cs`
 from an earlier commit.
 
-On Mono 6.8 at 120 DPI and root width 766 px the old source failed with group
+## Historical measurements for #26
+
+These figures predate the #190 fixture changes. On Mono 6.8 at 120 DPI and root width 766 px the old source failed with group
 height 880→1045 px on a same-width return (scroll height 2954→3119 px). With the
 fix, the group remained at 1657 px and total scroll height 3731 px throughout
 same-width returns and after restoring the original width. Enhanced Chinese
 checks passed at 96/120/144/192 display DPI and stock Simplified Chinese and
-English passed at 120. These are isolated layout measurements, not actual
-Windows per-monitor DPI, full-product performance, or an explanation of the
-separately observed native long pause.
+English passed at 120. Windows DPI, full application performance and the previously
+observed native pause require separate measurements.
