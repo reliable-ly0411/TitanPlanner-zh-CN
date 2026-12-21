@@ -1,5 +1,6 @@
 ## Desktop display and offline browsing
 
+- On the Simulation page, the map fills spare space below the vehicle cards after resizing (#740). An arrow beside the start pin reflects the displayed heading (#741).
 - Ground station settings lay out shortcut descriptions and checkbox groups in batches. On Mono, the groups fit the viewport and the last shortcut stays reachable after resizing.
 - Message translations follow the source list and the individual row through playback. Ambiguous entries keep the original text. The offline lookup explains when translations are shown.
 - Enhanced Simplified Chinese shows shortcut descriptions alongside the original English. Missing translations fall back to the original text without filling the UI cache.
