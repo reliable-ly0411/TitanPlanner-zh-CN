@@ -1,6 +1,7 @@
 """Compare WiX authoring against two historical MSI databases without installing anything."""
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,25 @@ from package_msi import NS, author, msi_version
 # those bytes with check_msi_baseline.ps1, independently of the WiX generator.
 BASELINE = json.loads((Path(__file__).parent / 'fixtures/msi_upgrade.json').read_text())
 W = '{' + NS + '}'
+
+
+class ReadOnlyBaselineTests(unittest.TestCase):
+    def test_view_lifecycle_does_not_contribute_rows(self):
+        # PowerShell 5.1 emitted a null on each side of the two Upgrade rows.
+        # Only the row callback may supply data, including malformed rows.
+        script = (Path(__file__).resolve().parents[1] / 'check_msi_baseline.ps1').read_text()
+        reader = script.split('function Read-InstallerRows', 1)[1].split('\n}', 1)[0]
+        lifecycle = [line.strip() for line in reader.splitlines()
+                     if re.search(r'\$view\.(?:Execute|Close)\(', line)]
+        self.assertEqual(lifecycle, ['[void]$view.Execute()', '[void]$view.Close()'])
+        self.assertIn('while ($record = $view.Fetch())', reader)
+        self.assertIn('& $ProcessRow $record', reader)
+        self.assertNotIn('|', reader)
+        rules = script.split('$rules = @(', 1)[1].split('$conditions = @(', 1)[0]
+        self.assertNotRegex(rules, r'\|\s*(?:Where-Object|Select-Object|\?)')
+        self.assertIn('$rules.Count -ne 2', rules)
+        self.assertIn('|1|WIX_UPGRADE_DETECTED', rules)
+        self.assertIn('||2|WIX_DOWNGRADE_DETECTED', rules)
 
 
 class UpgradeContractTests(unittest.TestCase):
