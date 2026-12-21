@@ -63,6 +63,15 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 FlightTracking.ShowSummary = CHK_flightSummary.Checked;
 
             InitializeComponent();
+            CMB_language.Format += (sender, e) =>
+            {
+                var culture = e.ListItem as CultureInfo;
+                if (culture != null)
+                    e.Value = culture.Name == "zh-CN" ? "中文(简体)2"
+                        : culture.Name == "zh-Hans" ? "中文(简体)"
+                        : culture.NativeName + " [" + culture.Name + "]";
+            };
+            CMB_language.DropDownWidth = 300;
             CMB_Layout.Items.Add(DisplayNames.Basic);
             CMB_Layout.Items.Add(DisplayNames.Advanced);
             CMB_Layout.Items.Add(DisplayNames.Custom);
@@ -672,36 +681,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 Settings.Instance["severity"] = CMB_severity.SelectedIndex.ToString();
             }
 
-            // setup language selection
-            var cultureCodes = new[]
-            {
-                "en-US", "zh-Hans", "zh-TW", "ru-RU", "Fr", "Pl", "it-IT", "es-ES", "de-DE", "ja-JP", "id-ID", "ko-KR",
-                "ar", "pt", "tr", "ru-KZ", "uk"
-            };
-
-            _languages = cultureCodes
-                .Select(CultureInfoEx.GetCultureInfo)
-                .Where(c => c != null)
-                .ToList();
-
-            CMB_language.DisplayMember = "DisplayName";
-            CMB_language.DataSource = _languages;
-            var currentUiCulture = Thread.CurrentThread.CurrentUICulture;
-
-            for (var i = 0; i < _languages.Count; i++)
-            {
-                if (currentUiCulture.IsChildOf(_languages[i]))
-                {
-                    try
-                    {
-                        CMB_language.SelectedIndex = i;
-                    }
-                    catch
-                    {
-                    }
-                    break;
-                }
-            }
+            SetupLanguageSelector();
 
             // setup up camera button states
             if (MainV2.cam != null)
@@ -989,16 +969,66 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             Settings.Instance["severity"] = CMB_severity.SelectedIndex.ToString();
         }
 
+        private void SetupLanguageSelector()
+        {
+            // setup language selection
+            var cultureCodes = new[]
+            {
+                "en-US", "zh-Hans", "zh-CN", "zh-TW", "ru-RU", "Fr", "Pl", "it-IT", "es-ES", "de-DE", "ja-JP", "id-ID", "ko-KR",
+                "ar", "pt", "tr", "ru-KZ", "uk"
+            };
+
+            _languages = cultureCodes
+                .Select(CultureInfoEx.GetCultureInfo)
+                .Where(c => c != null)
+                .ToList();
+
+            CMB_language.DisplayMember = "NativeName";
+            CMB_language.DataSource = _languages;
+            var currentUiCulture = string.IsNullOrEmpty(Settings.Instance["language"])
+                ? Thread.CurrentThread.CurrentUICulture
+                : CultureInfoEx.GetCultureInfo(Settings.Instance["language"]) ?? Thread.CurrentThread.CurrentUICulture;
+
+            // Prefer the exact variant before its parent (zh-CN inherits zh-Hans).
+            CMB_language.SelectedItem = _languages.FirstOrDefault(c => c.Name == currentUiCulture.Name)
+                ?? _languages.FirstOrDefault(c => currentUiCulture.IsChildOf(c));
+
+        }
+
         private void CMB_language_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (startup)
+            var selectedCulture = CMB_language.SelectedItem as CultureInfo;
+            if (startup || selectedCulture == null || Settings.Instance["language"] == selectedCulture.Name)
                 return;
-            MainV2.instance.changelanguage((CultureInfo)CMB_language.SelectedItem);
 
-            MessageBox.Show("Please Restart the Planner");
+            // Save the preference for the next launch. Keep this session's UI and
+            // vehicle connection intact instead of partially relocalizing and closing.
+            var previousLanguage = Settings.Instance["language"];
+            Settings.Instance["language"] = selectedCulture.Name;
+            try
+            {
+                Settings.Instance.Save();
+            }
+            catch (Exception ex)
+            {
+                Settings.Instance["language"] = previousLanguage;
+                startup = true;
+                try
+                {
+                    CMB_language.SelectedItem = _languages.FirstOrDefault(c => c.Name == previousLanguage)
+                        ?? _languages.FirstOrDefault(c => c.Name == Thread.CurrentThread.CurrentUICulture.Name)
+                        ?? _languages.FirstOrDefault(c => Thread.CurrentThread.CurrentUICulture.IsChildOf(c));
+                }
+                finally
+                {
+                    startup = false;
+                }
+                CustomMessageBox.Show(ex.Message, Strings.ERROR);
+                return;
+            }
 
-            MainV2.instance.Close();
-            //Application.Exit();
+            CustomMessageBox.Show(UiText.Translate(
+                "Language saved. It will take effect the next time you start TitanPlanner. You can continue working in this session."));
         }
 
         private void CMB_osdcolor_SelectedIndexChanged(object sender, EventArgs e)

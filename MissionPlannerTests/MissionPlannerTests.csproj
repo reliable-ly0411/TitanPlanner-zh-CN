@@ -8,6 +8,7 @@
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Localization\**" />
     <ProjectReference Include="..\ExtLibs\ArduPilot\MissionPlanner.ArduPilot.csproj" />
     <ProjectReference Include="..\ExtLibs\Controls\MissionPlanner.Controls.csproj" />
     <ProjectReference Include="..\ExtLibs\DroneCAN\DroneCAN.csproj" />

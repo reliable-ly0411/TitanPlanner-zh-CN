@@ -18,10 +18,11 @@ namespace MissionPlanner
 
         public static CultureInfo GetConfigLang()
         {
-            if (Settings.Instance["language"] == null)
-                return CultureInfo.CurrentUICulture;
+            if (string.IsNullOrEmpty(Settings.Instance["language"]))
+                return CultureInfo.GetCultureInfo("zh-CN");
             else
-                return CultureInfoEx.GetCultureInfo(Settings.Instance["language"]);
+                return CultureInfoEx.GetCultureInfo(Settings.Instance["language"])
+                    ?? CultureInfo.GetCultureInfo("zh-CN");
         }
     }
 }
