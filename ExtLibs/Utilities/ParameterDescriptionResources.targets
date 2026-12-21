@@ -61,7 +61,7 @@
                 }
                 else if (PrepackedPx4 == "true")
                 {
-                    // The offline packer has already built schema 4. Check the independent
+                    // The offline packer has already packed the dictionary. Check the independent
                     // component registry and XML budget without rebuilding a record pool.
                     var checksums = XElement.Load(ComponentCrcs).Elements("crc").ToDictionary(
                         c => (string)c.Attribute("compressed") + "/" + (string)c.Attribute("parameters"),
@@ -72,8 +72,9 @@
                     using (var reader = XmlReader.Create(gzip, settings))
                     {
                         reader.MoveToContent();
-                        if (!reader.IsStartElement("px4ParameterDescriptions") || reader.GetAttribute("schemaVersion") != "4")
-                            throw new InvalidDataException("Expected prepacked PX4 schema 4.");
+                        var version = reader.GetAttribute("schemaVersion");
+                        if (!reader.IsStartElement("px4ParameterDescriptions", "") || (version != "4" && version != "5"))
+                            throw new InvalidDataException("Expected prepacked PX4 schema 4 or 5.");
                         reader.ReadStartElement();
                         while (reader.MoveToContent() == XmlNodeType.Element && reader.IsStartElement("release"))
                         {

@@ -1,0 +1,28 @@
+{
+  "releases": {
+    "90accffdcb6b4c4c40aaa4c1c467538f1fee147a": {
+      "version": "1.0.285",
+      "product": "{D06ED11E-735E-5729-AD0E-57DACB8703E7}",
+      "sha256": "4f8c643f0d0bf26842e7eb6adf3cd9f45e7c5efc6cde2a0a161114e4582ccb20",
+      "components": 1419,
+      "componentDigest": "1a83edecc02eb5bbbd2d13a9d4d052166ce00151c846ad5ec94124472a171a1a"
+    },
+    "d1497f6493312b33729fb826a45679b0b5e66682": {
+      "version": "1.0.295",
+      "product": "{535DCA37-D811-5BB5-9DCF-3C238A25DC7A}",
+      "sha256": "60db5ca8b55ca8dde0fc0f7d541c9dac1b30c3473e871f74451364dc175381d0",
+      "components": 1489,
+      "componentDigest": "3f5633fea2aff9b5849a10736792ad6bf7ca417c09fa11bc0d5b9e187b637a4e"
+    }
+  },
+  "upgrade": "{BB2C699D-2579-4DD8-8D05-4FCE1A09D78A}",
+  "sample": {
+    "C6ed415e18a0142ebf848632618f2b3fa": "{262054FD-3018-5CB7-B5ED-056AFD4DD8BA}",
+    "C74152764960746956eb3629e50ee4265": "{9ABEAFB6-8049-5C98-92D5-B5AD03ACDE60}",
+    "Ra482105e5860f3ad7e8f19a4bb34fddd": "{D7803788-A285-55B7-AECC-A9710E307F77}",
+    "C99c74465b2e64e6e9a6c5e45e66b8c00": "{B0F27C76-FF39-58DC-8300-576D92C438D0}",
+    "Rd4a32ce6781b6dce587e08879b17fa82": "{CFDD4A03-7F6A-59DA-8439-673FFCAE4276}",
+    "Re3b0c44298fc1c149afbf4c8996fb924": "{A69D1D2A-F8D7-57E3-8937-2CE2C57394D7}",
+    "StartMenuShortcut": "{030499B7-61AF-5724-8D08-56774983E785}"
+  }
+}

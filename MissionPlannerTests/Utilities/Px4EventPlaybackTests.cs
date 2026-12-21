@@ -191,6 +191,16 @@ namespace MissionPlannerTests.Utilities
                         receiver.logreadmode = false;
                         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
                         Assert.AreEqual("导航错误：没有有效的本地位置估计", receiver.MessagesDisplaySuffix(rows, rows[0]));
+                        var snapshot = rows.ToArray();
+                        var original = snapshot[0];
+                        Assert.AreEqual("导航错误：没有有效的本地位置估计", receiver.MessagesDisplaySuffix(rows, original));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows.ToList(), original));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows,
+                            (original.time.AddTicks(1), original.message, original.severity)));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows, (original.time, original.message, (byte)6)));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(rows,
+                            (original.time, new string(original.message.ToCharArray()), original.severity)));
+                        CollectionAssert.AreEqual(snapshot, rows.ToArray());
                         Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[3]));
                         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
                         Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[0]));
@@ -198,6 +208,42 @@ namespace MissionPlannerTests.Utilities
                         Assert.IsNull(receiver.MessagesDisplaySuffix(rows, rows[0]));
                     }
                     finally { CultureInfo.CurrentUICulture = originalCulture; }
+                });
+            }
+        }
+
+        [TestMethod]
+        public void SeekingAndRebuildingEventRowsRequiresFreshDisplayProof()
+        {
+            using (var recording = new Recording())
+            {
+                recording.Heartbeat();
+                recording.Metadata();
+                recording.Event(1, Position, 0x83);
+                recording.Replay(receiver =>
+                {
+                    var previous = CultureInfo.CurrentUICulture;
+                    try
+                    {
+                        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-CN");
+                        var before = receiver.MAVlist[1, 1].cs.messages;
+                        var original = before.Single();
+                        var caption = receiver.MessagesDisplaySuffix(before, original);
+                        Assert.IsNotNull(caption);
+                        receiver.SeekLogPlayback(0);
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(before, original));
+                        receiver.readPacket(); // heartbeat
+                        receiver.readPacket(); // metadata
+                        receiver.readPacket(); // event
+                        var after = receiver.MAVlist[1, 1].cs.messages;
+                        var rebuilt = after.Single();
+                        Assert.AreEqual(original, rebuilt);
+                        Assert.AreNotSame(original.message, rebuilt.message);
+                        Assert.AreEqual(caption, receiver.MessagesDisplaySuffix(after, rebuilt));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(after, original));
+                        Assert.IsNull(receiver.MessagesDisplaySuffix(before, original));
+                    }
+                    finally { CultureInfo.CurrentUICulture = previous; }
                 });
             }
         }

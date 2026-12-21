@@ -66,3 +66,17 @@ Windows 独立语音回归用 [WindowsSpeechProbe](../MissionPlannerTests/Window
 ### 语音队列离线回归
 
 在仓库根目录运行 `dotnet build MissionPlannerTests/SpeechLifecycleProbe/SpeechLifecycleProbe.csproj -c Release`，再运行该项目 `bin/Release/net472/SpeechLifecycleProbe.exe`。Linux 可在 Xvfb 下用 Mono 运行。此项目只编入语音源码、音色设置分部、设置与翻译资源。它使用独立的 WinForms 容器、替身按钮和替身合成器，无需扬声器。检查音色名称保存、切换与试听、取消漏回调、迟到和同步回调、异常恢复及并发退出。故障用例会输出预期的测试异常，三组均输出 PASS 且退出码为零才算通过。Windows 原生音色、发声和完整设置页另行验收。
+
+### 固定文案和有序模板
+
+[语音文案清单](../localization/speech/firmware-wording.zh-CN.v1.json) 只处理已核实的中文附译。清单的 `schemaVersion` 表示数据格式，`importedFrom` 记录首次导入文案的仓库提交，两者均不参与固件识别。固定文案按 `caption` 精确查找，未命中时依次试用模板，取首个匹配的 `spoken`。都不匹配则原样返回。请保留数组顺序、标点和空格，模板中的字段从 `{0}` 开始连续编号，在两侧按相同顺序各出现一次。
+
+修改清单后在仓库根目录执行以下命令。生成器只更新 [FirmwareSpeechWording.cs](../ExtLibs/ArduPilot/Mavlink/FirmwareSpeechWording.cs) 中原有的两个初始化列表。编译仍直接使用这份 C# 文件，运行时无需读取清单。
+
+```sh
+python3 scripts/localization/build_firmware_speech.py
+python3 scripts/localization/build_firmware_speech.py --check
+python3 -m unittest discover -s scripts/ci/tests -p test_firmware_speech_wording.py
+```
+
+仅检查时从第二条命令开始。回归测试固定了已审阅清单的条数和摘要。若文案或顺序确需变更，逐行复核清单与生成结果的差异后，再同步更新测试基准。文案清单不授予新固件或新消息播报资格。

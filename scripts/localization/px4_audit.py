@@ -1,4 +1,4 @@
-"""Offline schema 1 <-> schema 4 conversion for the reviewed PX4 display catalog."""
+"""Offline schema 1 <-> schema 5 conversion (also reads schema 4) for the reviewed PX4 display catalog."""
 from collections import Counter
 import gzip
 from hashlib import sha256
@@ -77,7 +77,7 @@ def compact(source, checksums):
             seen.add(name)
             index = records.setdefault(data, len(records))
             if index == len(names):
-                names.append(attribute(name))
+                names.append(escape(name))
             slots.append(index)
             digest.update(data)
         order = tuple(slots)
@@ -89,7 +89,7 @@ def compact(source, checksums):
     # Keep single-use records inline. Short references point only at shared full records.
     rows = list(records)
     counts = Counter(index for order in sets for index in order)
-    yield b'<px4ParameterDescriptions schemaVersion="4">'
+    yield b'<px4ParameterDescriptions schemaVersion="5">'
     yield from releases
     yield b'<parameterRecords>'
     for ref, (index, count) in enumerate(counts.most_common()):
@@ -97,7 +97,8 @@ def compact(source, checksums):
             break
         data = rows[index]
         yield f'<record id="{ref}" sha256="{sha256(data).hexdigest()}">'.encode() + data + b'</record>'
-        rows[index] = f'<param name="{names[index]}" recordRef="{ref}"/>'.encode()
+        # Only shorten the XML wrapper. Keep the full original name as a second check.
+        rows[index] = f'<r>{ref}:{names[index]}</r>'.encode()
     yield b'</parameterRecords><parameterSets>'
     for order, digest in sets.items():
         yield f'<parameterSet id="{digest}">'.encode()
@@ -142,7 +143,7 @@ def read_releases(path):
                     yield node
                     root.remove(node)
             return
-        if version != '4':
+        if version not in ('4', '5'):
             raise ValueError('Unsupported PX4 catalog version')
         records, sets, releases = {}, {}, []
         for event, node in events:
@@ -165,12 +166,18 @@ def read_releases(path):
                 key = node.get('id')
                 rows, digest = [], sha256()
                 for slot in node:
-                    ref = slot.get('recordRef')
-                    if ref is None:
+                    if slot.tag == 'param' and 'recordRef' not in slot.attrib:
                         row, data = slot, canonical(slot)
                     else:
-                        if (ref not in records or slot.tag != 'param' or len(slot) or slot.text
-                                or len(slot.attrib) != 2 or slot.get('name') != records[ref][0].get('name')):
+                        if version == '5':
+                            if slot.tag != 'r' or slot.attrib or len(slot):
+                                raise ValueError('Expected a compact PX4 reference')
+                            ref, _, name = (slot.text or '').partition(':')
+                        else:
+                            if slot.tag != 'param' or len(slot) or slot.text or len(slot.attrib) != 2:
+                                raise ValueError('Expected a schema 4 PX4 reference')
+                            ref, name = slot.get('recordRef'), slot.get('name')
+                        if ref not in records or name != records[ref][0].get('name'):
                             raise ValueError('Invalid PX4 record reference')
                         row, data = records[ref]
                     rows.append(row)
