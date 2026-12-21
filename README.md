@@ -1,28 +1,46 @@
 # TitanPlanner-zh-CN
 
-基于 Titan Dynamics 维护的 Mission Planner，提供 Windows 地面站的增强简中界面，并保留上游简中和英文。
+面向 Windows 的开源地面站，支持原版简中和增强简中。
 
-**历史方案 · 镜像同步**　`fix/mp-mirror-scoped-workflow-token`<br>
-保留 Mission Planner 镜像同步权限的早期方案。[PR #526](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/526) 已关闭，未合入。现行同步方式见[稳定维护线的自动化说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)。
+**历史方案 · 镜像同步**　保留 Mission Planner 镜像同步的早期权限方案，供回查。
 
-| Windows 64 位 | 版本与说明 | MSI | ZIP |
-| --- | --- | --- | --- |
-| 正式版 | [`v1.3.83-zh2-332bb8ac9356`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-332bb8ac9356) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-332bb8ac9356/TitanPlanner-zh-CN.zip) |
-| 上游优先预发布 | [`v1.3.83-zh2-dev-d1497f649331`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-d1497f649331) | [安装包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.msi) | [便携包](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/download/v1.3.83-zh2-dev-d1497f649331/TitanPlanner-zh-CN.zip) |
+## 双上游差异
 
-运行 MSI 安装，或完整解压 ZIP 后启动 `MissionPlanner.exe`。在设置中选择 **中文(简体)2** 启用增强汉化，或选择 **中文(简体)** 使用上游简中。保存后重启。
+| 汉化线 | 相对 TitanPlanner 镜像 | 相对 MissionPlanner 镜像 |
+| --- | :---: | :---: |
+| 稳定 [`zh-CN`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...zh-CN) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...zh-CN) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN...ArduPilot:master) |
+| 开发 [`zh-CN-dev`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/zh-CN-dev) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...zh-CN-dev) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...zh-CN-dev) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/zh-CN-dev-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/zh-CN-dev...ArduPilot:master) |
+| 本分支 [`fix/mp-mirror-scoped-workflow-token`](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/fix/mp-mirror-scoped-workflow-token) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...fix/mp-mirror-scoped-workflow-token) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/fix/mp-mirror-scoped-workflow-token...Titan-Dynamics:master) | [![ahead](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...fix/mp-mirror-scoped-workflow-token) [![behind](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/fix/mp-mirror-scoped-workflow-token...ArduPilot:master) |
 
-本分支供追溯旧方案。上表的安装包来自发布记录，不含对这条历史分支的单独构建。
+按镜像对应的官方 `master` 定时统计。`ahead` 为本线独有提交数，`behind` 为上游独有提交数。
 
-[使用与构建](README.zh-CN.md) · [全部版本](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) · [分支索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345) · [许可](COPYING.txt)
+<details>
+<summary>本分支更新</summary>
 
-**TitanPlanner** [![TitanPlanner 前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-Titanmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/Titan-Dynamics:master...fix/mp-mirror-scoped-workflow-token) [![TitanPlanner 落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-Titanmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/fix/mp-mirror-scoped-workflow-token...Titan-Dynamics:master)　**Mission Planner** [![Mission Planner 前进](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-missionmain-ahead.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/ArduPilot:master...fix/mp-mirror-scoped-workflow-token) [![Mission Planner 落后](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/fixmp-missionmain-behind.svg?source=official-master)](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/compare/fix/mp-mirror-scoped-workflow-token...ArduPilot:master)
+- [早期方案](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/pull/526) 尝试通过环境令牌同步，已关闭。
+- 当前两条镜像由 GitHub 独立快进，见[现行同步说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/AUTOMATION.zh-CN.md)。
 
-分别与两项目官方 `master` 比较独有提交数，含合并提交。点击数字查看差异，或查看[统计时间](https://raw.githubusercontent.com/reliable-ly0411/TitanPlanner-zh-CN/readme-upstream-status/dual-upstream.svg?source=official-master)。
+[查看提交](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/commits/fix/mp-mirror-scoped-workflow-token/) · [分支说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引)
+
+</details>
+
+<details>
+<summary>下载</summary>
+
+历史方案未单独发包。[下载 TitanPlanner 中文版](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases) · [安装与使用说明](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/blob/zh-CN/README.zh-CN.md)
+
+</details>
+
+<details>
+<summary>双上游来源与许可</summary>
+
+本仓基于 [Titan Dynamics 的 TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner)，其上游为 [ArduPilot Mission Planner](https://github.com/ArduPilot/MissionPlanner)。
+
+[软件许可（GNU GPL v3）](COPYING.txt) · [TitanPlanner 原始说明](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md)
+
+</details>
 
 ---
-
-下文完整保留 [Titan Dynamics 上游 README · `399939a98`](https://github.com/Titan-Dynamics/TitanPlanner/blob/399939a98eaf9f31ee2ae1d003f918419838025b/README.md)，其中的平台、安装和下载说明适用于上游项目。
 
 # Mission Planner - Titan Dynamics Edition
 
