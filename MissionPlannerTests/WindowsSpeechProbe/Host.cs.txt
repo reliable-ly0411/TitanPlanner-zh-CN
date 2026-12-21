@@ -3,7 +3,7 @@ using System;
 namespace MissionPlanner
 {
     // Exposes just the application's speech master switch to the production Speech class.
-    internal static class MainV2
+    internal static partial class MainV2
     {
         internal static bool SpeechEnabled { get; set; } = true;
 

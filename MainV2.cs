@@ -838,7 +838,11 @@ namespace MissionPlanner
             try
             {
                 if (speechEngine == null)
-                    speechEngine = new Speech();
+                {
+                    var speech = new Speech();
+                    speechEngine = speech;
+                    Disposed += (sender, args) => speech.Dispose();
+                }
                 MAVLinkInterface.Speech = speechEngine;
                 CurrentState.Speech = speechEngine;
             }

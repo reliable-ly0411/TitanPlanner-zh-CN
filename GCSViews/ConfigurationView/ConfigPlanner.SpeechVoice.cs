@@ -40,10 +40,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             };
             voiceNames.SelectionChangeCommitted += (sender, args) =>
             {
-                Settings.Instance[Speech.ChineseVoiceSetting] =
-                    voiceNames.SelectedIndex == voiceNames.Items.Count - 1
-                        ? Speech.OfflineXiaoxiaoVoiceSetting
-                        : voiceNames.SelectedIndex > 0 ? (string)voiceNames.SelectedItem : "";
+                if (voiceNames.SelectedIndex < 0) return;
+                string selected = voiceNames.SelectedItem is Speech.ChineseVoice voice
+                    ? voice.Name : voiceNames.SelectedIndex == 0 ? "" : Speech.OfflineXiaoxiaoVoiceSetting;
+                if (MainV2.speechEngine is Speech speech)
+                    speech.SelectChineseVoice(selected);
+                else
+                    Settings.Instance[Speech.ChineseVoiceSetting] = selected;
                 RefreshChineseVoiceSettings();
             };
             voicePreview.Click += (sender, args) =>
@@ -60,19 +63,24 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             if (voiceNames == null) return;
             var speech = MainV2.speechEngine as Speech;
-            var names = speech?.RefreshChineseVoiceNames() ?? Array.Empty<string>();
+            var voices = speech?.RefreshChineseVoices() ?? Array.Empty<Speech.ChineseVoice>();
             string saved = Settings.Instance[Speech.ChineseVoiceSetting];
             bool offlineXiaoxiao = saved == Speech.OfflineXiaoxiaoVoiceSetting;
-            int index = offlineXiaoxiao ? names.Length : Array.IndexOf(names, saved);
+            int index = offlineXiaoxiao ? voices.Length : Array.FindIndex(voices, voice => voice.Name == saved);
 
             voiceNames.BeginUpdate();
             try
             {
                 voiceNames.Items.Clear();
                 voiceNames.Items.Add(UiText.Translate("Automatic (system default)"));
-                voiceNames.Items.AddRange(names);
+                voiceNames.Items.AddRange(voices);
                 voiceNames.Items.Add(UiText.Translate(Speech.OfflineXiaoxiaoVoiceLabel));
                 voiceNames.SelectedIndex = index + 1;
+                int width = voiceNames.Width;
+                foreach (var item in voiceNames.Items)
+                    width = Math.Max(width, TextRenderer.MeasureText(item.ToString(), voiceNames.Font).Width +
+                        SystemInformation.VerticalScrollBarWidth + 8);
+                voiceNames.DropDownWidth = Math.Min(width, Screen.FromControl(voiceNames).WorkingArea.Width);
             }
             finally { voiceNames.EndUpdate(); }
             voicePreview.Enabled = CHK_enablespeech.Checked && speech != null;
@@ -85,7 +93,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     : UiText.Translate("Offline Xiaoxiao audio pack is missing or invalid. Windows speech will be used instead.");
             else if (!string.IsNullOrEmpty(saved) && index < 0)
                 hint = UiText.Translate("The saved voice is unavailable. Speech will use the system default.");
-            else if (names.Length == 0)
+            else if (voices.Length == 0)
                 hint = UiText.Translate("No Microsoft Chinese voice is available. Check the Windows speech language pack.");
             SetVoiceHint(hint);
         }

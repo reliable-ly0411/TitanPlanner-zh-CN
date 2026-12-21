@@ -8,7 +8,7 @@
 
 ## 设置与音色
 
-在 Windows 的「地面站设置 → 语音播报」可选实际后端枚举到的微软中文音色。自动模式优先匹配简体中文语言，缺少可用音色时回退为系统默认。开启语音后可在空闲时试听。正式播报进入语音后端时会取消当前试听。已保存的音色随地面站设置读写。普通简中和英文沿用其原有声音。Linux/Mono 沿用 Festival。
+在 Windows 的「地面站设置 → 语音播报」可选实际后端枚举到的微软中文音色。列表在名称后标注语言区域（例如 zh-CN、zh-TW），设置仍按原音色名保存。切换音色会停止正在播放的试听，已提交的普通播报保留原音色。自动模式优先匹配简体中文语言，缺少可用音色时回退为系统默认。开启语音后可在空闲时试听。正式播报进入语音后端时会取消当前试听。已保存的音色随地面站设置读写。普通简中和英文沿用其原有声音。Linux/Mono 沿用 Festival。
 
 ### Windows 微软晓晓离线语音包
 
@@ -62,3 +62,7 @@ ArduPilot 脚本规则固定到 4.7.3 的八字节构建标识，并核对同一
 新增 applet 来源。[MissionSelector.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/MissionSelector.lua) · [plane_precland.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/plane_precland.lua) · [Heli_IM_COL_Tune.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/Heli_IM_COL_Tune.lua) · [quadplane_terrain_avoid.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/quadplane_terrain_avoid.lua) · [Gimbal_Camera_Mode.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/Gimbal_Camera_Mode.lua) · [runcam_on_arm.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/runcam_on_arm.lua) · [BattEstimate.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/BattEstimate.lua) · [crash-actions.lua](https://github.com/ArduPilot/ardupilot/blob/d9c5097c3d8333435712ffed86bca8ce00c4bb46/libraries/AP_Scripting/applets/crash-actions.lua)
 
 Windows 独立语音回归用 [WindowsSpeechProbe](../MissionPlannerTests/WindowsSpeechProbe/README.zh-CN.md)。完整应用的原生设置控件由 Windows 回归脚本加载。第二种中文音色、实际卸载音色包和操作员听感需要相应 Windows 环境。
+
+### 语音队列离线回归
+
+在仓库根目录运行 `dotnet build MissionPlannerTests/SpeechLifecycleProbe/SpeechLifecycleProbe.csproj -c Release`，再运行该项目 `bin/Release/net472/SpeechLifecycleProbe.exe`。Linux 可在 Xvfb 下用 Mono 运行。此项目只编入语音源码、音色设置分部、设置与翻译资源。它使用独立的 WinForms 容器、替身按钮和替身合成器，无需扬声器。检查音色名称保存、切换与试听、取消漏回调、迟到和同步回调、异常恢复及并发退出。故障用例会输出预期的测试异常，三组均输出 PASS 且退出码为零才算通过。Windows 原生音色、发声和完整设置页另行验收。
