@@ -1,5 +1,7 @@
 # TitanPlanner-zh-CN 使用与构建
 
+`l10n/21-parameters` 维护[参数页与中文搜索](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21)。查阅已整合的改动请看[上游优先线](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/tree/integration/upstream-first)。 [分支和版本索引](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345#分支索引) · [Windows 发布规范](RELEASING.repository.zh-CN.md)
+
 本仓库基于 [TitanPlanner](https://github.com/Titan-Dynamics/TitanPlanner)，提供原版简体中文和增强简体中文。项目来源、许可和双上游比较见 [README](README.md)。
 
 ## 安装与更新
@@ -28,10 +30,10 @@
 
 ## 在 Windows 上从源码构建
 
-需要 Git 和 .NET 8 SDK；维护翻译或运行 Python 检查时还需 Python 3.12。可以在 VS Code 的 PowerShell 终端运行，不需要安装 Visual Studio IDE。以下用开发线举例；复现某个发布包应使用它对应的源码提交。
+需要 Git 和 .NET 8 SDK；维护翻译或运行 Python 检查时还需 Python 3.12。可以在 VS Code 的 PowerShell 终端运行，不需要安装 Visual Studio IDE。以下检出本分支。复现发布包时请使用发布页标注的源码提交。
 
 ```powershell
-git clone --branch zh-CN-dev https://github.com/reliable-ly0411/TitanPlanner-zh-CN.git
+git clone --branch l10n/21-parameters https://github.com/reliable-ly0411/TitanPlanner-zh-CN.git
 cd TitanPlanner-zh-CN
 git submodule update --init --recursive
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/localization/build_windows.ps1
