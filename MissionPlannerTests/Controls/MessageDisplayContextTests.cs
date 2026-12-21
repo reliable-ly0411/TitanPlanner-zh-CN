@@ -43,13 +43,13 @@ namespace MissionPlannerTests.Controls
                     }));
 
             internal (DateTime time, string message, byte severity) Message(string text, byte severity,
-                ushort id = 0, byte chunk = 0, string wireText = null)
+                ushort id = 0, byte chunk = 0, string wireText = null, int offset = 0)
             {
                 var bytes = new byte[50];
                 Encoding.UTF8.GetBytes(wireText ?? text).CopyTo(bytes, 0);
                 var packet = Frame(MAVLink.MAVLINK_MSG_ID.STATUSTEXT,
                     new MAVLink.mavlink_statustext_t { severity = severity, text = bytes, id = id, chunk_seq = chunk });
-                var row = (new DateTime(2026, 1, 8, 9, 10, 11, DateTimeKind.Utc), text, severity);
+                var row = (new DateTime(2026, 1, 8, 9, 10, 11, DateTimeKind.Utc).AddTicks(offset), text, severity);
                 Rows.Add(row);
                 const bool fromLogPlayback = false;
                 Call("Mark", Rows, packet, packet.ToStructure<MAVLink.mavlink_statustext_t>(), row, fromLogPlayback);
@@ -59,7 +59,7 @@ namespace MissionPlannerTests.Controls
             private MAVLink.MAVLinkMessage Frame(MAVLink.MAVLINK_MSG_ID id, object payload) =>
                 new MAVLink.MAVLinkMessage(wire.GenerateMAVLinkPacket20(id, payload, false, 47, 1));
 
-            private object Call(string method, params object[] args) =>
+            internal object Call(string method, params object[] args) =>
                 ContextType.GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(context, args);
 
             internal string Suffix((DateTime time, string message, byte severity) row) =>
@@ -75,6 +75,70 @@ namespace MissionPlannerTests.Controls
             f.Heartbeat(MAVLink.MAV_TYPE.FIXED_WING);
             f.Version(0x040603ff, "3fc7011a");
             return f;
+        }
+
+        [TestMethod]
+        public void ListProofSeparatesReusedStringsButRejectsIdenticalRows()
+        {
+            var f = Plane463();
+            var first = f.Message(Origin, Info);
+            var second = f.Message(Origin, Info, offset: 1);
+            Assert.AreSame(first.message, second.message);
+            Assert.AreEqual("EKF3 IMU1 原点已设置", f.Call("ListSuffix", f.Rows, first));
+            Assert.AreEqual("EKF3 IMU1 原点已设置", f.Call("ListSuffix", f.Rows, second));
+            Assert.IsNull(f.Call("ListSuffix", new List<(DateTime, string, byte)>(f.Rows), second));
+            Assert.IsNull(f.Call("ListSuffix", f.Rows, (first.time, new string(Origin.ToCharArray()), Info)));
+
+            f.Message(Origin, Info, offset: 1);
+            Assert.IsNull(f.Call("ListSuffix", f.Rows, second));
+            Assert.AreEqual("EKF3 IMU1 原点已设置", f.Call("ListSuffix", f.Rows, first));
+            Assert.AreSame(Origin, f.Rows[0].message);
+        }
+
+        [TestMethod]
+        public void ReviewedRowsSeparateSourcesTimesAndSeverityWithoutLastWriterWins()
+        {
+            var f = new Fixture();
+            var other = new List<(DateTime, string, byte)>();
+            var time = new DateTime(2026, 1, 8);
+            var a = (time, Origin, Info);
+            var b = (time.AddTicks(1), Origin, Info);
+            var c = (time, Origin, (byte)4);
+            var copy = (time, new string(Origin.ToCharArray()), Info);
+            f.Rows.AddRange(new[] { a, b, c, copy });
+            other.Add(a);
+            f.Call("RememberReviewed", f.Rows, a, new Func<string>(() => "first"));
+            f.Call("RememberReviewed", f.Rows, b, new Func<string>(() => "next"));
+            f.Call("RememberReviewed", f.Rows, c, new Func<string>(() => "warning"));
+            f.Call("RememberReviewed", other, a, new Func<string>(() => "other source"));
+            Assert.AreEqual("first", f.Call("ReviewedSuffix", f.Rows, a));
+            Assert.AreEqual("next", f.Call("ReviewedSuffix", f.Rows, b));
+            Assert.AreEqual("warning", f.Call("ReviewedSuffix", f.Rows, c));
+            Assert.IsNull(f.Call("ReviewedSuffix", f.Rows, copy));
+            f.Call("RememberReviewed", f.Rows, copy, new Func<string>(() => "copy"));
+            f.Call("RememberReviewed", f.Rows, a, new Func<string>(() => "conflict"));
+            Assert.IsNull(f.Call("ReviewedSuffix", f.Rows, a));
+            Assert.AreEqual("other source", f.Call("ReviewedSuffix", other, a));
+            Assert.AreEqual("copy", f.Call("ReviewedSuffix", f.Rows, copy));
+            Assert.IsNull(new Fixture().Call("ReviewedSuffix", f.Rows, b));
+        }
+
+        [TestMethod]
+        public void ReviewedRowHistoryIsLimitedToTheListCapacity()
+        {
+            var f = new Fixture();
+            var time = new DateTime(2026, 1, 8);
+            var first = (time, Origin, Info);
+            for (int i = 0; i <= 1000; i++)
+            {
+                var row = (time.AddTicks(i), Origin, Info);
+                f.Rows.Add(row);
+                f.Call("RememberReviewed", f.Rows, row, new Func<string>(() => "known"));
+                if (f.Rows.Count > 1000) f.Rows.RemoveAt(0);
+            }
+            Assert.IsNull(f.Call("ReviewedSuffix", f.Rows, first));
+            foreach (var row in f.Rows)
+                Assert.AreEqual("known", f.Call("ReviewedSuffix", f.Rows, row));
         }
 
         [TestMethod]

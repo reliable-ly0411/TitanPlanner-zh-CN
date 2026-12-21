@@ -3,8 +3,10 @@
 自 [12 月 16 日的常规开发版](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/releases/tag/v1.3.83-zh2-dev-90accffdcb6b) 以来，本线已同步到 [TitanPlanner 1.3.9846.2148](https://github.com/Titan-Dynamics/TitanPlanner/commit/77adcfd54ff309d42f6acf8c66ccc6d20751811f)。增强简中补充了设置页和日志工具的说明，参数页可按中文名称搜索更多条目。回放消息保留原文，附译按来源和版本匹配。[#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)
 
 - 在增强简中的「地面站设置」里，键盘快捷键帮助同时显示中文和英文。缺少译文时保留原文，空文本不再触发翻译查询。[#11](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/11)
+- 打开「地面站设置」时减少快捷键说明和复选框的重复排版。修复 Mono 下分组高度随缩放累加、末行滚不到底的问题。[#190](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/190)
+- 消息列表重建后，中文附译按来源和消息行重新核对。无法区分的行保留英文，复制时保留原文。右键「查询离线消息译文…」可查看参考模板。[#41](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/41)
 - Windows 中文音色名称后标出语言区域。切换音色会停止当前试听，已排队的播报保留原音色。旧设置仍按音色名称读取。[#68](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/68)
-- PX4 离线参数说明按需建立索引，保留原始键、说明和来源。仓库中的单份压缩资源从 97.02 MiB 减至 6.49 MiB。直接读取旧版审计 XML 的工具可先运行 `python scripts/localization/build_parameter_catalog.py --expand-px4-audit audit.xml`。[#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21) · [#356](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/356)
+- PX4 离线参数说明按需建立索引，保留原始键、说明和来源。仓库中的单份压缩资源从 97.02 MiB 减至 5.61 MiB。如需使用旧版工具，请先用本版脚本将目录展开为原格式。命令为 `python scripts/localization/build_parameter_catalog.py --expand-px4-audit audit.xml`。[#21](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/21) · [#356](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/356)
 - MSI 根据源码提交和安装器版本生成产品标识，同一源码的不同安装器版本可分别识别。升级系列标识保持不变。[#345](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/345)
 
 # 上游发行说明

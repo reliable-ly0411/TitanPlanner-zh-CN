@@ -51,7 +51,7 @@ namespace MissionPlanner
             if (!MissionPlanner.ArduPilot.Common.UseEnhancedSpeech)
                 return null;
             var replay = Volatile.Read(ref px4EventPlayback);
-            var eventSuffix = replay?.Translation(row.message);
+            var eventSuffix = replay?.Translation(source, row);
             if (eventSuffix != null && ReferenceEquals(replay, Volatile.Read(ref px4EventPlayback)))
                 return eventSuffix;
             var playback = includePlaybackList ? Volatile.Read(ref playbackStatusTextDisplay) : null;
@@ -5348,7 +5348,7 @@ Mission Planner waits for 2 valid heartbeat packets before connecting
                         var messages = MAVlist[sysid, compid].cs.messages;
                         lock (messages)
                         {
-                            eventPlayback.RememberTranslation(item.message, item.translation);
+                            eventPlayback.RememberTranslation(messages, (message.rxtime, item.message, item.severity), item.translation);
                             messages.Add((message.rxtime, item.message, item.severity));
                             while (messages.Count > 1000) messages.RemoveAt(0);
                         }

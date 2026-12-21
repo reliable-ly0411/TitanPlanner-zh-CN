@@ -225,7 +225,7 @@ def main():
     action.add_argument('--pack-formal-bundle', type=Path, metavar='XML',
                         help='Pack the official bundle XML byte-for-byte into the tracked gzip')
     action.add_argument('--pack-px4-audit', type=Path, metavar='XML',
-                        help='Pack inline PX4 audit XML (.xml or .xml.gz) into tracked schema 4')
+                        help='Pack inline PX4 audit XML (.xml or .xml.gz) into tracked schema 5')
     action.add_argument('--expand-px4-audit', type=Path, metavar='XML',
                         help='Expand the tracked PX4 dictionary to a new inline XML file')
     args = parser.parse_args()

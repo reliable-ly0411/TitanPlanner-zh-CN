@@ -12,6 +12,7 @@ internal sealed class KeyboardShortcuts
 partial class StockWidthChecks
 {
     // Width is pinned by this fixture, so only the production section tag is needed.
+    private Control layoutRoot;
     private static class GroupColumnsPanel { public static readonly object FullWidth = new object(); }
 
     private static void Check(bool value, string failure)
@@ -32,8 +33,8 @@ partial class StockWidthChecks
                 KeysText = index % 4 == 0 ? "Ctrl-Shift-O, Alt-P" : "Ctrl-G",
                 Description = description
             }).ToArray();
-            using (var group = new StockWidthChecks().CreateKeyboardShortcutsGroup())
             using (var form = new Form { Width = 1240, Height = 760, AutoScroll = true })
+            using (var group = new StockWidthChecks { layoutRoot = form }.CreateKeyboardShortcutsGroup())
             {
                 form.Controls.Add(group);
                 form.Show();

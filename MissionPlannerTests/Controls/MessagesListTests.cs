@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Linq;
@@ -24,6 +25,118 @@ namespace MissionPlanner.Controls.Tests
             source.Add((Start.AddMilliseconds(i), "msg " + i, 6));
             while (source.Count > 1000)
                 source.RemoveAt(0);
+        }
+
+        [TestMethod]
+        public void OfflineMessageLookupOnlyAppearsInEnhancedChinese()
+        {
+            var previous = CultureInfo.CurrentUICulture;
+            try
+            {
+                foreach (var language in new[] { "zh-CN", "zh-Hans", "en-US" })
+                {
+                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
+                    using (var list = new MessagesList())
+                    {
+                        var menu = list.Controls["containerPanel"].ContextMenuStrip;
+                        var lookup = menu.Items.Cast<ToolStripItem>().SingleOrDefault(item =>
+                            item.Text == "查询离线消息译文…" || item.Text == "Look up offline message translations…");
+                        if (language != "zh-CN")
+                        {
+                            Assert.IsNull(lookup, language);
+                            continue;
+                        }
+
+                        Assert.IsNotNull(lookup);
+                        Assert.AreEqual("查询离线消息译文…", lookup.Text);
+                        Assert.IsTrue(menu.ShowItemToolTips);
+                        Assert.AreEqual("无法核实固件版本或消息来源时，列表保留英文原文。\r\n" +
+                            "离线模板仅供参考，未与当前设备匹配。", lookup.ToolTipText);
+                    }
+                }
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+        }
+
+        [TestMethod]
+        public void SameSizeAndTailStillDetectMiddleReplacementAndRebuiltText()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                var unchanged = list.Shown;
+                list.UpdateMessages(source);
+                Assert.AreSame(unchanged, list.Shown);
+                list.TopIndex = 30;
+                var selection = typeof(MessagesList).GetField("selectedIndex", BindingFlags.Instance | BindingFlags.NonPublic);
+                selection.SetValue(list, 50);
+                var old = source[50];
+                var rebuilt = new string(old.message.ToCharArray());
+                source[50] = (old.time, rebuilt, old.severity);
+                list.UpdateMessages(source);
+                Assert.AreSame(rebuilt, list.Shown[50].message);
+                Assert.AreEqual(-1, selection.GetValue(list));
+                Assert.AreEqual(30, list.TopIndex);
+                source[50] = (old.time.AddTicks(1), rebuilt, 4);
+                list.UpdateMessages(source);
+                Assert.AreEqual(source[50], list.Shown[50]);
+                source[50] = (old.time, "replacement", old.severity);
+                list.UpdateMessages(source);
+                Assert.AreEqual("replacement", list.Shown[50].message);
+                Assert.AreEqual("msg 999", list.Shown.Last().message);
+            }
+        }
+
+        [TestMethod]
+        public void RebuiltDisplayUsesCurrentSourceAndKeepsCopyTextRaw()
+        {
+            using (var list = new MessagesList())
+            {
+                const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+                var first = Messages(0, 4);
+                var next = new List<(DateTime time, string message, byte severity)>(first);
+                var suffix = typeof(MessagesList).GetField("DisplaySuffix", members);
+                suffix.SetValue(list, new Func<List<(DateTime, string, byte)>, (DateTime, string, byte), string>(
+                    (source, row) => ReferenceEquals(source, first) ? "first source" : "second source"));
+                var display = typeof(MessagesList).GetMethod("DisplayTranslation", members);
+                list.UpdateMessages(first);
+                Assert.AreEqual("first source", display.Invoke(list, new object[] { list.Shown[1] }));
+                list.ClearMessages();
+                list.UpdateMessages(next);
+                Assert.AreEqual(4, list.Shown.Count);
+                Assert.AreEqual("second source", display.Invoke(list, new object[] { list.Shown[1] }));
+                var raw = (string)typeof(MessagesList).GetMethod("RawCopyText", members)
+                    .Invoke(list, new object[] { list.Shown[1] });
+                Assert.IsTrue(raw.EndsWith("] msg 1", StringComparison.Ordinal));
+                Assert.AreSame(first[1].message, list.Shown[1].message);
+            }
+        }
+
+        [TestMethod]
+        public void IndistinguishableRowsNeverBorrowAnAnnotation()
+        {
+            using (var list = new MessagesList())
+            {
+                const BindingFlags members = BindingFlags.Instance | BindingFlags.NonPublic;
+                var rows = Messages(0, 4);
+                var original = rows[0];
+                rows[1] = original;
+                rows[2] = (original.time, new string(original.message.ToCharArray()), original.severity);
+                typeof(MessagesList).GetField("DisplaySuffix", members).SetValue(list,
+                    new Func<List<(DateTime, string, byte)>, (DateTime, string, byte), string>((s, r) => "annotation"));
+                var display = typeof(MessagesList).GetMethod("DisplayTranslation", members);
+                list.UpdateMessages(rows);
+                Assert.IsNull(display.Invoke(list, new object[] { list.Shown[0] }));
+                Assert.IsNull(display.Invoke(list, new object[] { list.Shown[1] }));
+                Assert.AreEqual("annotation", display.Invoke(list, new object[] { list.Shown[2] }));
+                rows[1] = (original.time.AddTicks(1), original.message, original.severity);
+                list.UpdateMessages(rows);
+                Assert.AreEqual("annotation", display.Invoke(list, new object[] { list.Shown[0] }));
+            }
         }
 
         // Issue #23: the view stopped updating once the vehicle's message list reached its 1000-message cap.
@@ -145,6 +258,102 @@ namespace MissionPlanner.Controls.Tests
                 source.AddRange(Messages(5, 2));
                 list.UpdateMessages(source);
                 CollectionAssert.AreEqual(new[] { "msg 5", "msg 6" }, list.Shown.Select(m => m.message).ToArray());
+            }
+        }
+
+        [TestMethod]
+        public void ClearSurvivesRebuiltTailAndAppendOnTheSameList()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 5);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+
+                var tail = source.Last();
+                source[4] = (tail.time, new string(tail.message.ToCharArray()), tail.severity);
+                Assert.AreNotSame(tail.message, source[4].message);
+                source.AddRange(Messages(5, 1));
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count, "Cleared rows reappeared after rebuilding the tail");
+                Assert.AreSame(source[5].message, list.Shown[0].message);
+                Assert.AreEqual(6, source.Count);
+
+                // The same values on a new connection have no clear boundary.
+                list.UpdateMessages(Messages(0, 6));
+                Assert.AreEqual(6, list.Shown.Count);
+            }
+        }
+
+        [TestMethod]
+        public void ClearKeepsANewEqualRowWhenOriginalMarkerStillExists()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 5);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+                source.AddRange(Messages(4, 1));
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count);
+                Assert.AreSame(source[5].message, list.Shown[0].message);
+            }
+        }
+
+        [TestMethod]
+        public void ClearBoundaryExpiresWhenTheOriginalValuesDisappear()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1);
+                var marker = source[0];
+                list.UpdateMessages(source);
+                list.ClearMessages();
+
+                source[0] = (marker.time, marker.message, 4);
+                source.Add((marker.time.AddTicks(1), marker.message, marker.severity));
+                list.UpdateMessages(source);
+                Assert.AreEqual(2, list.Shown.Count);
+
+                source.Add(marker);
+                list.UpdateMessages(source);
+                Assert.AreEqual(3, list.Shown.Count);
+            }
+        }
+
+        [TestMethod]
+        public void ClearedFullListStaysClearAcrossRebuildAndTrimming()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                list.ClearMessages();
+                source[999] = Messages(999, 1).Single();
+                list.UpdateMessages(source);
+                Assert.AreEqual(0, list.Shown.Count);
+                AddCapped(source, 1000);
+                list.UpdateMessages(source);
+                Assert.AreEqual(1, list.Shown.Count);
+                Assert.AreEqual("msg 1000", list.Shown.Single().message);
+            }
+        }
+
+        [TestMethod]
+        public void RebuiltFullListKeepsScrolledRowWhenOldestRowsDropOff()
+        {
+            using (var list = new MessagesList())
+            {
+                var source = Messages(0, 1000);
+                list.UpdateMessages(source);
+                list.TopIndex = 100;
+                var reading = list.Shown[list.TopIndex];
+                source.Clear();
+                source.AddRange(Messages(5, 1000));
+                list.UpdateMessages(source);
+                Assert.AreEqual(95, list.TopIndex);
+                Assert.AreEqual(reading, list.Shown[list.TopIndex]);
+                Assert.AreNotSame(reading.message, list.Shown[list.TopIndex].message);
             }
         }
 
