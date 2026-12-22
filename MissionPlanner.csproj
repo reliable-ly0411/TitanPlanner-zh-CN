@@ -215,7 +215,7 @@
     <PackageReference Include="JetBrains.Profiler.SelfApi">
       <Version>2.0.2</Version>
     </PackageReference>
-    <PackageReference Include="log4net" version="3.3.2" targetFramework="net462" />
+    <PackageReference Include="log4net" version="3.6.0" targetFramework="net462" />
     <PackageReference Include="Meziantou.Analyzer">
       <Version>1.0.663</Version>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

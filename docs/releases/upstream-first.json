@@ -1,5 +1,5 @@
 {
-  "distribution_version": "1.4.0-zh2-dev-upstream.2",
+  "distribution_version": "1.4.0-zh2-dev-upstream.3",
   "compatibility": "旧文档曾说明可直接解压仓内参数审计 XML。当前资源使用 schema 5，旧工具须先用 `--expand-px4-audit` 导出 schema 1。XML 排版、属性顺序和原始字节不保证一致。",
   "known_issues": [
     "此前增强简中下再次打开设置页仍需约 1.5 秒，偶发长停顿仍待跟进。[#190](https://github.com/reliable-ly0411/TitanPlanner-zh-CN/issues/190)",
