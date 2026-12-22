@@ -34,7 +34,6 @@ class PublishNamingTests(unittest.TestCase):
             self.release['assets'].append({'name': name, 'size': len(data),
                                            'digest': 'sha256:' + hashlib.sha256(data).hexdigest()})
         self.git = self.enterContext(patch.object(p, 'git', return_value=NOTES))
-        self.mapping = (Path(__file__).resolve().parents[3] / p.DISTRIBUTION_FILE).read_text(encoding='utf-8')
         self.tag = self.enterContext(patch.object(p, 'tag_target', return_value=SHA))
         self.history = self.enterContext(patch.object(p.subprocess, 'check_output', return_value='[[]]'))
         self.gh = self.enterContext(patch.object(p.subprocess, 'run'))
@@ -48,8 +47,8 @@ class PublishNamingTests(unittest.TestCase):
             return {'name': args[3].removeprefix('name=')}
         if self.gh.called:
             cmd = self.gh.call_args.args[0]
-            self.release['name'] = cmd[cmd.index('--title') + 1]
             self.release['tag_name'] = cmd[3]
+            self.release['name'] = cmd[cmd.index('--title') + 1]
             self.release['body'] = (self.root / 'release-notes.md').read_text()
         return self.release
 
@@ -67,9 +66,13 @@ class PublishNamingTests(unittest.TestCase):
 
     def test_new_prerelease_uses_exact_source_four_assets_and_calibrates_only_new_title(self):
         for branch, suffix, channel in (('zh-CN', '', '测试预发布（稳定维护线）'),
-                                        ('zh-CN-dev', 'dev-', '开发预发布（常规开发线）')):
+                                        ('zh-CN-dev', 'dev-', '开发预发布（常规开发线）'),
+                                        ('integration/upstream-first', 'dev-', '开发预发布（上游优先）')):
             with self.subTest(branch=branch), patch.object(p, 'datetime', wraps=datetime) as clock:
                 clock.now.return_value = datetime(2026, 12, 20, 4, 42, tzinfo=timezone.utc)
+                if branch == 'integration/upstream-first':
+                    path = Path(__file__).resolve().parents[3] / 'docs/releases/upstream-first.json'
+                    self.git.side_effect = [NOTES, path.read_text(encoding='utf-8')]
                 self.tag.side_effect = [None, SHA]
                 p.publish('123', SHA, VERSION, self.root, branch)
                 cmd = self.gh.call_args.args[0]
@@ -78,7 +81,7 @@ class PublishNamingTests(unittest.TestCase):
                 self.assertIn('--prerelease', cmd)
                 self.assertIn('--latest=false', cmd)
                 self.assertEqual(cmd[cmd.index('--target') + 1], SHA)
-                self.git.assert_called_with('show', SHA + ':docs/releases/upstream-sync.md')
+                self.git.assert_any_call('show', SHA + ':docs/releases/upstream-sync.md')
                 actual = f'TitanPlanner 中文版 v1.3.83 · 2026-12-20 12:43 · {channel} · R10'
                 self.api.assert_called_with('23', '-X', 'PATCH', '-f', 'name=' + actual)
                 notes = (self.root / 'release-notes.md').read_text()
@@ -88,64 +91,16 @@ class PublishNamingTests(unittest.TestCase):
                 for item in self.release['assets'][:2]:
                     self.assertIn(item['digest'][7:], notes)
                 self.assertTrue(notes.endswith(UPSTREAM + '\n'))
+                self.assertNotIn('衍生预发布', notes)
+                if branch == 'integration/upstream-first':
+                    self.git.assert_called_with('show', SHA + ':docs/releases/upstream-first.json')
+                    for expected in ('#190', '--expand-px4-audit', 'Map3D', '未签名'):
+                        self.assertIn(expected, notes)
 
-    def test_ordered_distribution_binds_manifest_source_notes_and_readback(self):
-        write_manifest(self.root, SHA, VERSION, ref='refs/heads/' + p.UPSTREAM_FIRST, msi_version='1.0.42')
-        data = (self.root / 'build-info.json').read_bytes()
-        info = json.loads(data)
-        dist = json.loads(self.mapping)['distribution_version']
-        self.assertEqual((info['version'], info['msi_version'], info['distribution_version']),
-                         (VERSION, '1.0.42', dist))
-        self.release['assets'][-1].update(size=len(data), digest='sha256:' + hashlib.sha256(data).hexdigest())
-        self.git.side_effect = [self.mapping, NOTES, '']
-        self.tag.side_effect = [None, SHA]
-        with patch.object(p, 'datetime', wraps=datetime) as clock:
-            clock.now.return_value = datetime(2026, 12, 20, 4, 43, tzinfo=timezone.utc)
-            p.publish('123', SHA, VERSION, self.root, p.UPSTREAM_FIRST)
-        self.git.assert_any_call('show', SHA + ':' + p.DISTRIBUTION_FILE)
-        cmd = self.gh.call_args.args[0]
-        self.assertEqual(cmd[3], 'v' + dist)
-        self.assertEqual([Path(arg).name for arg in cmd[4:8]], self.names)
-        self.assertEqual(cmd[cmd.index('--target') + 1], SHA)
-        self.assertIn('--prerelease', cmd)
-        self.assertIn('--latest=false', cmd)
-        self.assertEqual(self.release['name'], 'TitanPlanner 中文版 v1.3.83 · 2026-12-20 12:43 · 开发预发布（上游优先） · R10')
-        self.assertEqual(p.next_revision(VERSION, [self.release]), 11)
-        self.assertEqual(p.next_revision('1.3.84', [self.release]), 1)
-        body = self.release['body']
-        self.assertIn('程序版本 1.3.83 · 衍生预发布 ' + dist, body)
-        self.assertTrue(body.endswith(UPSTREAM + '\n'))
-        self.gh.reset_mock()
-        self.git.side_effect = [self.mapping] * 3
-        self.tag.side_effect = None
-        p.publish('123', SHA, VERSION, self.root, p.UPSTREAM_FIRST)
-        self.release['body'] = body.replace('衍生预发布 ' + dist, '旧版')
-        with self.assertRaisesRegex(ValueError, 'metadata'):
-            p.publish('123', SHA, VERSION, self.root, p.UPSTREAM_FIRST)
-        self.release.update(body=body, tag_name='v1.4.0-zh2-dev-upstream.1')
-        with self.assertRaisesRegex(ValueError, 'tag'):
-            p.publish('123', SHA, VERSION, self.root, p.UPSTREAM_FIRST)
-        self.gh.assert_not_called()
-
-    def test_upstream_order_is_numeric_and_respects_existing_tags_and_releases(self):
-        prefix = '1.4.0-zh2-dev-upstream.'
-        for bad in ('1', '0', '02', '2+new', '2\n', '２'):
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                p.upstream_metadata(json.dumps({'distribution_version': prefix + bad}))
-        self.git.return_value = SHA + '\trefs/tags/v' + prefix + '9'
-        p.check_upstream_order('v' + prefix + '10', [])
-        for n in ('8', '9'):
-            with self.assertRaisesRegex(ValueError, 'increase'):
-                p.check_upstream_order('v' + prefix + n, [])
-        with self.assertRaisesRegex(ValueError, 'increase'):
-            p.check_upstream_order('v' + prefix + '10', [dict(self.release, tag_name='v' + prefix + '11')])
-
-    def test_upstream_requires_matching_original_distribution_before_tag_lookup(self):
-        self.git.return_value = self.mapping
-        for extra in ({}, {'distribution_version': '1.4.0-zh2-dev-upstream.1'}):
-            write_manifest(self.root, SHA, VERSION, **extra)
-            with self.assertRaisesRegex(ValueError, 'metadata'):
-                p.publish('123', SHA, VERSION, self.root, p.UPSTREAM_FIRST)
+    def test_cannot_relabel_versioned_candidate(self):
+        write_manifest(self.root, SHA, VERSION, distribution_version='2.0.0-beta.1')
+        with self.assertRaisesRegex(ValueError, 'Cannot relabel'):
+            p.publish('123', SHA, VERSION, self.root, 'integration/upstream-first')
         self.tag.assert_not_called()
         self.gh.assert_not_called()
 
@@ -159,13 +114,13 @@ class PublishNamingTests(unittest.TestCase):
 
     def existing(self, branch='zh-CN-dev'):
         tag = ('v1.3.83-zh2-' + ('' if branch in p.STABLE else 'dev-') + SHA[:12])
+        self.release['tag_name'] = tag
         self.release['name'] = f'TitanPlanner 中文版 v1.3.83 · 2026-12-20 12:43 · {p.CHANNELS[branch]} · R10'
         self.release['body'] = p.notes_text('123', SHA, VERSION, branch, tag, self.root)
 
-    def test_development_artifact_cannot_cross_lines_or_runs(self):
+    def test_shared_development_tag_cannot_cross_lines_or_runs(self):
         self.existing()
         body = self.release['body']
-        self.git.return_value = self.mapping
         for run, branch in (('123', 'integration/upstream-first'), ('124', 'zh-CN-dev')):
             with self.subTest(run=run, branch=branch), self.assertRaisesRegex(ValueError, 'metadata'):
                 p.publish(run, SHA, VERSION, self.root, branch)
@@ -217,6 +172,10 @@ class PublishNamingTests(unittest.TestCase):
             self.existing(branch)
             self.release['body'] = self.release['body'].replace('\n', '\r\n')
             p.publish('123', SHA, VERSION, self.root, branch)
+        self.release['tag_name'] = 'different-tag'
+        with self.assertRaisesRegex(ValueError, 'tag differs'):
+            p.publish('123', SHA, VERSION, self.root, 'zh-CN-dev')
+        self.existing()
         self.release['assets'].pop()
         with self.assertRaisesRegex(ValueError, 'refusing to replace'):
             p.publish('123', SHA, VERSION, self.root, 'zh-CN-dev')
