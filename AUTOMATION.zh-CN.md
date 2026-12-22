@@ -33,9 +33,9 @@
 2. 构建：在目标提交所在分支运行 `main.yml` 或 `linux.yml`；不会同步或发布。Android/macOS 与地形打包仍是独立手动入口，不进入 Windows 发布链。
 3. 稳定线发布：`promote-release.yml` 填写成功的手动 `main.yml` run ID 和精确 40 位 source SHA。只接受本仓 `zh-CN`（兼容旧 `master`）的成功手动构建、完整 Windows 检查及匹配 run/attempt/source/workflow 的原始工件与摘要，拒绝 PR、旧 push 或其他仓库工件。直接提升已验 ZIP/MSI，不编译、不重打包、不移动主分支、不覆盖既有 tag/附件。成功候选必须仍是对应稳定线的祖先；没有新版本时不创建重复发布。
 
-开发预发布是独立手动入口。在 `zh-CN-dev` 或 `integration/upstream-first` 上验收一次成功的手动 `main.yml` Windows 原包后，在该分支运行 `promote-release.yml`，填写原 run ID、40 位源码 SHA 和实机验收的 `ZIP的SHA-256:MSI的SHA-256`。工作流核对开发线历史、同次 Windows 检查、归档摘要、逐文件证明和验收摘要，直接发布原 ZIP/MSI，不重打包。两条线只能提升各自的工件，都沿用原编号 `v<程序版本>-zh2-dev-<源码前12位>`。发布说明标明来源分支，仅作预发布且不设为 Latest。不移动任何分支，不修改原有稳定线及上游自动规则。
+开发预发布是独立手动入口。在 `zh-CN-dev` 或 `integration/upstream-first` 上验收一次成功的手动 `main.yml` Windows 原包后，在该分支运行 `promote-release.yml`，填写原 run ID、40 位源码 SHA 和实机验收的 `ZIP的SHA-256:MSI的SHA-256`。工作流核对开发线历史、同次 Windows 检查、归档摘要、逐文件证明和验收摘要，直接发布原 ZIP/MSI，不重打包。两条线只能提升各自的工件。`zh-CN-dev` 沿用 `v<程序版本>-zh2-dev-<源码前12位>`。上游优先线按[衍生版本映射](docs/releases/upstream-first.json)生成 `vX.Y.Z-zh2-dev-upstream.N`，晋级时核对已验提交与原包清单的 `distribution_version`。发布说明标明来源分支，仅作预发布且不设为 Latest。不移动任何分支，不修改原有稳定线及上游自动规则。
 
-发布保留不可变 `v<程序版本>-zh2-<源码前12位>` tag 和现有预发布分类。构建作业只读，写入 ledger、同步或手动发布的作业独立授予所需权限。仅两个独立镜像工作流使用既有 `upstream-mirrors` 环境和专用密钥处理 API 权限不足的快进。回读不符或历史分叉会失败，回读一致后上游再次正常快进则留待下一次同步。
+稳定线发布保留不可变 `v<程序版本>-zh2-<源码前12位>` tag 和现有预发布分类。构建作业只读，写入 ledger、同步或手动发布的作业独立授予所需权限。仅两个独立镜像工作流使用既有 `upstream-mirrors` 环境和专用密钥处理 API 权限不足的快进。回读不符或历史分叉会失败，回读一致后上游再次正常快进则留待下一次同步。
 
 成功识别记录保存在独立 `release-policy-state` 分支，不移动产品分支。失败自动重试最多三次且沿用原固定来源；成功记录去重。移动/重命名/撤回或重复使用的上游 Release/tag 会停止。并发队列不取消正在运行的工作。GitHub 的定时运行可能延迟或因仓库长期不活跃被停用。
 

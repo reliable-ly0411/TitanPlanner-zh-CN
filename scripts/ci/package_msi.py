@@ -119,7 +119,8 @@ def build(root, sha, run_number, work):
     symbols = root/Path(names[1]).with_suffix('.wixpdb')
     if symbols.exists():
         symbols.replace(work/symbols.name)
-    write_manifest(root, sha, app_version, msi_version=version, file_count=len(info['files']))
+    write_manifest(root, sha, app_version, ref=os.environ.get('GITHUB_REF'),
+                   msi_version=version, file_count=len(info['files']))
     print(f'Built and validated MSI {names[1]} ({version}); payload shared with ZIP')
 
 

@@ -158,12 +158,12 @@ class DevelopmentPromotionTests(unittest.TestCase):
                     promote_development.main()
             publish.assert_called_once()
 
-    def test_both_development_lines_keep_the_original_commit_number(self):
+    def test_only_regular_development_uses_a_commit_suffix(self):
         sha = '09db06b282b7d49778bda066dc9931ae2133d831'
-        for branch in (p.BRANCH, p.UPSTREAM_FIRST):
-            with self.subTest(branch=branch):
-                self.assertEqual('v1.3.83-zh2-dev-09db06b282b7', publisher.development_tag(VERSION, sha, branch))
-                self.assertNotEqual(publisher.development_tag(VERSION, sha, branch), publisher.development_tag(VERSION, SHA, branch))
+        self.assertEqual('v1.3.83-zh2-dev-09db06b282b7', publisher.development_tag(VERSION, sha, p.BRANCH))
+        self.assertNotEqual(publisher.development_tag(VERSION, sha, p.BRANCH), publisher.development_tag(VERSION, SHA, p.BRANCH))
+        with self.assertRaisesRegex(ValueError, 'metadata'):
+            publisher.development_tag(VERSION, sha, p.UPSTREAM_FIRST)
         with self.assertRaises(ValueError):
             publisher.development_tag(VERSION, sha, 'zh-CN')
 

@@ -9,17 +9,18 @@ from pathlib import Path
 import re
 import subprocess
 
-from release_artifacts import artifact_names, release_tag, validate_version
+from release_artifacts import (DISTRIBUTION_FILE, UPSTREAM_FIRST, artifact_names, release_tag,
+                               upstream_metadata, upstream_number, validate_version)
 from upstream import git
 
 REPO = 'reliable-ly0411/TitanPlanner-zh-CN'
 STABLE = ('zh-CN', 'master')
-DEVELOPMENT = ('zh-CN-dev', 'integration/upstream-first')
+DEVELOPMENT = ('zh-CN-dev', UPSTREAM_FIRST)
 CHANNELS = {
     'zh-CN': '测试预发布（稳定维护线）',
     'master': '测试预发布（稳定维护线）',
     'zh-CN-dev': '开发预发布（常规开发线）',
-    'integration/upstream-first': '开发预发布（上游优先）',
+    UPSTREAM_FIRST: '开发预发布（上游优先）',
 }
 BEIJING = timezone(timedelta(hours=8))
 # First adoption counts nine published Windows pairs, including unnumbered titles.
@@ -27,10 +28,14 @@ BEIJING = timezone(timedelta(hours=8))
 RESERVED = {'1.3.83': 9}
 
 
-def development_tag(version, sha, branch):
+def development_tag(version, sha, branch, metadata=None):
     if branch not in DEVELOPMENT:
         raise ValueError('Unsupported development line')
     artifact_names(sha, version)
+    if branch == UPSTREAM_FIRST:
+        if not metadata:
+            raise ValueError('Upstream-first distribution metadata required')
+        return 'v' + metadata['distribution_version']
     return f'v{version}-zh2-dev-{sha[:12]}'
 
 
@@ -41,16 +46,31 @@ def tag_target(tag):
     return refs.get(ref + '^{}', refs.get(ref))
 
 
+def check_upstream_order(tag, releases):
+    # Include tags without a Release and published versions whose tag disappeared.
+    refs = git('ls-remote', '--tags', '--refs', 'origin', 'refs/tags/v*-zh2-dev-upstream.*')
+    used = [line.split('refs/tags/')[-1] for line in refs.splitlines()]
+    used.extend(r['tag_name'] for r in releases if not r['draft'] and r['published_at'])
+    proposed = upstream_number(tag[1:])
+    for previous in used:
+        if previous.startswith('v'):
+            current = upstream_number(previous[1:].split('+')[0])
+            if current and current >= proposed:
+                raise ValueError('Distribution version must increase beyond ' + previous)
+
+
 def next_revision(version, releases):
     pattern = re.compile(rf'v{re.escape(validate_version(version))}-zh2-(?:dev-)?[0-9a-f]{{12}}')
     ids = set()
     maximum = RESERVED.get(version, 0)
     for release in releases:
-        if (release['draft'] or not release['published_at'] or
-                not pattern.fullmatch(release['tag_name'])):
+        tag, name = release['tag_name'], release['name'] or ''
+        ordered = (tag.startswith('v') and upstream_number(tag[1:]) and
+                   name.startswith(f'TitanPlanner 中文版 v{version} · '))
+        if release['draft'] or not release['published_at'] or not (pattern.fullmatch(tag) or ordered):
             continue
         ids.add(release['id'])
-        match = re.search(r' · R([1-9][0-9]*)$', release['name'] or '')
+        match = re.search(r' · R([1-9][0-9]*)$', name)
         if match:
             maximum = max(maximum, int(match[1]))
     return max(len(ids), maximum) + 1
@@ -64,7 +84,8 @@ def title(version, branch, revision, when):
 def release_header(run_id, sha, version, branch, tag):
     # receipt.verify requires the build workflow SHA to equal the tested source.
     url = f'https://github.com/{REPO}'
-    return f"""- 程序版本 {version} · {CHANNELS[branch]} · Windows x64
+    distribution = f' · 衍生预发布 {tag[1:]}' if branch == UPSTREAM_FIRST else ''
+    return f"""- 程序版本 {version}{distribution} · {CHANNELS[branch]} · Windows x64
 - 来源 `{branch}` · 标签 `{tag}` · [源码 `{sha}`]({url}/commit/{sha})
 - [原始构建]({url}/actions/runs/{run_id}) · 工作流提交 `{sha}`"""
 
@@ -92,10 +113,14 @@ def source_sections(body):
     return '\n\n'.join(changes), upstream.strip('\n')
 
 
-def notes_text(run_id, sha, version, branch, tag, root):
+def notes_text(run_id, sha, version, branch, tag, root, metadata=None):
     # Read the committed blob, never follow symlinks or use the policy checkout.
     changes, upstream = source_sections(git('show', f'{sha}:docs/releases/upstream-sync.md'))
     info = json.loads((root / 'build-info.json').read_text(encoding='utf-8'))
+    compatibility = issues = ''
+    if metadata:
+        compatibility = '\n- ' + metadata['compatibility']
+        issues = ''.join('\n- ' + issue for issue in metadata['known_issues'])
     sums = '\n'.join(f"- {e['name']} · {e['size']} 字节 · SHA-256 `{e['sha256']}`"
                      for e in reversed(info['artifacts']))
     return f"""本版提供原版简中和增强简中两套 Windows 界面，可选择安装版或便携版。
@@ -107,10 +132,10 @@ def notes_text(run_id, sha, version, branch, tag, root):
 
 ## 安装与兼容
 - MSI 适用于 64 位 Windows 和 .NET Framework 4.7.2 或更新版本，按当前用户安装。
-- 将 ZIP 完整解压到新目录，运行 MissionPlanner.exe。选择「中文(简体)2」并重启可使用增强汉化。
+- 将 ZIP 完整解压到新目录，运行 MissionPlanner.exe。选择「中文(简体)2」并重启可使用增强汉化。{compatibility}
 
 ## 已知问题
-程序未签名。离线检查不涵盖实体设备和全部外部服务。
+程序未签名。离线检查不涵盖实体设备和全部外部服务。{issues}
 
 ## 验证范围
 中文资源和 Windows 检查的详细结果见[原始构建记录](https://github.com/{REPO}/actions/runs/{run_id})。
@@ -133,6 +158,8 @@ def check_release(tag, sha, paths, header):
     if tag_target(tag) != sha:
         raise ValueError('Release tag points to another commit')
     release = api('tags/' + tag)
+    if upstream_number(tag[1:]) and release.get('tag_name') != tag:
+        raise ValueError('Release tag differs from verified version')
     assets = {item['name']: (item['digest'], item['size']) for item in release['assets']}
     expected = {path.name: ('sha256:' + hashlib.sha256(path.read_bytes()).hexdigest(),
                             path.stat().st_size) for path in paths}
@@ -159,7 +186,13 @@ def check_title(release, version, branch):
 
 
 def publish(run_id, sha, version, root, branch):
-    tag = (release_tag(sha, version) if branch in STABLE else development_tag(version, sha, branch))
+    metadata = None
+    if branch == UPSTREAM_FIRST:
+        metadata = upstream_metadata(git('show', f'{sha}:{DISTRIBUTION_FILE}'))
+        info = json.loads((root / 'build-info.json').read_text(encoding='utf-8'))
+        if info.get('distribution_version') != metadata['distribution_version']:
+            raise ValueError('Distribution metadata differs from tested source')
+    tag = release_tag(sha, version) if branch in STABLE else development_tag(version, sha, branch, metadata)
     paths = [root / name for name in artifact_names(sha, version) + ['SHA256SUMS', 'build-info.json']]
     header = release_header(run_id, sha, version, branch, tag)
     if tag_target(tag) is not None:
@@ -168,10 +201,13 @@ def publish(run_id, sha, version, root, branch):
         print('Existing immutable prerelease: ' + existing['html_url'])
         return
     notes = root / 'release-notes.md'
-    notes.write_text(notes_text(run_id, sha, version, branch, tag, root), encoding='utf-8')
+    notes.write_text(notes_text(run_id, sha, version, branch, tag, root, metadata), encoding='utf-8')
     pages = json.loads(subprocess.check_output(
         ['gh', 'api', '--paginate', '--slurp', f'repos/{REPO}/releases?per_page=100'], text=True))
-    revision = next_revision(version, (item for page in pages for item in page))
+    releases = [item for page in pages for item in page]
+    if branch == UPSTREAM_FIRST:
+        check_upstream_order(tag, releases)
+    revision = next_revision(version, releases)
     planned = title(version, branch, revision, datetime.now(BEIJING))
     subprocess.run(['gh', 'release', 'create', tag, *map(str, paths),
                     '--repo', REPO, '--target', sha, '--title', planned,

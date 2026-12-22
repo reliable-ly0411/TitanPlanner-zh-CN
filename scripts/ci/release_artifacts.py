@@ -7,6 +7,27 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 
+UPSTREAM_FIRST = 'integration/upstream-first'
+DISTRIBUTION_FILE = 'docs/releases/upstream-first.json'
+
+
+def upstream_number(version):
+    """Only compare this line's numeric core and ordered prerelease suffix."""
+    if not isinstance(version, str):
+        return None
+    number = r'(0|[1-9][0-9]*)'
+    match = re.fullmatch(r'\.'.join([number] * 3) + r'-zh2-dev-upstream\.([1-9][0-9]*)', version)
+    return tuple(map(int, match.groups())) if match else None
+
+
+def upstream_metadata(text):
+    data = json.loads(text)
+    # The misnumbered 1.4.0-zh2-dev-upstream.1 is permanently reserved.
+    if (upstream_number(data.get('distribution_version')) or ()) <= (1, 4, 0, 1):
+        raise ValueError('Invalid or reserved upstream-first distribution version')
+    return data
+
+
 def validate_version(version):
     if not isinstance(version, str) or not re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))?', version):
         raise ValueError('Invalid application version')
@@ -45,7 +66,10 @@ def release_tag(sha, version):
     return f'v{version}-zh2-{sha[:12]}'
 
 
-def write_manifest(root, sha, version, **extra):
+def write_manifest(root, sha, version, *, ref=None, **extra):
+    if ref == 'refs/heads/' + UPSTREAM_FIRST:
+        path = Path(__file__).resolve().parents[2] / DISTRIBUTION_FILE
+        extra['distribution_version'] = upstream_metadata(path.read_text(encoding='utf-8'))['distribution_version']
     root = Path(root)
     entries = [{'name': name, 'sha256': hashlib.sha256((root/name).read_bytes()).hexdigest(),
                 'size': (root/name).stat().st_size} for name in artifact_names(sha, version)]
